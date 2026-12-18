@@ -1,0 +1,35 @@
+{
+  "brand": {
+    "name": "Rusya Türk Öğrenci Birliği",
+    "shortName": "RTÖB",
+    "handle": "@rusya_ogrenciler",
+    "signature": "Rusya Türk Öğrenci Birliği  ·  @rusya_ogrenciler"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "rtob": "RTÖB",
+    "whoWeAre": "Biz Kimiz",
+    "rules": "Kurallar",
+    "team": "Yönetim",
+    "guides": "Rehberlerimiz",
+    "allGuides": "Tüm Rehberler",
+    "guideMoskova": "Moskova Rehberi",
+    "guideStPetersburg": "St. Petersburg Rehberi",
+    "guideNijniyNovgorod": "Nijniy Novgorod Rehberi",
+    "guideVize": "Öğrenci Vizesi Rehberi",
+    "stats": "Sayılarla RTÖB",
+    "join": "Aramıza Katıl",
+    "menuOpen": "Menüyü aç",
+    "menuClose": "Menüyü kapat"
+  },
+  "footer": {
+    "description": "Rusya'daki Türk öğrencileri, akademisyenleri, iş insanlarını ve resmi temsilcilikleri buluşturan ortak öğrenci dayanışma ve temsil ağı.",
+    "quickLinksTitle": "Kurumsal",
+    "contactTitle": "İletişim & Kanallar",
+    "legalNote": "Gönüllü ve ticari olmayan öğrenci dayanışma ağıdır."
+  },
+  "meta": {
+    "defaultTitle": "Rusya Türk Öğrenci Birliği (RTÖB)",
+    "defaultDescription": "Rusya Türk Öğrenci Birliği (RTÖB) — Rusya Federasyonu genelindeki Türk öğrencilerin ortak iletişim, dayanışma ve temsil ağı."
+  }
+}

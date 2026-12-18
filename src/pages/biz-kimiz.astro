@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Biz Kimiz — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) misyonu, öğrenci dayanışması, deneyim aktarımı ve akademik rehberlik yaklaşımı."
+>
+  <!-- Hero / Institutional Positioning -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Biz Kimiz?</h1>
+        <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
+          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>; Rusya Federasyonu genelindeki Türk
+          öğrencileri, akademisyenleri ve resmi kurumları ortak bir dayanışma zemininde buluşturan
+          gönüllü öğrenci ağıdır.
+        </p>
+      </div>
+
+      <!-- Solidarity, Experience Sharing & Academic Guidance -->
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-7">
+          <h2 class="text-2xl">Dayanışma, Deneyim Aktarımı ve Akademik Rehberlik</h2>
+          <p class="mt-3 text-[var(--color-text-muted)]">
+            Rusya'da eğitim yolculuğuna yeni başlayan bir öğrencinin ilk adımlarından mezuniyet ve
+            kariyer aşamasına kadar uzanan süreçte, nesiller arası gerçek kampüs deneyimini
+            paylaşmayı esas alırız. Şehir ve üniversite temsilciliklerimiz aracılığıyla öğrencilerin
+            güncel bilgiye hızla ulaşmasını sağlar; akademisyenler, mezunlar ve resmi kurumlarla
+            kalıcı köprüler kurarız.
+          </p>
+        </div>
+
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-5">
+          <h2 class="text-2xl">Öğrenci, Akademi ve Kurum Köprüsü</h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-[var(--color-text-muted)]">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+              <span>Yeni gelen ve mevcut öğrencilere doğru, güncel ve güvenilir rehberlik.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+              <span>Üniversiteler arası akademik, kültürel ve kariyer odaklı dayanışma.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+              <span>Resmi temsilcilikler ve akademisyenlerle sağlıklı iletişim zemini.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal Status Callout (Arketip 6: .rtob-bulletin) -->
+  <section class="py-12">
+    <div class="rtob-container">
+      <div class="rtob-bulletin max-w-4xl">
+        <h2 class="text-xl sm:text-2xl">Gönüllü Öğrenci Ağı Çerçevesi</h2>
+        <p class="mt-2.5 text-[var(--color-text)]">
+          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>, tamamen gönüllülük esasına dayalı,
+          kâr amacı gütmeyen bir öğrenci dayanışma ve iletişim ağıdır. Rusya Federasyonu
+          mevzuatı (<em>7-FZ</em>) kapsamında kurulmuş tüzel kişiliğe sahip resmi bir dernek veya
+          <strong>"Tüzük" (Устав)</strong> tabanlı hukuki bir yapı <strong>değildir</strong>.
+        </p>
+        <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+          Topluluk içindeki tüm koordinasyon, temsil ve etkinlik süreçleri yazılı topluluk
+          kuralları, etik ilkeler ve karşılıklı güven çerçevesinde yürütülür.
+        </p>
+      </div>
+
+      <!-- Bottom Navigation CTA -->
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="/kurallar"
+          class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+        >
+          Topluluk Kuralları
+        </a>
+        <a
+          href="/yonetim"
+          class="inline-flex items-center rounded-[var(--radius-button)] bg-[var(--color-navy)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)]"
+        >
+          Yönetim &amp; Temsilcilikler
+        </a>
+        <a
+          href="/iletisim"
+          class="inline-flex items-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+        >
+          Aramıza Katıl
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

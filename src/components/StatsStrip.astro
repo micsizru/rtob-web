@@ -1,0 +1,71 @@
+---
+import DonutChart from './DonutChart.astro';
+import stats from '../data/stats.json';
+
+const topCities = stats.cities.slice(0, 5);
+const otherCitiesPct = Number(
+  stats.cities
+    .slice(5)
+    .reduce((sum, city) => sum + city.percentage, 0)
+    .toFixed(1)
+);
+
+const cityItems = [
+  ...topCities.map((city) => ({
+    name: city.name,
+    percentage: city.percentage,
+  })),
+  ...(otherCitiesPct > 0
+    ? [
+        {
+          name: 'Diğer Şehirler',
+          percentage: otherCitiesPct,
+        },
+      ]
+    : []),
+];
+
+const degreeItems = stats.degrees.map((deg) => ({
+  name: deg.name,
+  percentage: deg.percentage,
+}));
+---
+
+<section class="py-16 md:py-20">
+  <div class="rtob-container">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-[var(--color-navy)]">
+          Sayılarla RTÖB
+        </h2>
+        <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
+          Rusya Federasyonu genelindeki öğrenci topluluğumuzun şehir ve eğitim derecesi dağılımı.
+        </p>
+      </div>
+      <a
+        href="/veriler"
+        class="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-button)] border border-[var(--color-navy)] bg-white px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+      >
+        Tüm İstatistikleri İncele
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <DonutChart
+        id="home-cities-donut"
+        title="Şehir Dağılımı"
+        centerValue="Şehirler"
+        centerLabel=""
+        items={cityItems}
+      />
+      <DonutChart
+        id="home-degrees-donut"
+        title="Eğitim Derecesi Dağılımı"
+        centerValue="Eğitim Düzeyi"
+        centerLabel=""
+        items={degreeItems}
+      />
+    </div>
+  </div>
+</section>

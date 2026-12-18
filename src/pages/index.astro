@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UniMarquee from '../components/UniMarquee.astro';
+import StatsStrip from '../components/StatsStrip.astro';
+import stats from '../data/stats.json';
+import tr from '../i18n/tr.json';
+---
+
+<BaseLayout
+  title={`${tr.brand.name} (${tr.brand.shortName})`}
+  description={tr.meta.defaultDescription}
+>
+  <!-- 1. Hero Section -->
+  <section class="py-12 md:py-20">
+    <div class="rtob-container">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <h1 class="text-[var(--color-navy)]">
+            Rusya'daki Türk Öğrencilerin Dayanışma ve İletişim Ağı
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--color-text-muted)] md:text-lg">
+            <strong class="font-semibold text-[var(--color-navy)]">Rusya Türk Öğrenci Birliği (RTÖB)</strong>,
+            +50 üniversitedeki Türk öğrencileri dayanışma, kuşaklar arası deneyim aktarımı, kampüs temsilcilikleri ve
+            resmi kurumlarla ortak bir iletişim zemini etrafında buluşturur.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="/iletisim"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-7 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+            >
+              Aramıza Katıl
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/veriler#universiteler"
+              class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-navy)] bg-white px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+            >
+              Üniversiteleri Keşfet
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Architectural Bento Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[var(--radius-card-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8">
+            <div class="border-b border-[var(--color-border)] pb-5">
+              <div class="p-1">
+                <img
+                  src="/rtob-logo-seffaf.png"
+                  alt="Rusya Türk Öğrenci Birliği logosu"
+                  class="rtob-logo-mark h-10 w-auto"
+                />
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  {stats.studentCountDisplay}
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Aktif Öğrenci Ağı
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-crimson)]">
+                  +50
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Üniversite Topluluğu
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  5
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Şehir Temsilciliği
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  +50
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Üniversite Temsilcisi
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Üniversitelerimiz Sliding Strip -->
+  <UniMarquee />
+
+  <!-- 3. Kimler İçin? (3-Card Grid) -->
+  <section class="py-16 md:py-20">
+    <div class="rtob-container">
+      <div class="max-w-2xl">
+        <h2 class="text-[var(--color-navy)]">
+          Kimler İçin?
+        </h2>
+        <p class="mt-2 text-base text-[var(--color-text-muted)]">
+          RTÖB, +50 üniversitedeki öğrenci ağını dayanışma, deneyim aktarımı ve kurumsal iş birliğiyle güçlendirir.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Rusya'daki &amp; Aday Öğrenciler
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            {stats.cityCount} şehirde samimi dayanışma ağı, kampüse uyum sürecinde deneyim aktarımı ve şehir rehberleriyle yanınızdayız.
+          </p>
+          <a
+            href="/iletisim"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            Topluluğa Katıl <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-crimson-soft)] text-[var(--color-crimson)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Şehir &amp; Üniversite Temsilcileri
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            +50 üniversitede yerel koordinasyon, yeni gelen öğrencilerin karşılanması ve şehirler arası deneyim paylaşımı.
+          </p>
+          <a
+            href="/yonetim"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            Temsilcilik Yapısını İncele <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Resmi Kurumlar &amp; İş Dünyası
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Büyükelçilik, Eğitim Müşavirliği, RTİB ve paydaş kurumlarla staj, kariyer ve topluluk projeleri için doğrudan iletişim köprüsü.
+          </p>
+          <a
+            href="/biz-kimiz"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            Biz Kimiz? <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sayılarla RTÖB Preview -->
+  <div class="border-t border-[var(--color-border)]">
+    <StatsStrip />
+  </div>
+
+  <!-- 5. Resmi Kurumlar Şeridi -->
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-surface)] py-12">
+    <div class="rtob-container">
+      <h2 class="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+        Resmi Kurumlar
+      </h2>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            T.C. Moskova Büyükelçiliği
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Pasaport, noter ve konsolosluk işlemleri için ana diplomatik temsilcilik.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7. Rostovskiy Pereulok 12, 115127 Moskova</li>
+            <li>Tel: +7 495 994 48 08 · Konsolosluk: +7 495 994 93 59 · Acil: +7 906 770 11 90</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            T.C. Moskova Eğitim Müşavirliği
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Öğrenci belgesi, denklik ve akademik süreçlerle ilgili resmi danışma mercii.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7. Rostovskiy Pereulok 12, 115127 Moskova</li>
+            <li>Tel: +7 499 245 67 35 · moskova@meb.gov.tr</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            T.C. St. Petersburg Başkonsolosluğu
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            St. Petersburg ve Kuzeybatı Rusya bölgesi konsolosluk işlemleri mercii.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7-ya Sovetskaya Ulitsa No:24, 191036 St. Petersburg</li>
+            <li>Tel: +7 812 577 18 12 · Konsolosluk: +7 812 577 44 69 · Acil: +7 933 340 91 33</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            T.C. Kazan Başkonsolosluğu
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Tataristan ve İdil-Ural bölgesi konsolosluk işlemleri mercii.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>Ulitsa Maksima Gorkogo 23/27, 420015 Kazan</li>
+            <li>Tel: +7 843 299 53 10 · +7 843 299 53 11 · Nöbetçi: +7 937 524 93 17</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            T.C. Krasnodar Başkonsolosluğu
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Güney Rusya ve Kuzey Kafkasya bölgesi konsolosluk işlemleri mercii.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>Ulitsa Severnaya 369, 350002 Krasnodar</li>
+            <li>Tel: +7 861 214 12 51 · Nöbetçi: +7 918 632 54 92</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bottom CTA Banner -->
+  <section class="py-16 md:py-20">
+    <div class="rtob-container">
+      <div class="rounded-[var(--radius-card-lg)] bg-[var(--color-navy)] px-6 py-12 text-white md:px-12 md:py-14">
+        <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div class="max-w-2xl">
+            <h2 class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-white md:text-4xl">
+              Rusya'da yalnız değilsin.
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-white/80">
+              Bulunduğun şehir ve üniversitedeki Türk öğrenci topluluğuna katıl, temsilciliklerle iletişime geç ve dayanışma ağının parçası ol.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/iletisim"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-7 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+            >
+              Aramıza Katıl
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/kurallar"
+              class="inline-flex items-center rounded-[var(--radius-button)] border border-white/35 bg-transparent px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Topluluk Kuralları
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Aramıza Katıl & İletişim — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) topluluk ağına 2 adımlı katılım akışı ve resmi iletişim kanalları."
+>
+  <!-- Page Header -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <span class="rtob-pill rtob-pill-crimson">Topluluk Ağına Katıl</span>
+        <h1 class="mt-4">Aramıza Katıl ve İletişime Geç</h1>
+        <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
+          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong> topluluk ağına katılmak veya şehir ve
+          üniversite temsilciliklerimizle iletişime geçmek için aşağıdaki 2 adımlı katılım akışını
+          ve resmi kanallarımızı kullanabilirsiniz.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rtob-container space-y-14 py-12">
+    <!-- 2 Adımlı Katılım Akışı -->
+    <section aria-labelledby="heading-onboarding">
+      <div class="max-w-3xl">
+        <h2 id="heading-onboarding">2 Adımda Topluluk Ağına Katıl</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Doğru şehir ve üniversite grubuna hızlıca yönlendirilmeniz için katılım süreci iki
+          kısa adımdan oluşur.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Adım 1: WhatsApp Grubu -->
+        <article
+          id="whatsapp-grubu"
+          class="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8"
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-navy)] font-[family-name:var(--font-display)] text-base font-extrabold text-white">
+                1
+              </span>
+              <span class="rtob-pill rtob-pill-navy">Adım 1</span>
+            </div>
+            <h3 class="mt-4 text-2xl">Önce WhatsApp Grubumuza Katıl</h3>
+            <p class="mt-3 text-[var(--color-text-muted)]">
+              İlk adım olarak RTÖB karşılama ve yönlendirme WhatsApp grubuna katılın. Yeni gelen ve
+              mevcut öğrencilerle ilk temas noktası bu gruptur.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
+            <a
+              href="https://chat.whatsapp.com/JKiUGmKT7xi7QhEgZzqqHD"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-navy)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)] sm:w-auto"
+            >
+              WhatsApp Grubuna Katıl
+            </a>
+          </div>
+        </article>
+
+        <!-- Adım 2: Taplink Formu & Doldurdum Bilgisi -->
+        <article
+          id="tanisma-formu"
+          class="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8"
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] font-[family-name:var(--font-display)] text-base font-extrabold text-white">
+                2
+              </span>
+              <span class="rtob-pill rtob-pill-crimson">Adım 2</span>
+            </div>
+            <h3 class="mt-4 text-2xl">
+              Tanışma / Katılım Formunu Doldurup Gruba "Doldurdum" Bilgisini İlet
+            </h3>
+            <p class="mt-3 text-[var(--color-text-muted)]">
+              Taplink üzerinden açılan tanışma ve katılım formunu doldurduktan sonra WhatsApp
+              grubuna yalnızca{' '}
+              <strong class="text-[var(--color-navy)]">"Doldurdum"</strong> mesajını iletin.
+              Koordinasyon ekibimiz sizi şehir ve üniversite ağınıza yönlendirecektir.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
+            <a
+              href="https://rusyaturkogrencibirligi.taplink.ws/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-crimson)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26] sm:w-auto"
+            >
+              Taplink Üzerinden Formu Doldur
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resmi İletişim Kanalları -->
+    <section aria-labelledby="heading-channels">
+      <div class="max-w-3xl">
+        <h2 id="heading-channels">Resmi İletişim Kanalları</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Kurumsal iş birlikleri, basın talepleri, akademik etkinlikler ve öğrenci soruları
+          için resmi kanallarımız:
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <!-- E-posta -->
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+          <div>
+            <span class="rtob-pill rtob-pill-navy">Resmi E-posta</span>
+            <h3 class="mt-4 text-xl">Kurumsal E-posta</h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Kurumsal yazışmalar, üniversite ve etkinlik başvuruları için.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a
+              href="mailto:iletisim@rtob.org"
+              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+            >
+              iletisim@rtob.org
+            </a>
+          </div>
+        </article>
+
+        <!-- LinkedIn -->
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+          <div>
+            <span class="rtob-pill rtob-pill-navy">Profesyonel Ağ</span>
+            <h3 class="mt-4 text-xl">LinkedIn</h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Akademik duyurular, mezun ağı, staj ve kariyer paylaşımları için resmi sayfamız.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a
+              href="#linkedin-resmi"
+              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+            >
+              Rusya Türk Öğrenci Birliği
+            </a>
+          </div>
+        </article>
+
+        <!-- Instagram -->
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+          <div>
+            <span class="rtob-pill rtob-pill-crimson">Sosyal Medya</span>
+            <h3 class="mt-4 text-xl">Instagram</h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Etkinlik duyuruları, öğrenci rehberleri ve topluluk paylaşımları.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a
+              href="https://www.instagram.com/rusya_ogrenciler/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+            >
+              @rusya_ogrenciler
+            </a>
+            <p class="mt-2 rounded-[var(--radius-button)] bg-[var(--color-surface)] px-3 py-2 text-xs text-[var(--color-text-muted)]">
+              Bilgi Notu: Rusya Federasyonu içinde Instagram erişimi VPN gerektirebilir; tanışma
+              formu, WhatsApp, LinkedIn ve e-posta kanalları doğrudan çalışır.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

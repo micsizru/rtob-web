@@ -1,0 +1,602 @@
+[
+  {
+    "name": "Rusya Halklar Dostluğu Üniversitesi (RUDN)",
+    "shortCode": "RUDN",
+    "slug": "rusya-halklar-dostlugu-universitesi-rudn",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 15,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-halklar-dostlugu-universitesi-rudn.png"
+  },
+  {
+    "name": "Büyük Petro St. Petersburg Politeknik Üniversitesi (SPbPU)",
+    "shortCode": "SPbPU",
+    "slug": "buyuk-petro-st-petersburg-politeknik-universitesi-spbpu",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 9,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/buyuk-petro-st-petersburg-politeknik-universitesi-spbpu.svg"
+  },
+  {
+    "name": "Moskova Havacılık Enstitüsü (MAI)",
+    "shortCode": "MAI",
+    "slug": "moskova-havacilik-enstitusu-mai",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 1.8,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-havacilik-enstitusu-mai.png"
+  },
+  {
+    "name": "Yüksek Ekonomi Okulu (HSE)",
+    "shortCode": "HSE",
+    "slug": "yuksek-ekonomi-okulu-hse",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 7.2,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/yuksek-ekonomi-okulu-hse.svg"
+  },
+  {
+    "name": "St. Petersburg Devlet Üniversitesi (SPbGU)",
+    "shortCode": "SPbGU",
+    "slug": "st-petersburg-devlet-universitesi-spbgu",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 5.9,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-devlet-universitesi-spbgu.svg"
+  },
+  {
+    "name": "Ural Federal Üniversitesi (UrFU)",
+    "shortCode": "UrFU",
+    "slug": "ural-federal-universitesi-urfu",
+    "city": "Yekaterinburg",
+    "citySlug": "yekaterinburg",
+    "percentage": 5.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/ural-federal-universitesi-urfu.jpg"
+  },
+  {
+    "name": "Bauman Moskova Devlet Teknik Üniversitesi (MGTU)",
+    "shortCode": "MGTU",
+    "slug": "bauman-moskova-devlet-teknik-universitesi-mgtu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 4.7,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/bauman-moskova-devlet-teknik-universitesi-mgtu.svg"
+  },
+  {
+    "name": "Kazan Federal Üniversitesi (KFU)",
+    "shortCode": "KFU",
+    "slug": "kazan-federal-universitesi-kfu",
+    "city": "Kazan",
+    "citySlug": "kazan",
+    "percentage": 4.7,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/kazan-federal-universitesi-kfu.svg"
+  },
+  {
+    "name": "Rusya Hükümeti Finans Üniversitesi (FinU)",
+    "shortCode": "FinU",
+    "slug": "rusya-hukumeti-finans-universitesi-finu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 3.8,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-hukumeti-finans-universitesi-finu.png"
+  },
+  {
+    "name": "ITMO Üniversitesi",
+    "shortCode": "I",
+    "slug": "itmo-universitesi",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 3.5,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/itmo-universitesi.png"
+  },
+  {
+    "name": "Ulusal Nükleer Araştırma Üniversitesi (MEPhI)",
+    "shortCode": "MEPhI",
+    "slug": "ulusal-nukleer-arastirma-universitesi-mephi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 3.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/ulusal-nukleer-arastirma-universitesi-mephi.png"
+  },
+  {
+    "name": "A.S. Puşkin Devlet Rus Dili Enstitüsü",
+    "shortCode": "PRDE",
+    "slug": "a-s-puskin-devlet-rus-dili-enstitusu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 2.5,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/a-s-puskin-devlet-rus-dili-enstitusu.jpg"
+  },
+  {
+    "name": "Sechenov Birinci Moskova Devlet Tıp Üniversitesi",
+    "shortCode": "SBMT",
+    "slug": "sechenov-birinci-moskova-devlet-tip-universitesi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 2.2,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/sechenov-birinci-moskova-devlet-tip-universitesi.png"
+  },
+  {
+    "name": "Dobrolyubov Nijniy Novgorod Devlet Dilbilim Üniversitesi (NGLU)",
+    "shortCode": "NGLU",
+    "slug": "dobrolyubov-nijniy-novgorod-devlet-dilbilim-universitesi-nglu",
+    "city": "Nijniy Novgorod",
+    "citySlug": "nijniy-novgorod",
+    "percentage": 2.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/dobrolyubov-nijniy-novgorod-devlet-dilbilim-universitesi-nglu.svg"
+  },
+  {
+    "name": "K.I. Skryabin Moskova Devlet Veterinerlik ve Biyoteknoloji Akademisi (MVA)",
+    "shortCode": "MVA",
+    "slug": "k-i-skryabin-moskova-devlet-veterinerlik-ve-biyoteknoloji-akademisi-mva",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 1.8,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/k-i-skryabin-moskova-devlet-veterinerlik-ve-biyoteknoloji-akademisi-mva.png"
+  },
+  {
+    "name": "Kazan Devlet Mimarlık ve İnşaat Mühendisliği Üniversitesi (KSUAE)",
+    "shortCode": "KSUAE",
+    "slug": "kazan-devlet-mimarlik-ve-insaat-muhendisligi-universitesi-ksuae",
+    "city": "Kazan",
+    "citySlug": "kazan",
+    "percentage": 1.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/kazan-devlet-mimarlik-ve-insaat-muhendisligi-universitesi-ksuae.png"
+  },
+  {
+    "name": "Moskova Devlet Pedagoji Üniversitesi (MPGU)",
+    "shortCode": "MPGU",
+    "slug": "moskova-devlet-pedagoji-universitesi-mpgu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 1.5,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-pedagoji-universitesi-mpgu.jpg"
+  },
+  {
+    "name": "Lobachevsky Nijniy Novgorod Devlet Üniversitesi (NNGU)",
+    "shortCode": "NNGU",
+    "slug": "lobachevsky-nijniy-novgorod-devlet-universitesi-nngu",
+    "city": "Nijniy Novgorod",
+    "citySlug": "nijniy-novgorod",
+    "percentage": 1.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/lobachevsky-nijniy-novgorod-devlet-universitesi-nngu.svg"
+  },
+  {
+    "name": "Rusya Ulaştırma Üniversitesi (RUT / MIIT)",
+    "shortCode": "RUT / MIIT",
+    "slug": "rusya-ulastirma-universitesi-rut-miit",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 1.2,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-ulastirma-universitesi-rut-miit.png"
+  },
+  {
+    "name": "Tomsk Devlet Üniversitesi (TSU)",
+    "shortCode": "TSU",
+    "slug": "tomsk-devlet-universitesi-tsu",
+    "city": "Tomsk",
+    "citySlug": "tomsk",
+    "percentage": 1.2,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/tomsk-devlet-universitesi-tsu.svg"
+  },
+  {
+    "name": "Amiral S.O. Makarov Deniz ve Nehir Filosu Devlet Üniversitesi (GUMRF)",
+    "shortCode": "GUMRF",
+    "slug": "amiral-s-o-makarov-deniz-ve-nehir-filosu-devlet-universitesi-gumrf",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/amiral-s-o-makarov-deniz-ve-nehir-filosu-devlet-universitesi-gumrf.jpg"
+  },
+  {
+    "name": "Rusya Teknoloji Üniversitesi (RTU MIREA)",
+    "shortCode": "RTU MIREA",
+    "slug": "rusya-teknoloji-universitesi-rtu-mirea",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.9,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-teknoloji-universitesi-rtu-mirea.jpg"
+  },
+  {
+    "name": "St. Petersburg Endüstriyel Teknolojiler ve Tasarım Devlet Üniversitesi (SPbGUPTD)",
+    "shortCode": "SPbGUPTD",
+    "slug": "st-petersburg-endustriyel-teknolojiler-ve-tasarim-devlet-universitesi-spbguptd",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.9,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-endustriyel-teknolojiler-ve-tasarim-devlet-universitesi-spbguptd.jpg"
+  },
+  {
+    "name": "Yuri Gagarin Saratov Devlet Teknik Üniversitesi (SGTU)",
+    "shortCode": "SGTU",
+    "slug": "yuri-gagarin-saratov-devlet-teknik-universitesi-sgtu",
+    "city": "Saratov",
+    "citySlug": "saratov",
+    "percentage": 0.9,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/yuri-gagarin-saratov-devlet-teknik-universitesi-sgtu.svg"
+  },
+  {
+    "name": "Kuzey Kafkasya Federal Üniversitesi (SKFU)",
+    "shortCode": "SKFU",
+    "slug": "kuzey-kafkasya-federal-universitesi-skfu",
+    "city": "Stavropol",
+    "citySlug": "stavropol",
+    "percentage": 0.7,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/kuzey-kafkasya-federal-universitesi-skfu.png"
+  },
+  {
+    "name": "Lomonosov Moskova Devlet Üniversitesi (MGU)",
+    "shortCode": "MGU",
+    "slug": "lomonosov-moskova-devlet-universitesi-mgu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.7,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/lomonosov-moskova-devlet-universitesi-mgu.png"
+  },
+  {
+    "name": "Moskova Politeknik Üniversitesi (Moscow Polytech)",
+    "shortCode": "Moscow Polytech",
+    "slug": "moskova-politeknik-universitesi-moscow-polytech",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.7,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-politeknik-universitesi-moscow-polytech.png"
+  },
+  {
+    "name": "A.I. Herzen Rusya Devlet Pedagoji Üniversitesi",
+    "shortCode": "HRP",
+    "slug": "a-i-herzen-rusya-devlet-pedagoji-universitesi",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/a-i-herzen-rusya-devlet-pedagoji-universitesi.svg"
+  },
+  {
+    "name": "Rusya Devlet Sosyal Üniversitesi (RGSU)",
+    "shortCode": "RGSU",
+    "slug": "rusya-devlet-sosyal-universitesi-rgsu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-devlet-sosyal-universitesi-rgsu.png"
+  },
+  {
+    "name": "St. Petersburg Devlet Ekonomi Üniversitesi (UNECON)",
+    "shortCode": "UNECON",
+    "slug": "st-petersburg-devlet-ekonomi-universitesi-unecon",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-devlet-ekonomi-universitesi-unecon.jpg"
+  },
+  {
+    "name": "Tümen Devlet Üniversitesi (UTMN)",
+    "shortCode": "UTMN",
+    "slug": "tumen-devlet-universitesi-utmn",
+    "city": "Tümen",
+    "citySlug": "tumen",
+    "percentage": 0.6,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/tumen-devlet-universitesi-utmn.png"
+  },
+  {
+    "name": "Devlet Beşeri Bilimler Akademik Üniversitesi (GAUGN)",
+    "shortCode": "GAUGN",
+    "slug": "devlet-beseri-bilimler-akademik-universitesi-gaugn",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.4,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/devlet-beseri-bilimler-akademik-universitesi-gaugn.svg"
+  },
+  {
+    "name": "H.M. Berbekov Kabardey-Balkar Devlet Üniversitesi (KBGU)",
+    "shortCode": "KBGU",
+    "slug": "h-m-berbekov-kabardey-balkar-devlet-universitesi-kbgu",
+    "city": "Nalçik",
+    "citySlug": "nalcik",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/h-m-berbekov-kabardey-balkar-devlet-universitesi-kbgu.png"
+  },
+  {
+    "name": "Maksim Gorki Edebiyat Enstitüsü",
+    "shortCode": "MGEE",
+    "slug": "maksim-gorki-edebiyat-enstitusu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/maksim-gorki-edebiyat-enstitusu.jpg"
+  },
+  {
+    "name": "Moskova Devlet Dilbilim Üniversitesi (MGLU)",
+    "shortCode": "MGLU",
+    "slug": "moskova-devlet-dilbilim-universitesi-mglu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-dilbilim-universitesi-mglu.png"
+  },
+  {
+    "name": "Moskova Enerji Enstitüsü (MPEI)",
+    "shortCode": "MPEI",
+    "slug": "moskova-enerji-enstitusu-mpei",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 6.5,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-enerji-enstitusu-mpei.jpg"
+  },
+  {
+    "name": "Moskova Devlet Otomobil ve Karayolu Teknik Üniversitesi (MADI)",
+    "shortCode": "MADI",
+    "slug": "moskova-devlet-otomobil-ve-karayolu-teknik-universitesi-madi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-otomobil-ve-karayolu-teknik-universitesi-madi.png"
+  },
+  {
+    "name": "Moskova Devlet Teknoloji Üniversitesi (STANKIN)",
+    "shortCode": "STANKIN",
+    "slug": "moskova-devlet-teknoloji-universitesi-stankin",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-teknoloji-universitesi-stankin.png"
+  },
+  {
+    "name": "Plekhanov Rusya Ekonomi Üniversitesi",
+    "shortCode": "PRE",
+    "slug": "plekhanov-rusya-ekonomi-universitesi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/plekhanov-rusya-ekonomi-universitesi.png"
+  },
+  {
+    "name": "Rusya Devlet Başkanlığı Ulusal Ekonomi ve Kamu Yönetimi Akademisi (RANEPA)",
+    "shortCode": "RANEPA",
+    "slug": "rusya-devlet-baskanligi-ulusal-ekonomi-ve-kamu-yonetimi-akademisi-ranepa",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-devlet-baskanligi-ulusal-ekonomi-ve-kamu-yonetimi-akademisi-ranepa.png"
+  },
+  {
+    "name": "St. Petersburg Devlet Sivil Havacılık Üniversitesi (SPbGUGA)",
+    "shortCode": "SPbGUGA",
+    "slug": "st-petersburg-devlet-sivil-havacilik-universitesi-spbguga",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.3,
+    "hasLogo": false,
+    "logoPath": null
+  },
+  {
+    "name": "St. Petersburg Maden Üniversitesi",
+    "shortCode": "PM",
+    "slug": "st-petersburg-maden-universitesi",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.3,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-maden-universitesi.png"
+  },
+  {
+    "name": "A.N. Kosıgin Rusya Devlet Üniversitesi",
+    "shortCode": "KR",
+    "slug": "a-n-kosigin-rusya-devlet-universitesi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/a-n-kosigin-rusya-devlet-universitesi.jpg"
+  },
+  {
+    "name": "Devlet Aydınlanma Üniversitesi (GU Prosvescheniya)",
+    "shortCode": "GU Prosvescheniya",
+    "slug": "devlet-aydinlanma-universitesi-gu-prosvescheniya",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/devlet-aydinlanma-universitesi-gu-prosvescheniya.svg"
+  },
+  {
+    "name": "Devlet Yönetim Üniversitesi (GUU)",
+    "shortCode": "GUU",
+    "slug": "devlet-yonetim-universitesi-guu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/devlet-yonetim-universitesi-guu.svg"
+  },
+  {
+    "name": "Gnesin Rusya Müzik Akademisi",
+    "shortCode": "GRMA",
+    "slug": "gnesin-rusya-muzik-akademisi",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/gnesin-rusya-muzik-akademisi.jpg"
+  },
+  {
+    "name": "Moskova Devlet Spor ve Turizm Üniversitesi (MGUSiT)",
+    "shortCode": "MGUSiT",
+    "slug": "moskova-devlet-spor-ve-turizm-universitesi-mgusit",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-spor-ve-turizm-universitesi-mgusit.png"
+  },
+  {
+    "name": "Moskova Devlet Uluslararası İlişkiler Enstitüsü (MGIMO)",
+    "shortCode": "MGIMO",
+    "slug": "moskova-devlet-uluslararasi-iliskiler-enstitusu-mgimo",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-devlet-uluslararasi-iliskiler-enstitusu-mgimo.png"
+  },
+  {
+    "name": "Moskova Fizik ve Teknoloji Enstitüsü (MIPT)",
+    "shortCode": "MIPT",
+    "slug": "moskova-fizik-ve-teknoloji-enstitusu-mipt",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-fizik-ve-teknoloji-enstitusu-mipt.svg"
+  },
+  {
+    "name": "Moskova Psikanaliz Enstitüsü (MIP)",
+    "shortCode": "MIP",
+    "slug": "moskova-psikanaliz-enstitusu-mip",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/moskova-psikanaliz-enstitusu-mip.png"
+  },
+  {
+    "name": "Pirogov Rusya Ulusal Araştırma Tıp Üniversitesi (RNIMU)",
+    "shortCode": "RNIMU",
+    "slug": "pirogov-rusya-ulusal-arastirma-tip-universitesi-rnimu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/pirogov-rusya-ulusal-arastirma-tip-universitesi-rnimu.png"
+  },
+  {
+    "name": "Rusya Devlet Beşeri Bilimler Üniversitesi (RGGU)",
+    "shortCode": "RGGU",
+    "slug": "rusya-devlet-beseri-bilimler-universitesi-rggu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-devlet-beseri-bilimler-universitesi-rggu.svg"
+  },
+  {
+    "name": "Rusya Tiyatro Sanatları Enstitüsü (GITIS)",
+    "shortCode": "GITIS",
+    "slug": "rusya-tiyatro-sanatlari-enstitusu-gitis",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/rusya-tiyatro-sanatlari-enstitusu-gitis.svg"
+  },
+  {
+    "name": "St. Petersburg Devlet Elektroteknik Üniversitesi (LETI)",
+    "shortCode": "LETI",
+    "slug": "st-petersburg-devlet-elektroteknik-universitesi-leti",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-devlet-elektroteknik-universitesi-leti.svg"
+  },
+  {
+    "name": "St. Petersburg Devlet Veteriner Hekimliği Üniversitesi (SPbGUVM)",
+    "shortCode": "SPbGUVM",
+    "slug": "st-petersburg-devlet-veteriner-hekimligi-universitesi-spbguvm",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-devlet-veteriner-hekimligi-universitesi-spbguvm.png"
+  },
+  {
+    "name": "St. Petersburg Yönetim Teknolojileri ve Ekonomi Üniversitesi (SPbUTUiE)",
+    "shortCode": "SPbUTUiE",
+    "slug": "st-petersburg-yonetim-teknolojileri-ve-ekonomi-universitesi-spbutuie",
+    "city": "St. Petersburg",
+    "citySlug": "st-petersburg",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/st-petersburg-yonetim-teknolojileri-ve-ekonomi-universitesi-spbutuie.jpg"
+  },
+  {
+    "name": "Tomsk Politeknik Üniversitesi (TPU)",
+    "shortCode": "TPU",
+    "slug": "tomsk-politeknik-universitesi-tpu",
+    "city": "Tomsk",
+    "citySlug": "tomsk",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/tomsk-politeknik-universitesi-tpu.jpg"
+  },
+  {
+    "name": "Ulusal Bilim ve Teknoloji Üniversitesi (MISIS)",
+    "shortCode": "MISIS",
+    "slug": "ulusal-bilim-ve-teknoloji-universitesi-misis",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/ulusal-bilim-ve-teknoloji-universitesi-misis.png"
+  },
+  {
+    "name": "Ural Devlet Ekonomi Üniversitesi (UrGEU)",
+    "shortCode": "UrGEU",
+    "slug": "ural-devlet-ekonomi-universitesi-urgeu",
+    "city": "Yekaterinburg",
+    "citySlug": "yekaterinburg",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/ural-devlet-ekonomi-universitesi-urgeu.png"
+  },
+  {
+    "name": "V.I. Surikov Moskova Devlet Akademik Sanat Enstitüsü",
+    "shortCode": "SMAS",
+    "slug": "v-i-surikov-moskova-devlet-akademik-sanat-enstitusu",
+    "city": "Moskova",
+    "citySlug": "moskova",
+    "percentage": 0.1,
+    "hasLogo": true,
+    "logoPath": "/logos/universities/v-i-surikov-moskova-devlet-akademik-sanat-enstitusu.jpg"
+  }
+]

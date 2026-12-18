@@ -1,0 +1,232 @@
+---
+import universities from '../data/universities.json';
+import stats from '../data/stats.json';
+
+interface University {
+  name: string;
+  shortCode: string;
+  slug: string;
+  city: string;
+  citySlug: string;
+  percentage: number;
+  hasLogo: boolean;
+  logoPath: string | null;
+}
+
+const rawItems = universities as University[];
+const mpeiIndex = rawItems.findIndex((u) => u.slug === 'moskova-enerji-enstitusu-mpei');
+const items =
+  mpeiIndex >= 0
+    ? [...rawItems.slice(0, mpeiIndex), ...rawItems.slice(mpeiIndex + 1), rawItems[mpeiIndex]]
+    : rawItems;
+---
+
+<section class="border-y border-[var(--color-border)] bg-[var(--color-surface)] py-14 md:py-16">
+  <div class="rtob-container">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-[var(--color-navy)]">
+          Rusya Genelinde +50 Üniversitede Öğrenci Ağı
+        </h2>
+      </div>
+      <a
+        href="/veriler#universiteler"
+        class="inline-flex shrink-0 items-center gap-1.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-crimson)] transition-colors hover:text-[var(--color-navy)]"
+      >
+        Tüm üniversiteleri gör
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="relative mt-8" data-uni-marquee>
+    <button
+      type="button"
+      data-marquee-prev
+      aria-label="Önceki"
+      class="absolute top-1/2 left-3 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] shadow-sm transition-colors hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white sm:left-5"
+    >
+      ←
+    </button>
+
+    <button
+      type="button"
+      data-marquee-next
+      aria-label="Sonraki"
+      class="absolute top-1/2 right-3 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] shadow-sm transition-colors hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white sm:right-5"
+    >
+      →
+    </button>
+
+    <div
+      class="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--color-surface)] to-transparent sm:w-20"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--color-surface)] to-transparent sm:w-20"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="marquee-viewport flex overflow-x-auto px-4"
+      data-marquee-viewport
+    >
+      <div class="flex shrink-0 gap-5" data-marquee-primary>
+        {
+          items.map((uni) => (
+            <article class="flex w-64 shrink-0 flex-col rounded-2xl border border-[var(--color-border)] bg-white p-6 transition-colors hover:border-[var(--color-navy)]/40 sm:w-72">
+              <div class="flex h-32 w-full items-center justify-center rounded-xl border border-[var(--color-border)]/60 bg-white p-4 sm:h-36">
+                {uni.logoPath ? (
+                  <img
+                    src={uni.logoPath}
+                    alt={`${uni.name} logosu`}
+                    class="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="inline-flex min-w-[4.5rem] items-center justify-center rounded-xl bg-[var(--color-navy)] px-4 py-2.5 font-[family-name:var(--font-display)] text-base font-extrabold tracking-wide text-white sm:text-lg">
+                    {uni.shortCode}
+                  </span>
+                )}
+              </div>
+              <h3 class="mt-4 line-clamp-2 font-[family-name:var(--font-display)] text-sm font-bold leading-snug text-[var(--color-text)]">
+                {uni.name}
+              </h3>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="marquee-clone flex shrink-0 gap-5 pl-5" aria-hidden="true">
+        {
+          items.map((uni) => (
+            <div class="flex w-64 shrink-0 flex-col rounded-2xl border border-[var(--color-border)] bg-white p-6 sm:w-72">
+              <div class="flex h-32 w-full items-center justify-center rounded-xl border border-[var(--color-border)]/60 bg-white p-4 sm:h-36">
+                {uni.logoPath ? (
+                  <img
+                    src={uni.logoPath}
+                    alt=""
+                    class="max-h-full max-w-full object-contain"
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="inline-flex min-w-[4.5rem] items-center justify-center rounded-xl bg-[var(--color-navy)] px-4 py-2.5 font-[family-name:var(--font-display)] text-base font-extrabold tracking-wide text-white sm:text-lg">
+                    {uni.shortCode}
+                  </span>
+                )}
+              </div>
+              <p class="mt-4 line-clamp-2 font-[family-name:var(--font-display)] text-sm font-bold leading-snug text-[var(--color-text)]">
+                {uni.name}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-uni-marquee]').forEach((root) => {
+    const viewport = root.querySelector('[data-marquee-viewport]') as HTMLElement | null;
+    const primary = root.querySelector('[data-marquee-primary]') as HTMLElement | null;
+    const clone = root.querySelector('.marquee-clone') as HTMLElement | null;
+    const prevBtn = root.querySelector('[data-marquee-prev]') as HTMLButtonElement | null;
+    const nextBtn = root.querySelector('[data-marquee-next]') as HTMLButtonElement | null;
+
+    if (!viewport || !primary) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let isHovering = false;
+    let pauseUntil = 0;
+    let rafId = 0;
+    const stepPx = 308;
+
+    const getLoopWidth = () => (clone && clone.offsetWidth > 0 ? primary.scrollWidth + 20 : 0);
+
+    const tick = () => {
+      if (!prefersReducedMotion && !isHovering && Date.now() > pauseUntil) {
+        const loopWidth = getLoopWidth();
+        viewport.scrollLeft += 0.75;
+        if (loopWidth > 0 && viewport.scrollLeft >= loopWidth) {
+          viewport.scrollLeft -= loopWidth;
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    viewport.addEventListener('scroll', () => {
+      const loopWidth = getLoopWidth();
+      if (loopWidth <= 0) return;
+      if (viewport.scrollLeft <= 1) {
+        viewport.scrollLeft += loopWidth;
+      } else if (viewport.scrollLeft >= loopWidth + stepPx) {
+        viewport.scrollLeft -= loopWidth;
+      }
+    }, { passive: true });
+
+    viewport.addEventListener('mouseenter', () => {
+      isHovering = true;
+    });
+    viewport.addEventListener('mouseleave', () => {
+      isHovering = false;
+    });
+    viewport.addEventListener('focusin', () => {
+      isHovering = true;
+    });
+    viewport.addEventListener('focusout', () => {
+      isHovering = false;
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      pauseUntil = Date.now() + 2500;
+      const loopWidth = getLoopWidth();
+      if (loopWidth > 0 && viewport.scrollLeft < stepPx) {
+        viewport.scrollLeft += loopWidth;
+        window.requestAnimationFrame(() => {
+          viewport.scrollBy({ left: -stepPx, behavior: 'smooth' });
+        });
+      } else {
+        viewport.scrollBy({ left: -stepPx, behavior: 'smooth' });
+      }
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      pauseUntil = Date.now() + 2500;
+      const loopWidth = getLoopWidth();
+      if (loopWidth > 0 && viewport.scrollLeft + stepPx >= loopWidth * 2) {
+        viewport.scrollLeft -= loopWidth;
+        window.requestAnimationFrame(() => {
+          viewport.scrollBy({ left: stepPx, behavior: 'smooth' });
+        });
+      } else {
+        viewport.scrollBy({ left: stepPx, behavior: 'smooth' });
+      }
+    });
+
+    if (!prefersReducedMotion) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('pagehide', () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    });
+  });
+</script>
+
+<style>
+  .marquee-viewport {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .marquee-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-clone {
+      display: none;
+    }
+  }
+</style>

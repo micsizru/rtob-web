@@ -1,0 +1,360 @@
+---
+import tr from '../i18n/tr.json';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+const rtobDropdownLinks = [
+  { href: '/biz-kimiz', label: tr.nav.whoWeAre },
+  { href: '/kurallar', label: tr.nav.rules },
+  { href: '/yonetim', label: tr.nav.team },
+  { href: '/iletisim', label: tr.nav.join },
+];
+
+const guidesDropdownLinks = [
+  { href: '/rehberler', label: tr.nav.allGuides, exact: true },
+  { href: '/rehberler/moskova', label: tr.nav.guideMoskova, exact: false },
+  { href: '/rehberler/st-petersburg', label: tr.nav.guideStPetersburg, exact: false },
+  { href: '/rehberler/nijniy-novgorod', label: tr.nav.guideNijniyNovgorod, exact: false },
+  { href: '/rehberler/vize', label: tr.nav.guideVize, exact: false },
+];
+
+const isActive = (href: string, exact = false) => {
+  if (href === '/' || exact) {
+    return currentPath === href || currentPath === `${href}/`;
+  }
+  return currentPath.startsWith(href);
+};
+
+const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
+const isGuidesActive = isActive('/rehberler');
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-sm">
+  <div class="rtob-container flex h-20 items-center justify-between gap-6">
+    <!-- Clean Logo Mark: clear space around mark, zero shadow/glow/border, NO text beside or underneath -->
+    <a
+      href="/"
+      aria-label={`${tr.brand.name} — ${tr.nav.home}`}
+      class="inline-flex shrink-0 items-center justify-center p-2 transition-opacity hover:opacity-85"
+    >
+      <img
+        src="/rtob-logo-seffaf.png"
+        alt={tr.brand.shortName}
+        width="52"
+        height="52"
+        class="rtob-logo-mark h-[52px] w-[52px]"
+      />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Ana menü" class="hidden items-center gap-2 lg:ml-auto lg:flex">
+      <a
+        href="/"
+        aria-current={isActive('/') ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+          isActive('/')
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {tr.nav.home}
+      </a>
+
+      <!-- RTÖB Dropdown (Hover + Click) -->
+      <div class="group relative" id="rtob-nav-dropdown">
+        <button
+          type="button"
+          id="rtob-dropdown-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="rtob-dropdown-menu"
+          class:list={[
+            'inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+            isRtobActive
+              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+          ]}
+        >
+          <span>{tr.nav.rtob}</span>
+          <svg
+            class="h-4 w-4 transition-transform duration-150 group-hover:rotate-180"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+
+        <div
+          id="rtob-dropdown-menu"
+          role="menu"
+          class="invisible absolute left-0 top-full z-50 w-56 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
+            {rtobDropdownLinks.map((link) => (
+              <a
+                href={link.href}
+                role="menuitem"
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'block px-4 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+                  isActive(link.href)
+                    ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-crimson)] hover:text-white'
+                    : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+                ]}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Rehberlerimiz Dropdown (Link + Hover/Click Menu) -->
+      <div class="group relative" id="guides-nav-dropdown">
+        <div
+          class:list={[
+            'inline-flex items-center rounded-[var(--radius-button)] font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+            isGuidesActive
+              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+          ]}
+        >
+          <a
+            href="/rehberler"
+            aria-current={isActive('/rehberler', true) ? 'page' : undefined}
+            class="py-2 pl-4 pr-1"
+          >
+            {tr.nav.guides}
+          </a>
+          <button
+            type="button"
+            id="guides-dropdown-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="guides-dropdown-menu"
+            aria-label={`${tr.nav.guides} alt menüsü`}
+            class="inline-flex items-center py-2 pl-0.5 pr-3"
+          >
+            <svg
+              class="h-4 w-4 transition-transform duration-150 group-hover:rotate-180"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="guides-dropdown-menu"
+          role="menu"
+          class="invisible absolute left-0 top-full z-50 w-60 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
+            {guidesDropdownLinks.map((link) => (
+              <a
+                href={link.href}
+                role="menuitem"
+                aria-current={isActive(link.href, link.exact) ? 'page' : undefined}
+                class:list={[
+                  'block px-4 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+                  isActive(link.href, link.exact)
+                    ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-crimson)] hover:text-white'
+                    : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+                ]}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/veriler"
+        aria-current={isActive('/veriler') ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+          isActive('/veriler')
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {tr.nav.stats}
+      </a>
+    </nav>
+
+    <!-- Desktop Primary Red CTA + Mobile Hamburger -->
+    <div class="flex items-center gap-3">
+      <a
+        href="/iletisim"
+        class="hidden rounded-xl bg-[var(--color-crimson)] px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center"
+      >
+        {tr.nav.join}
+      </a>
+
+      <button
+        type="button"
+        id="rtob-menu-toggle"
+        aria-expanded="false"
+        aria-controls="rtob-mobile-drawer"
+        aria-label={tr.nav.menuOpen}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)] lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Responsive Drawer -->
+  <div
+    id="rtob-mobile-drawer"
+    hidden
+    class="border-t border-[var(--color-border)] bg-white lg:hidden"
+  >
+    <nav aria-label="Mobil menü" class="rtob-container flex flex-col gap-1.5 py-4">
+      <a
+        href="/"
+        aria-current={isActive('/') ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+          isActive('/')
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {tr.nav.home}
+      </a>
+
+      <div class="my-1 border-y border-[var(--color-border)] py-2">
+        <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          {tr.nav.rtob}
+        </p>
+        {rtobDropdownLinks.slice(0, 3).map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+              isActive(link.href)
+                ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="mb-1 border-b border-[var(--color-border)] pb-2">
+        <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+          {tr.nav.guides}
+        </p>
+        {guidesDropdownLinks.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href, link.exact) ? 'page' : undefined}
+            class:list={[
+              'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+              isActive(link.href, link.exact)
+                ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <a
+        href="/veriler"
+        aria-current={isActive('/veriler') ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+          isActive('/veriler')
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {tr.nav.stats}
+      </a>
+
+      <a
+        href="/iletisim"
+        class="mt-2 inline-flex items-center justify-center rounded-xl bg-[var(--color-crimson)] px-5 py-3 font-[family-name:var(--font-display)] text-[15px] font-bold text-white transition-colors hover:bg-[#a60d26]"
+      >
+        {tr.nav.join}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('rtob-menu-toggle');
+    const drawer = document.getElementById('rtob-mobile-drawer');
+    if (toggle && drawer) {
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        drawer.hidden = isOpen;
+      });
+    }
+
+    const setupDropdown = (dropdownId, triggerId, menuId) => {
+      const dropdown = document.getElementById(dropdownId);
+      const trigger = document.getElementById(triggerId);
+      const menu = document.getElementById(menuId);
+      if (!dropdown || !trigger || !menu) return;
+
+      const setOpen = (open) => {
+        trigger.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('invisible', !open);
+        menu.classList.toggle('opacity-0', !open);
+        menu.classList.toggle('visible', open);
+        menu.classList.toggle('opacity-100', open);
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setOpen(!isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setOpen(false);
+        }
+      });
+    };
+
+    setupDropdown('rtob-nav-dropdown', 'rtob-dropdown-trigger', 'rtob-dropdown-menu');
+    setupDropdown('guides-nav-dropdown', 'guides-dropdown-trigger', 'guides-dropdown-menu');
+  })();
+</script>

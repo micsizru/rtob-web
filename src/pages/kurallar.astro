@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content as RulesContent, rawContent } from '../data/rules.md';
+
+const markdownText = typeof rawContent === 'function' ? rawContent() : '';
+
+interface RuleSection {
+  number: string;
+  title: string;
+  paragraphs: string[];
+  bullets: string[];
+}
+
+function parseRuleSections(md: string): { introNote: string | null; sections: RuleSection[] } {
+  const lines = md.split(/\r?\n/);
+  let introNote: string | null = null;
+  const sections: RuleSection[] = [];
+  let current: RuleSection | null = null;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    if (line.startsWith('>')) {
+      const noteText = line.replace(/^>\s*/, '').replace(/\*\*/g, '');
+      introNote = introNote ? `${introNote} ${noteText}` : noteText;
+      continue;
+    }
+
+    const headingMatch = line.match(/^##\s+(\d+)\.\s+(.+)$/);
+    if (headingMatch) {
+      if (current) sections.push(current);
+      current = {
+        number: headingMatch[1].padStart(2, '0'),
+        title: headingMatch[2].trim(),
+        paragraphs: [],
+        bullets: [],
+      };
+      continue;
+    }
+
+    if (line.startsWith('## ')) {
+      if (current) sections.push(current);
+      current = {
+        number: String(sections.length + 1).padStart(2, '0'),
+        title: line.replace(/^##\s+/, '').trim(),
+        paragraphs: [],
+        bullets: [],
+      };
+      continue;
+    }
+
+    if (line.startsWith('# ')) {
+      continue;
+    }
+
+    if (current) {
+      if (line.startsWith('- ') || line.startsWith('* ')) {
+        current.bullets.push(line.slice(2).trim());
+      } else {
+        current.paragraphs.push(line);
+      }
+    }
+  }
+
+  if (current) sections.push(current);
+  return { introNote, sections };
+}
+
+const { introNote, sections } = parseRuleSections(markdownText);
+---
+
+<BaseLayout
+  title="Kurallar — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) topluluk ilkeleri, çalışma esasları ve yaşam kuralları."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Topluluk İlkeleri ve Kurallar</h1>
+        {
+          introNote && (
+            <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-muted)]">
+              {introNote}
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="rtob-container">
+      {
+        sections.length > 0 ? (
+          <div class="grid max-w-4xl grid-cols-1 gap-5">
+            {sections.map((section) => (
+              <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-7">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-navy)] font-[family-name:var(--font-display)] text-sm font-bold text-white">
+                    {section.number}
+                  </span>
+                  <h2 class="text-xl">{section.title}</h2>
+                </div>
+
+                <div class="mt-4 max-w-prose space-y-3 text-[var(--color-text)]">
+                  {section.paragraphs.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {section.bullets.length > 0 && (
+                    <ul class="space-y-2 pt-1 text-[var(--color-text-muted)]">
+                      {section.bullets.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-crimson)]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="rtob-prose max-w-prose rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
+            <RulesContent />
+          </div>
+        )
+      }
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="/biz-kimiz"
+          class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+        >
+          Biz Kimiz?
+        </a>
+        <a
+          href="/iletisim"
+          class="inline-flex items-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+        >
+          Aramıza Katıl
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rtob-prose :global(h1),
+  .rtob-prose :global(h2),
+  .rtob-prose :global(h3) {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .rtob-prose :global(p) {
+    margin-bottom: 0.875rem;
+  }
+  .rtob-prose :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1rem;
+  }
+</style>

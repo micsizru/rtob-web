@@ -1,0 +1,77 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  city?: string | null;
+  university?: string | null;
+  photo?: string | null;
+  linkedin?: string | null;
+}
+
+const {
+  name,
+  role,
+  city = null,
+  university = null,
+  photo = null,
+  linkedin = null,
+} = Astro.props;
+
+const affiliation = university || null;
+---
+
+<article
+  class="group relative flex flex-col items-center rounded-xl border border-[#DCE2EC] bg-[#F4F6FA] p-5 text-center transition-all duration-200 hover:border-[#0D2B6B]/35 hover:shadow-sm"
+>
+  <div class="mx-auto flex h-44 w-44 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E2E7F0]">
+    {
+      photo ? (
+        <img
+          src={photo}
+          alt={name}
+          width="176"
+          height="176"
+          loading="lazy"
+          class="h-full w-full rounded-full object-cover"
+        />
+      ) : (
+        <svg
+          class="h-24 w-24 text-[#8A96A8]"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
+      )
+    }
+  </div>
+
+  <h3 class="mt-4 font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[#0D2B6B]">
+    {name}
+  </h3>
+
+  {
+    affiliation && (
+      <p class="mt-1 text-sm font-medium leading-snug text-[#C8102E]">
+        {affiliation}
+      </p>
+    )
+  }
+
+  {
+    linkedin && (
+      <div class="mt-3 opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+        <a
+          href={linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${name} — LinkedIn`}
+          class="inline-flex items-center gap-1 rounded-lg bg-[#0D2B6B] px-3 py-1.5 font-[family-name:var(--font-display)] text-xs font-semibold text-white transition-colors hover:bg-[#071638]"
+        >
+          LinkedIn →
+        </a>
+      </div>
+    )
+  }
+</article>

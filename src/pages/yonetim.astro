@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeamCard from '../components/TeamCard.astro';
+import teamData from '../data/team.json';
+
+interface TeamMember {
+  name: string;
+  role: string;
+  city?: string | null;
+  university?: string | null;
+  photo?: string | null;
+  linkedin?: string | null;
+  instagram?: string | null;
+  approved?: boolean;
+}
+
+const toArray = (val: unknown): TeamMember[] => {
+  if (Array.isArray(val)) return val as TeamMember[];
+  if (val && typeof val === 'object') return [val as TeamMember];
+  return [];
+};
+
+const isApproved = (member: TeamMember | undefined | null): member is TeamMember =>
+  Boolean(member && member.approved !== false);
+
+const rawData = teamData as Record<string, unknown>;
+const president = toArray(rawData.president).filter(isApproved);
+const coordination = toArray(rawData.coordination).filter(isApproved);
+const council = toArray(rawData.council).filter(isApproved);
+const advisors = toArray(rawData.advisors).filter(isApproved);
+const cityCoordinators = toArray(rawData.cityCoordinators).filter(isApproved);
+const universityReps = toArray(rawData.universityReps).filter(isApproved);
+
+const sections = [
+  {
+    id: 'heading-president',
+    title: 'RTÖB Başkanı',
+    members: president,
+    gridClass: 'mx-auto grid max-w-[260px] grid-cols-1 gap-6',
+    showUniversity: false,
+  },
+  {
+    id: 'heading-coordination',
+    title: 'Disiplin ve Koordinasyon',
+    members: coordination,
+    gridClass: 'mx-auto grid max-w-[260px] grid-cols-1 gap-6',
+    showUniversity: false,
+  },
+  {
+    id: 'heading-council',
+    title: 'Konsey',
+    members: council,
+    gridClass: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
+    showUniversity: false,
+  },
+  {
+    id: 'heading-advisors',
+    title: 'Danışmanlar & Gönüllüler',
+    members: advisors,
+    gridClass: 'mx-auto grid max-w-xl grid-cols-1 gap-6 sm:grid-cols-2',
+    showUniversity: false,
+  },
+  {
+    id: 'heading-cities',
+    title: 'Bölge / Şehir Temsilcileri',
+    members: cityCoordinators,
+    gridClass: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
+    showUniversity: true,
+  },
+  {
+    id: 'heading-universities',
+    title: 'Üniversite Temsilcileri',
+    members: universityReps,
+    gridClass: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
+    showUniversity: true,
+  },
+];
+---
+
+<BaseLayout
+  title="Yönetim — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) Başkanı, Disiplin ve Koordinasyon, Konsey, Danışmanlar & Gönüllüler, Bölge / Şehir Temsilcileri ve Üniversite Temsilcileri."
+>
+  <!-- Page Header -->
+  <section class="border-b border-[#DCE2EC] bg-[#F4F6FA] py-12 sm:py-14">
+    <div class="rtob-container text-center">
+      <h1>Yönetim</h1>
+      <div class="mx-auto mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+    </div>
+  </section>
+
+  <div class="rtob-container py-12">
+    {
+      sections.map((section, idx) => (
+        <section
+          aria-labelledby={section.id}
+          class:list={[idx > 0 && 'mt-12 border-t border-[#DCE2EC] pt-12']}
+        >
+          <div class="text-center">
+            <h2 id={section.id} class="text-2xl sm:text-3xl">
+              {section.title}
+            </h2>
+            <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+          </div>
+
+          {section.members.length > 0 ? (
+            <div class:list={['mt-8', section.gridClass]}>
+              {section.members.map((member) => (
+                <TeamCard
+                  name={member.name}
+                  role={member.role}
+                  city={member.city}
+                  university={section.showUniversity ? member.university : null}
+                  photo={member.photo}
+                  linkedin={member.linkedin}
+                />
+              ))}
+            </div>
+          ) : (
+            <div class="mx-auto mt-8 max-w-xl rounded-xl border border-[#DCE2EC] bg-[#F4F6FA] p-6 text-center">
+              <p class="font-[family-name:var(--font-display)] text-sm font-bold text-[#0D2B6B]">
+                Onaylı Temsilci Listesi Güncelleniyor
+              </p>
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

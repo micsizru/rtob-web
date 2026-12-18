@@ -1,0 +1,114 @@
+{
+  "president": [
+    {
+      "name": "Meriç Doruk Kaymakçıoğlu",
+      "role": "RTÖB Başkanı",
+      "university": "Rusya Halklar Dostluğu Üniversitesi (RUDN)",
+      "city": "Moskova",
+      "photo": "/images/team/meric-doruk-kaymakcioglu.jpg",
+      "linkedin": null,
+      "approved": true
+    }
+  ],
+  "coordination": [
+    {
+      "name": "Abdullah Demil",
+      "role": "Disiplin ve Koordinasyon Sorumlusu",
+      "university": "RTÖB Merkez Koordinasyon",
+      "city": "Moskova",
+      "photo": null,
+      "linkedin": null,
+      "approved": true
+    }
+  ],
+  "advisors": [
+    {
+      "name": "Av. Deniz Gökberk Ekinli",
+      "role": "Hukuk Danışmanı",
+      "university": "RTÖB Danışma",
+      "city": "Moskova",
+      "photo": null,
+      "linkedin": null,
+      "approved": true
+    },
+    {
+      "name": "Atilla Özdemir",
+      "role": "Sağlık / Diş Hekimi Danışmanı",
+      "university": "RTÖB Danışma",
+      "city": "Moskova",
+      "photo": null,
+      "linkedin": null,
+      "approved": true
+    }
+  ],
+  "council": [
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Moskova Devlet Üniversitesi (MGU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Rusya Halklar Dostluğu Üniversitesi (RUDN)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "St. Petersburg Devlet Üniversitesi (SPbGU)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Yüksek Ekonomi Okulu (HSE)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "MGIMO", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Kazan Federal Üniversitesi (KFU)", "city": "Kazan", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Ural Federal Üniversitesi (UrFU)", "city": "Yekaterinburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Büyük Petro St. Petersburg Politeknik Üniversitesi (SPbPU)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Ulusal Bilim ve Teknoloji Üniversitesi (MISIS)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Ulusal Nükleer Araştırmalar Üniversitesi (MEPhI)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Lobaçevskiy Nijniy Novgorod Devlet Üniversitesi (NNGU)", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Seçenov Üniversitesi", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Bauman Moskova Devlet Teknik Üniversitesi (MGTU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Tomsk Devlet Üniversitesi (TSU)", "city": "Tomsk", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "ITMO Üniversitesi", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true }
+  ],
+  "cityCoordinators": [
+    { "name": "Ertuğrul Arslan", "role": "Bölge / Şehir Temsilcisi", "university": "Moskova Koordinasyonu", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Sedat Özaras", "role": "Bölge / Şehir Temsilcisi", "university": "St. Petersburg Koordinasyonu", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Seydi Emre Yiğit", "role": "Bölge / Şehir Temsilcisi", "university": "Kazan Koordinasyonu", "city": "Kazan", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Okan Özer", "role": "Bölge / Şehir Temsilcisi", "university": "Nijniy Novgorod Koordinasyonu", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Yusuf Moğultay", "role": "Bölge / Şehir Temsilcisi", "university": "Yekaterinburg Koordinasyonu", "city": "Yekaterinburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Bölge / Şehir Temsilcisi", "university": "Tomsk Koordinasyonu", "city": "Tomsk", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Bölge / Şehir Temsilcisi", "university": "Saratov Koordinasyonu", "city": "Saratov", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Bölge / Şehir Temsilcisi", "university": "Stavropol Koordinasyonu", "city": "Stavropol", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Bölge / Şehir Temsilcisi", "university": "Tümen Koordinasyonu", "city": "Tümen", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Bölge / Şehir Temsilcisi", "university": "Nalçik Koordinasyonu", "city": "Nalçik", "photo": null, "linkedin": null, "approved": true }
+  ],
+  "universityReps": [
+    { "name": "Meriç Doruk Kaymakçıoğlu", "role": "Üniversite Temsilcisi", "university": "Rusya Halklar Dostluğu Üniversitesi (RUDN)", "city": "Moskova", "photo": "/images/team/meric-doruk-kaymakcioglu.jpg", "linkedin": null, "approved": true },
+    { "name": "Nilüfer Bedir", "role": "Üniversite Temsilcisi", "university": "Yüksek Ekonomi Okulu (HSE)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Seydi Emre Yiğit", "role": "Üniversite Temsilcisi", "university": "Kazan Federal Üniversitesi (KFU)", "city": "Kazan", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Sedat Özaras", "role": "Üniversite Temsilcisi", "university": "St. Petersburg Devlet Üniversitesi (SPbGU) & SPbGEU", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ramazan Uğur Durak", "role": "Üniversite Temsilcisi", "university": "Ural Federal Üniversitesi (UrFU)", "city": "Yekaterinburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Emre Can Eroğlu", "role": "Üniversite Temsilcisi", "university": "ITMO Üniversitesi", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Yusuf Emre Topçu", "role": "Üniversite Temsilcisi", "university": "Bauman Moskova Devlet Teknik Üniversitesi (MGTU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ertuğrulgazi Arslan", "role": "Üniversite Temsilcisi", "university": "Puşkin Devlet Rus Dili Enstitüsü", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Fatih Akay", "role": "Üniversite Temsilcisi", "university": "Lobaçevskiy Nijniy Novgorod Devlet Üniversitesi (NNGU)", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Murat Hergül", "role": "Üniversite Temsilcisi", "university": "Moskova Havacılık Enstitüsü (MAI)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Aslı Kuzgun", "role": "Üniversite Temsilcisi", "university": "Moskova Pedagoji Devlet Üniversitesi (MPGU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Rüstem Resul Öter", "role": "Üniversite Temsilcisi", "university": "Kuzey Kafkasya Federal Üniversitesi (SKFU)", "city": "Stavropol", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Naime Galata", "role": "Üniversite Temsilcisi", "university": "Ulusal Nükleer Araştırmalar Üniversitesi (MEPhI)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Raşit Çopur", "role": "Üniversite Temsilcisi", "university": "Moskova Politeknik Üniversitesi", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayten Ünverdi", "role": "Üniversite Temsilcisi", "university": "Seçenov Üniversitesi", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Hakan Aktoka", "role": "Üniversite Temsilcisi", "university": "Rusya Ulaştırma Üniversitesi (RUT / MIIT)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Mustafa Keser", "role": "Üniversite Temsilcisi", "university": "Tümen Devlet Üniversitesi (TyumGU)", "city": "Tümen", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Fatih Furkan Beyazoğlu", "role": "Üniversite Temsilcisi", "university": "Novosibirsk Devlet Üniversitesi (NGU)", "city": "Novosibirsk", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Erdem Koşucu", "role": "Üniversite Temsilcisi", "university": "Güney Federal Üniversitesi (SFedU)", "city": "Rostov-na-Donu", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Çağatay Vural", "role": "Üniversite Temsilcisi", "university": "Devlet Akademik Beşeri Bilimler Üniversitesi (GAUGN)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Cansın Kılıç", "role": "Üniversite Temsilcisi", "university": "Moskova Enerji Enstitüsü (MPEI)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "Büyük Petro St. Petersburg Politeknik Üniversitesi (SPbPU)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Rusya Federasyonu Hükümeti Finans Üniversitesi (FinU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "Kazan Devlet Mimarlık ve İnşaat Üniversitesi (KSUAE)", "city": "Kazan", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Nijniy Novgorod Devlet Dilbilim Üniversitesi (NGLU)", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "Tomsk Devlet Üniversitesi (TSU)", "city": "Tomsk", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Amiral Makarov Devlet Denizcilik ve İç Su Taşımacılığı Üniversitesi (GUMRF)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "Kuban Devlet Üniversitesi (KubGU)", "city": "Krasnodar", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Moskova Devlet Dilbilim Üniversitesi (MGLU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "Saratov Devlet Teknik Üniversitesi (SGTU)", "city": "Saratov", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Moskova Devlet Üniversitesi (MGU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "RTU MIREA", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "Minin Üniversitesi", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ahmet Mehmet", "role": "Üniversite Temsilcisi", "university": "St. Petersburg Devlet Elektroteknik Üniversitesi (LETI)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Ayşe Zeynep", "role": "Üniversite Temsilcisi", "university": "MGIMO", "city": "Moskova", "photo": null, "linkedin": null, "approved": true }
+  ],
+  "universityRepsSummary": {
+    "activeCountDisplay": "35+",
+    "note": "60 üniversitede aktif öğrenci ağı; 35+ üniversitede doğrudan temsilcilik."
+  }
+}

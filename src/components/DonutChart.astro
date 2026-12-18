@@ -1,0 +1,353 @@
+---
+export interface DonutSubgroup {
+  name: string;
+  percentage: number;
+}
+
+export interface DonutSegment {
+  name?: string;
+  label?: string;
+  percentage: number;
+  valueLabel?: string;
+  sublabel?: string;
+  color?: string;
+  subgroups?: DonutSubgroup[];
+}
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  centerValue: string;
+  centerLabel: string;
+  items?: DonutSegment[];
+  segments?: DonutSegment[];
+}
+
+const DEFAULT_PALETTE = [
+  '#0D2B6B',
+  '#C8102E',
+  '#1E40AF',
+  '#3B82F6',
+  '#0F766E',
+  '#D97706',
+  '#64748B',
+  '#94A3B8',
+];
+
+const { id, title, subtitle, centerValue, centerLabel, items, segments } = Astro.props;
+const rawItems = items ?? segments ?? [];
+
+const RADIUS = 84;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+let cumulativePct = 0;
+const computedSegments = rawItems.map((seg, index) => {
+  const displayLabel = seg.name ?? seg.label ?? '';
+  const color = seg.color ?? DEFAULT_PALETTE[index % DEFAULT_PALETTE.length];
+  const dashLength = (seg.percentage / 100) * CIRCUMFERENCE;
+  const dashOffset = -((cumulativePct / 100) * CIRCUMFERENCE);
+  cumulativePct += seg.percentage;
+
+  const formattedPct = `%${seg.percentage.toFixed(1).replace('.', ',')}`;
+  const subgroups = Array.isArray(seg.subgroups) ? seg.subgroups : [];
+
+  return {
+    ...seg,
+    displayLabel,
+    index,
+    color,
+    dashLength,
+    dashOffset,
+    formattedPct,
+    subgroups,
+  };
+});
+---
+
+<article
+  class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-xs"
+  data-donut-chart={id}
+  data-default-value={centerValue}
+  data-default-label={centerLabel}
+>
+  <header class="mb-5">
+    <h3 class="font-display text-lg font-bold text-[var(--color-navy)]">{title}</h3>
+    {subtitle && (
+      <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">{subtitle}</p>
+    )}
+  </header>
+
+  <div class="relative mx-auto mb-6 aspect-square w-52 max-w-full sm:w-56">
+    <svg
+      viewBox="0 0 220 220"
+      class="h-full w-full overflow-visible"
+      role="img"
+      aria-label={`${title} dağılım grafiği`}
+    >
+      <circle
+        cx="110"
+        cy="110"
+        r={RADIUS}
+        fill="none"
+        stroke="var(--color-surface)"
+        stroke-width="24"
+      />
+      <g transform="rotate(-90 110 110)">
+        {computedSegments.map((seg) => (
+          <circle
+            cx="110"
+            cy="110"
+            r={RADIUS}
+            fill="none"
+            stroke={seg.color}
+            stroke-width="24"
+            stroke-dasharray={`${seg.dashLength} ${CIRCUMFERENCE}`}
+            stroke-dashoffset={seg.dashOffset}
+            class="donut-slice cursor-pointer transition-all duration-200 focus:outline-none"
+            tabindex="0"
+            data-segment-index={seg.index}
+            data-label={seg.displayLabel}
+            data-pct={seg.formattedPct}
+            data-val={seg.valueLabel ?? ''}
+            aria-label={`${seg.displayLabel}: ${seg.formattedPct}${seg.valueLabel ? ` (${seg.valueLabel})` : ''}`}
+          />
+        ))}
+      </g>
+    </svg>
+
+    <div
+      class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-10 text-center"
+      aria-live="polite"
+    >
+      <span
+        class="donut-center-value font-display text-lg font-extrabold leading-tight text-[var(--color-navy)] sm:text-xl"
+      >
+        {centerValue}
+      </span>
+      <span
+        class="donut-center-label mt-1 text-[11px] font-semibold leading-snug text-[var(--color-text-muted)] empty:hidden sm:text-xs"
+      >
+        {centerLabel}
+      </span>
+      <span
+        class="donut-center-sub mt-0.5 hidden text-[11px] font-medium text-[var(--color-crimson)]"
+      >
+      </span>
+    </div>
+  </div>
+
+  <ul class="mt-auto space-y-1.5" role="list">
+    {computedSegments.map((seg) => {
+      const hasSubgroups = seg.subgroups.length > 0;
+      const panelId = `${id}-sub-${seg.index}`;
+      return (
+        <li data-legend-group>
+          <button
+            type="button"
+            class="donut-legend-item flex w-full items-start justify-between gap-3 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-[#F4F6FA] focus-visible:bg-[#F4F6FA]"
+            data-segment-index={seg.index}
+            data-label={seg.displayLabel}
+            data-pct={seg.formattedPct}
+            data-val={seg.valueLabel ?? ''}
+            data-has-subgroups={hasSubgroups ? 'true' : 'false'}
+            aria-expanded={hasSubgroups ? 'false' : undefined}
+            aria-controls={hasSubgroups ? panelId : undefined}
+            title={seg.displayLabel}
+          >
+            <span class="flex items-start gap-2.5">
+              <span
+                class="mt-1.5 h-3 w-3 shrink-0 rounded-full"
+                style={`background-color: ${seg.color};`}
+                aria-hidden="true"
+              />
+              <span>
+                <span class="flex items-center gap-1.5 text-sm font-medium leading-snug text-[var(--color-text)]">
+                  <span>{seg.displayLabel}</span>
+                  {hasSubgroups && (
+                    <span
+                      class="donut-chevron inline-block text-xs text-[var(--color-text-muted)] transition-transform duration-200"
+                      aria-hidden="true"
+                    >
+                      ▸
+                    </span>
+                  )}
+                </span>
+                {seg.sublabel && (
+                  <span class="mt-0.5 block text-[11px] leading-snug text-[var(--color-text-muted)]">
+                    {seg.sublabel}
+                  </span>
+                )}
+              </span>
+            </span>
+
+            <span class="flex shrink-0 items-center gap-2 pt-0.5">
+              {seg.valueLabel && (
+                <span class="text-xs font-medium text-[var(--color-text-muted)]">
+                  {seg.valueLabel}
+                </span>
+              )}
+              <span class="font-display text-sm font-bold text-[var(--color-navy)] tabular-nums">
+                {seg.formattedPct}
+              </span>
+            </span>
+          </button>
+
+          {hasSubgroups && (
+            <ul
+              id={panelId}
+              data-subgroup-panel
+              class="mt-1 ml-6 hidden space-y-1.5 rounded-xl bg-[#F4F6FA] px-3.5 py-2.5"
+              role="list"
+            >
+              {seg.subgroups.map((sub) => (
+                <li class="flex items-baseline justify-between gap-3 text-xs leading-snug">
+                  <span class="text-[var(--color-text)]">{sub.name}</span>
+                  <span class="shrink-0 font-display font-bold text-[var(--color-navy)] tabular-nums">
+                    %{sub.percentage.toFixed(1).replace('.', ',')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</article>
+
+<style>
+  .donut-slice.is-active {
+    stroke-width: 29;
+  }
+  .donut-slice.is-dimmed {
+    opacity: 0.32;
+  }
+  .donut-legend-item.is-active {
+    background-color: var(--color-navy-soft);
+  }
+  .donut-legend-item.is-dimmed {
+    opacity: 0.55;
+  }
+  .donut-legend-item[aria-expanded='true'] .donut-chevron {
+    transform: rotate(90deg);
+    color: var(--color-navy);
+  }
+</style>
+
+<script>
+  function initDonutCharts() {
+    const charts = document.querySelectorAll<HTMLElement>('[data-donut-chart]');
+
+    charts.forEach((chart) => {
+      if (chart.dataset.initialized === 'true') return;
+      chart.dataset.initialized = 'true';
+
+      const defaultVal = chart.dataset.defaultValue ?? '';
+      const defaultLabel = chart.dataset.defaultLabel ?? '';
+
+      const centerValEl = chart.querySelector<HTMLElement>('.donut-center-value');
+      const centerLabelEl = chart.querySelector<HTMLElement>('.donut-center-label');
+      const centerSubEl = chart.querySelector<HTMLElement>('.donut-center-sub');
+      const slices = Array.from(chart.querySelectorAll<SVGCircleElement>('.donut-slice'));
+      const legendItems = Array.from(chart.querySelectorAll<HTMLButtonElement>('.donut-legend-item'));
+
+      let pinnedIndex: number | null = null;
+
+      function applyHighlight(activeIndex: number | null) {
+        slices.forEach((slice) => {
+          const idx = Number(slice.dataset.segmentIndex);
+          slice.classList.toggle('is-active', activeIndex !== null && idx === activeIndex);
+          slice.classList.toggle('is-dimmed', activeIndex !== null && idx !== activeIndex);
+        });
+
+        legendItems.forEach((item) => {
+          const idx = Number(item.dataset.segmentIndex);
+          item.classList.toggle('is-active', activeIndex !== null && idx === activeIndex);
+          item.classList.toggle('is-dimmed', activeIndex !== null && idx !== activeIndex);
+        });
+
+        if (activeIndex === null) {
+          if (centerValEl) centerValEl.textContent = defaultVal;
+          if (centerLabelEl) centerLabelEl.textContent = defaultLabel;
+          if (centerSubEl) {
+            centerSubEl.textContent = '';
+            centerSubEl.classList.add('hidden');
+          }
+          return;
+        }
+
+        const target = slices.find((s) => Number(s.dataset.segmentIndex) === activeIndex);
+        if (!target) return;
+
+        if (centerValEl) centerValEl.textContent = target.dataset.pct ?? defaultVal;
+        if (centerLabelEl) centerLabelEl.textContent = target.dataset.label ?? defaultLabel;
+        if (centerSubEl) {
+          const val = target.dataset.val ?? '';
+          if (val) {
+            centerSubEl.textContent = val;
+            centerSubEl.classList.remove('hidden');
+          } else {
+            centerSubEl.textContent = '';
+            centerSubEl.classList.add('hidden');
+          }
+        }
+      }
+
+      slices.forEach((slice) => {
+        const idx = Number(slice.dataset.segmentIndex);
+
+        slice.addEventListener('mouseenter', () => {
+          if (pinnedIndex === null) applyHighlight(idx);
+        });
+        slice.addEventListener('mouseleave', () => {
+          if (pinnedIndex === null) applyHighlight(null);
+        });
+        slice.addEventListener('focus', () => {
+          if (pinnedIndex === null) applyHighlight(idx);
+        });
+        slice.addEventListener('blur', () => {
+          if (pinnedIndex === null) applyHighlight(null);
+        });
+        slice.addEventListener('click', () => {
+          pinnedIndex = pinnedIndex === idx ? null : idx;
+          applyHighlight(pinnedIndex);
+        });
+      });
+
+      legendItems.forEach((btn) => {
+        const idx = Number(btn.dataset.segmentIndex);
+        const hasSubgroups = btn.dataset.hasSubgroups === 'true';
+        const group = btn.closest<HTMLElement>('[data-legend-group]');
+        const panel = group?.querySelector<HTMLElement>('[data-subgroup-panel]');
+
+        btn.addEventListener('mouseenter', () => {
+          if (pinnedIndex === null) applyHighlight(idx);
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (pinnedIndex === null) applyHighlight(null);
+        });
+        btn.addEventListener('focus', () => {
+          if (pinnedIndex === null) applyHighlight(idx);
+        });
+        btn.addEventListener('blur', () => {
+          if (pinnedIndex === null) applyHighlight(null);
+        });
+
+        btn.addEventListener('click', () => {
+          if (hasSubgroups && panel) {
+            const isOpen = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!isOpen));
+            panel.classList.toggle('hidden', isOpen);
+          }
+
+          pinnedIndex = pinnedIndex === idx ? null : idx;
+          applyHighlight(pinnedIndex);
+        });
+      });
+    });
+  }
+
+  initDonutCharts();
+  document.addEventListener('astro:page-load', initDonutCharts);
+</script>

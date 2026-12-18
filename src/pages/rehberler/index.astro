@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import tr from '../../i18n/tr.json';
+
+const guides = [
+  {
+    href: '/rehberler/moskova',
+    city: 'Moskova',
+    title: 'Moskova İlk Varış Rehberi',
+    description:
+      'Moskova’ya varış sonrası havalimanı ulaşımı, metro ve Troika kartı, kayıt (registratsiya), banka hesabı, SIM kart ve temel öğrenci yaşamı adımları.',
+  },
+  {
+    href: '/rehberler/st-petersburg',
+    city: 'St. Petersburg',
+    title: 'St. Petersburg İlk Varış Rehberi',
+    description:
+      'St. Petersburg’da ilk günler: Pulkovo ulaşımı, Podorojnik kartı, vize/kayıt işlemleri, yurt ve konaklama süreci ile günlük yaşam ipuçları.',
+  },
+  {
+    href: '/rehberler/nijniy-novgorod',
+    city: 'Nijniy Novgorod',
+    title: 'Nijniy Novgorod İlk Varış Rehberi',
+    description:
+      'Nijniy Novgorod’a yeni gelen öğrenciler için şehir içi ulaşım, evrak ve sağlık sigortası prosedürleri, banka işlemleri ve kampüs yaşamı rehberi.',
+  },
+  {
+    href: '/rehberler/vize',
+    city: 'Bursiyerler İçin',
+    title: 'Rusya Öğrenci Vizesi Rehberi',
+    description:
+      'Türkiye’den başvuran yeni bursiyerler ve öğrenimine devam eden öğrenciler için Telex kodu, vize merkezi şubeleri, evraklar ve ücretler rehberi.',
+  },
+];
+---
+
+<BaseLayout
+  title="Rehberlerimiz — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Federasyonu’na yeni gelen Türk öğrenciler için Moskova, St. Petersburg ve Nijniy Novgorod şehir rehberleri."
+>
+  <!-- Page Header -->
+  <section class="border-b border-[#DCE2EC] bg-[#F4F6FA] py-6 sm:py-8">
+    <div class="rtob-container text-center">
+      <h1>{tr.nav.guides}</h1>
+      <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+      <p class="mx-auto mt-2.5 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
+        Siz de faydalı gördüğünüz yazılarınızı ve rehberlerinizi bizimle iletişime geçerek sitemize ekletebilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <!-- City Guides Grid -->
+  <section class="rtob-container py-8">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        guides.map((guide) => (
+          <a
+            href={guide.href}
+            class="group flex flex-col justify-between rounded-xl border border-[#DCE2EC] bg-[#F4F6FA] p-6 transition-all hover:border-[#0D2B6B]/40 hover:bg-white hover:shadow-md"
+          >
+            <div>
+              <span class="inline-block rounded-full bg-[#0D2B6B]/10 px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[#0D2B6B]">
+                {guide.city}
+              </span>
+              <h2 class="mt-4 font-[family-name:var(--font-display)] text-xl font-bold text-[#0D2B6B]">
+                {guide.title}
+              </h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                {guide.description}
+              </p>
+            </div>
+
+            <div class="mt-6 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-sm font-bold text-[#C8102E] transition-transform group-hover:translate-x-0.5">
+              <span>Rehberi İncele</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
