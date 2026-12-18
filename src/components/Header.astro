@@ -7,7 +7,12 @@ interface Props {
   lang?: 'tr' | 'ru';
 }
 
-const { currentPath = Astro.url.pathname, lang = 'tr' } = Astro.props;
+const { currentPath: rawCurrentPath = Astro.url.pathname, lang = 'tr' } = Astro.props;
+const baseUrl = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const currentPath =
+  baseUrl && baseUrl !== '/' && rawCurrentPath.startsWith(baseUrl)
+    ? rawCurrentPath.slice(baseUrl.length) || '/'
+    : rawCurrentPath;
 const dict = lang === 'ru' ? ru : tr;
 const prefix = lang === 'ru' ? '/ru' : '';
 const homeHref = lang === 'ru' ? '/ru' : '/';
