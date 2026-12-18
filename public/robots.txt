@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://micsizru.github.io/rtob-web/sitemap-index.xml
