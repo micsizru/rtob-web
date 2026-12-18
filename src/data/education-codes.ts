@@ -49,11 +49,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Matematik ve Mekanik',
     summary: 'Teorik matematik, uygulamalı matematik, bilgisayar bilimleriyle kesişen algoritmik eğitimler ve istatistik.',
     programs: [
-      { code: '01.03.01', ru: 'Математика', tr: 'Matematik', level: 'Lisans (03)', note: 'TR: Matematik' },
-      { code: '01.03.02', ru: 'Прикладная математика и информатика', tr: 'Uygulamalı Matematik ve Bilişim', level: 'Lisans (03)', note: 'TR: Matematik Mühendisliği / Bilgisayar Bilimleri' },
-      { code: '01.03.03', ru: 'Механика и математическое моделирование', tr: 'Mekanik ve Matematiksel Modelleme', level: 'Lisans (03)' },
-      { code: '01.03.04', ru: 'Прикладная математика', tr: 'Uygulamalı Matematik', level: 'Lisans (03)' },
-      { code: '01.03.05', ru: 'Статистика', tr: 'İstatistik', level: 'Lisans (03)', note: 'TR: İstatistik / Veri Analizi' },
+      { code: '01.03.01', ru: 'Математика', tr: 'Matematik', level: 'Lisans (03)', note: 'Soyut cebir, analiz, diferansiyel denklemler ve teorik ispat ağırlıklı klasik temel bilim eğitimidir. Mezunlar akademinin yanı sıra finans, sigorta ve veri modelleme alanlarında çalışır.' },
+      { code: '01.03.02', ru: 'Прикладная математика и информатика', tr: 'Uygulamalı Matematik ve Bilişim', level: 'Lisans (03)', note: 'Ağır matematik temeliyle algoritma tasarımı, yapay zekâ ve programlamayı birleştirir. Türkiye’deki Matematik Mühendisliği veya teorik Bilgisayar Bilimleri çizgisine çok yakındır.' },
+      { code: '01.03.03', ru: 'Механика и математическое моделирование', tr: 'Mekanik ve Matematiksel Modelleme', level: 'Lisans (03)', note: 'Fiziksel olayların ve mühendislik sistemlerinin bilgisayarlı matematiksel modellerini kurmaya odaklanır. Özellikle havacılık, savunma ve enerji simülasyonlarında karşılık bulur.' },
+      { code: '01.03.04', ru: 'Прикладная математика', tr: 'Uygulamalı Matematik', level: 'Lisans (03)', note: 'Sayısal yöntemler, optimizasyon ve yöneylem araştırması gibi reel dünya problemlerinin matematiksel çözümünü öğretir. Mühendislik ve ekonomi analizinde güçlü bir altyapı sunar.' },
+      { code: '01.03.05', ru: 'Статистика', tr: 'İstatistik', level: 'Lisans (03)', note: 'Olasılık kuramı, veri analizi ve ekonometrik tahmin yöntemleri üzerine uzmanlaştırır. Bankacılık, araştırma şirketleri ve veri bilimi rollerine doğrudan geçiş sağlar.' },
     ],
   },
   {
@@ -63,9 +63,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Bilgisayar ve Bilişim Bilimleri',
     summary: 'Mühendislik grubundaki (09) programlara kıyasla teorik bilgisayar bilimleri ve matematik ağırlığı daha yüksektir.',
     programs: [
-      { code: '02.03.01', ru: 'Математика и компьютерные науки', tr: 'Matematik ve Bilgisayar Bilimleri', level: 'Lisans (03)' },
-      { code: '02.03.02', ru: 'Фундаментальная информатика и информационные технологии', tr: 'Temel Bilişim ve Bilgi Teknolojileri', level: 'Lisans (03)' },
-      { code: '02.03.03', ru: 'Математическое обеспечение и администрирование информационных систем', tr: 'Bilgi Sistemlerinin Matematiksel Yazılımı ve Yönetimi', level: 'Lisans (03)' },
+      { code: '02.03.01', ru: 'Математика и компьютерные науки', tr: 'Matematik ve Bilgisayar Bilimleri', level: 'Lisans (03)', note: 'Algoritmaların ve kriptografinin matematiksel kökenlerine inen yoğun teorik programdır. Büyük veri ve makine öğrenmesi alanında araştırma odaklı kariyer hedefleyenlere hitap eder.' },
+      { code: '02.03.02', ru: 'Фундаментальная информатика и информационные технологии', tr: 'Temel Bilişim ve Bilgi Teknolojileri', level: 'Lisans (03)', note: 'Derleyiciler, işletim sistemleri ve dağıtık hesaplama gibi bilişimin çekirdek konularını işler. Mühendislik grubundaki (09) bölümlere göre yazılım mimarisi ve kuram tarafı daha ağırdır.' },
+      { code: '02.03.03', ru: 'Математическое обеспечение и администрирование информационных систем', tr: 'Bilgi Sistemlerinin Matematiksel Yazılımı ve Yönetimi', level: 'Lisans (03)', note: 'Kurumsal ağlar, veritabanları ve karmaşık bilgi sistemlerinin matematiksel altyapısını ve yönetimini öğretir. Hem sistem yöneticiliği hem backend yazılım geliştirme becerisi kazandırır.' },
     ],
   },
   {
@@ -75,9 +75,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Fizik ve Astronomi',
     summary: 'Temel fizik, uygulamalı matematik-fizik (MFTI ekolü) ve radyofizik alanlarını kapsar.',
     programs: [
-      { code: '03.03.01', ru: 'Прикладные математика и физика', tr: 'Uygulamalı Matematik ve Fizik', level: 'Lisans (03)', note: 'TR: Fizik Mühendisliği' },
-      { code: '03.03.02', ru: 'Физика', tr: 'Fizik', level: 'Lisans (03)', note: 'TR: Fizik' },
-      { code: '03.03.03', ru: 'Радиофизика', tr: 'Radyofizik', level: 'Lisans (03)' },
+      { code: '03.03.01', ru: 'Прикладные математика и физика', tr: 'Uygulamalı Matematik ve Fizik', level: 'Lisans (03)', note: 'MFTI gibi köklü enstitülerle özdeşleşen, ağır matematik-fizik ve mühendislik uygulaması içeren elit bir programdır. Türkiye’deki Fizik Mühendisliğinin daha araştırma yoğun karşılığıdır.' },
+      { code: '03.03.02', ru: 'Физика', tr: 'Fizik', level: 'Lisans (03)', note: 'Mekanik, elektromanyetizma, kuantum ve katıhal fiziğini deneysel ve teorik olarak kapsar. Mezunlar Ar-Ge merkezleri, yüksek teknoloji sanayisi veya akademiye yönelir.' },
+      { code: '03.03.03', ru: 'Радиофизика', tr: 'Radyofizik', level: 'Lisans (03)', note: 'Elektromanyetik dalgalar, sinyal işleme ve haberleşme fiziğine odaklanır. Telekomünikasyon, radar ve uydu teknolojilerinde teknik uzmanlık sağlar.' },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Kimya',
     summary: 'Saf kimya ve ileri malzemelerin kimya-fizik-mekanik temelli disiplinlerarası eğitimi.',
     programs: [
-      { code: '04.03.01', ru: 'Химия', tr: 'Kimya', level: 'Lisans (03)', note: 'TR: Kimya' },
-      { code: '04.03.02', ru: 'Химия, физика и механика материалов', tr: 'Malzemelerin Kimyası, Fiziği ve Mekaniği', level: 'Lisans (03)' },
+      { code: '04.03.01', ru: 'Химия', tr: 'Kimya', level: 'Lisans (03)', note: 'Organik, anorganik, analitik ve fizikokimya alanlarında yoğun laboratuvar eğitimi verir. İlaç, kozmetik, petrokimya ve kalite kontrol laboratuvarlarında geniş iş alanı sunar.' },
+      { code: '04.03.02', ru: 'Химия, физика и механика материалов', tr: 'Malzemelerin Kimyası, Fiziği ve Mekaniği', level: 'Lisans (03)', note: 'Yeni nesil kompozit, polimer ve nanomalzemelerin özelliklerini inceleyen disiplinlerarası bir bölümdür. Klasik kimyadan farklı olarak fizik ve malzeme mekaniği dersleri de ağırlıktadır.' },
     ],
   },
   {
@@ -124,11 +124,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Mimarlık',
     summary: 'Mimarlık (5 yıl lisans veya uzmanlık olabilen üniversiteler vardır), restorasyon, kentsel tasarım ve şehir planlama.',
     programs: [
-      { code: '07.03.01', ru: 'Архитектура', tr: 'Mimarlık', level: 'Lisans (03)', note: 'Rusya’da lisans olsa dahi genellikle 5 yıl sürer' },
-      { code: '07.03.02', ru: 'Реконструкция и реставрация архитектурного наследия', tr: 'Mimari Mirasın Rekonstrüksiyonu ve Restorasyonu', level: 'Lisans (03)' },
-      { code: '07.03.03', ru: 'Дизайн архитектурной среды', tr: 'Mimari Çevre Tasarımı', level: 'Lisans (03)', note: 'TR: İç Mimarlık / Çevre Tasarımı kesişimi' },
-      { code: '07.03.04', ru: 'Градостроительство', tr: 'Şehir ve Bölge Planlama (Şehircilik)', level: 'Lisans (03)', note: 'TR: Şehir ve Bölge Planlama' },
-      { code: '07.05.01', ru: 'Архитектура', tr: 'Mimarlık (Uzmanlık)', level: 'Uzmanlık (05)' },
+      { code: '07.03.01', ru: 'Архитектура', tr: 'Mimarlık', level: 'Lisans (03)', note: 'Bina tasarımı, yapı bilgisi, proje stüdyoları ve mimarlık tarihini birleştirir. Rusya’da lisans kodu (03) taşımasına rağmen eğitim süresi genellikle 5 yıldır ve çizim/yetenek sınavı istenir.' },
+      { code: '07.03.02', ru: 'Реконструкция и реставрация архитектурного наследия', tr: 'Mimari Mirasın Rekonstrüksiyonu ve Restorasyonu', level: 'Lisans (03)', note: 'Tarihî yapıların belgelenmesi, güçlendirilmesi ve aslına uygun onarılmasına odaklanır. Özellikle St. Petersburg ve Moskova’daki köklü mimarlık okullarında çok güçlüdür.' },
+      { code: '07.03.03', ru: 'Дизайн архитектурной среды', tr: 'Mimari Çevre Tasarımı', level: 'Lisans (03)', note: 'İç mekân tasarımı ile kentsel/açık alan peyzaj düzenlemesini bir arada işler. Türkiye’deki İç Mimarlık ve Çevre Tasarımı bölümlerine en yakın karşılıktır.' },
+      { code: '07.03.04', ru: 'Градостроительство', tr: 'Şehir ve Bölge Planlama (Şehircilik)', level: 'Lisans (03)', note: 'İmar planları, ulaşım ağları ve sürdürülebilir kent tasarımı üzerine uzmanlaştırır. Türkiye’deki Şehir ve Bölge Planlama bölümlerinin doğrudan karşılığıdır.' },
+      { code: '07.05.01', ru: 'Архитектура', tr: 'Mimarlık (Uzmanlık)', level: 'Uzmanlık (05)', note: 'Bazı üniversitelerin 5–6 yıllık bütünleşik uzmanlık formatında açtığı klasik mimarlık programıdır. Proje ve teknik uygulama saatleri oldukça yoğundur.' },
     ],
   },
   {
@@ -138,8 +138,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'İnşaat Mühendisliği ve Teknolojileri',
     summary: 'İnşaat mühendisliği (08.03.01 altında onlarca farklı profil bulunur) ve özel yapılar uzmanlığı.',
     programs: [
-      { code: '08.03.01', ru: 'Строительство', tr: 'İnşaat Mühendisliği', level: 'Lisans (03)', note: 'TR: İnşaat Mühendisliği (PGS, köprü, karayolu vb. profillere ayrılır)' },
-      { code: '08.05.01', ru: 'Строительство уникальных зданий и сооружений', tr: 'Özgün Bina ve Yapıların İnşası', level: 'Uzmanlık (05)', note: '6 yıllık bütünleşik yapı mühendisliği' },
+      { code: '08.03.01', ru: 'Строительство', tr: 'İnşaat Mühendisliği', level: 'Lisans (03)', note: 'Türkiye’deki İnşaat Mühendisliğinin ana kodudur. Ancak aynı kod altında sınai-konut yapıları (ПГС), köprü-tünel, karayolu veya su yapıları gibi birbirinden çok farklı profiller açılır.' },
+      { code: '08.05.01', ru: 'Строительство уникальных зданий и сооружений', tr: 'Özgün Bina ve Yapıların İnşası', level: 'Uzmanlık (05)', note: 'Gökdelenler, dev stadyumlar, barajlar ve uzun açıklıklı köprüler gibi karmaşık yapıların statik hesabını öğreten 6 yıllık uzmanlık programıdır. Mezuniyet sonrası doğrudan yüksek lisans olmadan doktoraya geçiş hakkı tanır.' },
     ],
   },
   {
@@ -149,10 +149,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Bilişim ve Bilgisayar Mühendisliği',
     summary: 'Türkiye’deki Bilgisayar ve Yazılım Mühendisliği karşılıklarının yoğunlaştığı ana mühendislik grubudur.',
     programs: [
-      { code: '09.03.01', ru: 'Информатика и вычислительная техника', tr: 'Bilişim ve Bilgisayar Teknolojileri', level: 'Lisans (03)', note: 'TR: Klasik Bilgisayar Mühendisliği (donanım + sistem + yazılım)' },
-      { code: '09.03.02', ru: 'Информационные системы и технологии', tr: 'Bilgi Sistemleri ve Teknolojileri', level: 'Lisans (03)', note: 'TR: Bilişim Sistemleri Mühendisliği' },
-      { code: '09.03.03', ru: 'Прикладная информатика', tr: 'Uygulamalı Bilişim', level: 'Lisans (03)', note: 'Sektörel BT çözümleri; profiline göre YBS veya yazılıma yaklaşır' },
-      { code: '09.03.04', ru: 'Программная инженерия', tr: 'Yazılım Mühendisliği', level: 'Lisans (03)', note: 'TR: Yazılım Mühendisliği' },
+      { code: '09.03.01', ru: 'Информатика и вычислительная техника', tr: 'Bilişim ve Bilgisayar Teknolojileri', level: 'Lisans (03)', note: 'Bilgisayar donanımı, işlemci mimarisi, işletim sistemleri ve yazılımı dengeli biçimde sunar. Türkiye’deki klasik Bilgisayar Mühendisliği müfredatına en yakın koddur.' },
+      { code: '09.03.02', ru: 'Информационные системы и технологии', tr: 'Bilgi Sistemleri ve Teknolojileri', level: 'Lisans (03)', note: 'Kurumsal ağlar, veritabanı mimarisi ve veri işleme sistemleri üzerine yoğunlaşır. Türkiye’deki Bilişim Sistemleri Mühendisliği bölümleriyle örtüşür.' },
+      { code: '09.03.03', ru: 'Прикладная информатика', tr: 'Uygulamalı Bilişim', level: 'Lisans (03)', note: 'Yazılımın finans, lojistik, tasarım veya yönetim gibi belirli bir sektöre uyarlanmasını öğretir. Üniversiteden üniversiteye içeriği çok değişir; bazı okullarda YBS’ye, bazılarında saf yazılıma yaklaşır.' },
+      { code: '09.03.04', ru: 'Программная инженерия', tr: 'Yazılım Mühendisliği', level: 'Lisans (03)', note: 'Donanımdan ziyade yazılım yaşam döngüsü, mimari tasarım, test ve ekip halinde ürün geliştirmeye odaklanır. Türkiye’deki Yazılım Mühendisliği bölümünün doğrudan karşılığıdır.' },
     ],
   },
   {
@@ -162,8 +162,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Bilgi Güvenliği',
     summary: 'Siber güvenlik, kriptografi ve kritik otomasyon sistemlerinin güvenliği.',
     programs: [
-      { code: '10.03.01', ru: 'Информационная безопасность', tr: 'Bilgi Güvenliği', level: 'Lisans (03)', note: 'TR: Siber Güvenlik / Bilgi Güvenliği Mühendisliği' },
-      { code: '10.05.03', ru: 'Информационная безопасность автоматизированных систем', tr: 'Otomasyon Sistemlerinin Bilgi Güvenliği', level: 'Uzmanlık (05)' },
+      { code: '10.03.01', ru: 'Информационная безопасность', tr: 'Bilgi Güvenliği', level: 'Lisans (03)', note: 'Ağ güvenliği, sızma testleri, kriptografi ve veri koruma hukukunu kapsar. Türkiye’deki Siber Güvenlik ve Bilgi Güvenliği Mühendisliği alanlarına denk gelir.' },
+      { code: '10.05.03', ru: 'Информационная безопасность автоматизированных систем', tr: 'Otomasyon Sistemlerinin Bilgi Güvenliği', level: 'Uzmanlık (05)', note: 'Banka, enerji santrali ve fabrika otomasyonu gibi kritik altyapıların siber savunmasını öğreten 5–5,5 yıllık uzmanlık programıdır. Teknik derinliği ve güvenlik dersi yükü 03 koduna göre daha fazladır.' },
     ],
   },
   {
@@ -173,10 +173,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Elektronik, Radyoteknik ve İletişim Sistemleri',
     summary: 'Türkiye’deki Elektrik-Elektronik ve Haberleşme Mühendisliğinin elektronik/haberleşme kanadıdır.',
     programs: [
-      { code: '11.03.01', ru: 'Радиотехника', tr: 'Radyoteknik', level: 'Lisans (03)' },
-      { code: '11.03.02', ru: 'Инфокоммуникационные технологии и системы связи', tr: 'Bilgi-İletişim Teknolojileri ve Haberleşme Sistemleri', level: 'Lisans (03)', note: 'TR: Telekomünikasyon / Haberleşme Mühendisliği' },
-      { code: '11.03.03', ru: 'Конструирование и технология электронных средств', tr: 'Elektronik Araçların Tasarımı ve Teknolojisi', level: 'Lisans (03)' },
-      { code: '11.03.04', ru: 'Электроника и наноэлектроника', tr: 'Elektronik ve Nanoelektronik', level: 'Lisans (03)', note: 'TR: Elektronik Mühendisliği' },
+      { code: '11.03.01', ru: 'Радиотехника', tr: 'Radyoteknik', level: 'Lisans (03)', note: 'Radyo frekansı (RF) devreleri, anten tasarımı ve radar/yayın sistemlerine odaklanır. Savunma ve kablosuz haberleşme sektöründe güçlü karşılığı vardır.' },
+      { code: '11.03.02', ru: 'Инфокоммуникационные технологии и системы связи', tr: 'Bilgi-İletişim Teknolojileri ve Haberleşme Sistemleri', level: 'Lisans (03)', note: 'Fiber optik, mobil ağlar (4G/5G), uydu iletişimi ve yönlendirme protokollerini kapsar. Türkiye’deki Elektronik ve Haberleşme Mühendisliğine karşılık gelir.' },
+      { code: '11.03.03', ru: 'Конструирование и технология электронных средств', tr: 'Elektronik Araçların Tasarımı ve Teknolojisi', level: 'Lisans (03)', note: 'Baskılı devre kartı (PCB) tasarımı, gömülü donanım ve seri üretim süreçlerini öğretir. Saha uygulamalı elektronik donanım mühendisliği yetiştirir.' },
+      { code: '11.03.04', ru: 'Электроника и наноэлектроника', tr: 'Elektronik ve Nanoelektronik', level: 'Lisans (03)', note: 'Yarı iletkenler, mikroçipler ve analog/dijital devre elemanları üzerine yoğunlaşır. Türkiye’deki Elektrik-Elektronik Mühendisliğinin elektronik kanadına denktir.' },
     ],
   },
   {
@@ -200,9 +200,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Elektrik ve Isı Enerjisi',
     summary: 'Enerji santralleri, güç sistemleri ve elektrik mühendisliğinin kuvvetli akım/enerji kanadı.',
     programs: [
-      { code: '13.03.01', ru: 'Теплоэнергетика и теплотехника', tr: 'Isı Enerjisi ve Termoteknik', level: 'Lisans (03)', note: 'TR: Enerji Sistemleri / Termik Mühendislik' },
-      { code: '13.03.02', ru: 'Электроэнергетика и электротехника', tr: 'Elektrik Enerjisi ve Elektroteknik', level: 'Lisans (03)', note: 'TR: Elektrik Mühendisliği (Güç ve Enerji)' },
-      { code: '13.03.03', ru: 'Энергетическое машиностроение', tr: 'Enerji Makine Mühendisliği', level: 'Lisans (03)' },
+      { code: '13.03.01', ru: 'Теплоэнергетика и теплотехника', tr: 'Isı Enerjisi ve Termoteknik', level: 'Lisans (03)', note: 'Termik santraller, ısıtma-soğutma sistemleri, kazan ve türbin teknolojilerini kapsar. Endüstriyel tesisler ve enerji şirketleri için teknik kadro yetiştirir.' },
+      { code: '13.03.02', ru: 'Электроэнергетика и электротехника', tr: 'Elektrik Enerjisi ve Elektroteknik', level: 'Lisans (03)', note: 'Elektrik üretimi, yüksek gerilim hatları, trafolar ve güç sistemlerine odaklanır. Türkiye’deki Elektrik Mühendisliğinin kuvvetli akım ve enerji kanadıdır.' },
+      { code: '13.03.03', ru: 'Энергетическое машиностроение', tr: 'Enerji Makine Mühendisliği', level: 'Lisans (03)', note: 'Gaz, buhar ve hidroelektrik türbinleri ile enerji makinelerinin tasarımını öğretir. Makine mühendisliğiyle enerji sektörünü birleştiren özel bir alandır.' },
     ],
   },
   {
@@ -212,9 +212,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Nükleer Enerji ve Teknolojileri',
     summary: 'Akkuyu gibi projeler dolayısıyla Türk öğrencilerin de yoğun ilgi gösterdiği nükleer enerji grubudur.',
     programs: [
-      { code: '14.03.01', ru: 'Ядерная энергетика и теплофизика', tr: 'Nükleer Enerji ve Isı Fiziği', level: 'Lisans (03)' },
-      { code: '14.03.02', ru: 'Ядерные физика и технологии', tr: 'Nükleer Fizik ve Teknolojiler', level: 'Lisans (03)' },
-      { code: '14.05.02', ru: 'Атомные станции: проектирование, эксплуатация и инжиниринг', tr: 'Nükleer Santraller: Tasarım, İşletme ve Mühendislik', level: 'Uzmanlık (05)', note: 'TR: Nükleer Enerji Mühendisliği (5.5–6 yıl Uzmanlık)' },
+      { code: '14.03.01', ru: 'Ядерная энергетика и теплофизика', tr: 'Nükleer Enerji ve Isı Fiziği', level: 'Lisans (03)', note: 'Nükleer reaktörlerde ısı transferi, termohidrolik ve enerji çevrimi konularına odaklanır. Nükleer santrallerin yanı sıra termik ve endüstriyel enerji tesislerinde de karşılık bulur.' },
+      { code: '14.03.02', ru: 'Ядерные физика и технологии', tr: 'Nükleer Fizik ve Teknolojiler', level: 'Lisans (03)', note: 'Radyasyon güvenliği, hızlandırıcı teknolojileri, nükleer tıp ve reaktör fiziği eğitimi verir. Temel fizik altyapısı mühendislik uygulamasıyla birleşir.' },
+      { code: '14.05.02', ru: 'Атомные станции: проектирование, эксплуатация и инжиниринг', tr: 'Nükleer Santraller: Tasarım, İşletme ve Mühendislik', level: 'Uzmanlık (05)', note: 'Türkiye’deki Akkuyu NGS bursiyerlerinin en sık yerleştirildiği 5,5–6 yıllık uzmanlık programıdır. Reaktör tasarımı, santral işletmesi ve nükleer güvenlik sistemlerini baştan sona kapsar.' },
     ],
   },
   {
@@ -224,12 +224,12 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Makine Mühendisliği ve Mekatronik',
     summary: 'Klasik makine mühendisliği, endüstriyel otomasyon ve robotik alanları.',
     programs: [
-      { code: '15.03.01', ru: 'Машиностроение', tr: 'Makine Mühendisliği', level: 'Lisans (03)', note: 'TR: Makine Mühendisliği' },
-      { code: '15.03.02', ru: 'Технологические машины и оборудование', tr: 'Teknolojik Makineler ve Ekipmanlar', level: 'Lisans (03)' },
-      { code: '15.03.03', ru: 'Прикладная механика', tr: 'Uygulamalı Mekanik', level: 'Lisans (03)' },
-      { code: '15.03.04', ru: 'Автоматизация технологических процессов и производств', tr: 'Teknolojik Süreç ve Üretim Otomasyonu', level: 'Lisans (03)', note: 'TR: Kontrol ve Otomasyon' },
-      { code: '15.03.05', ru: 'Конструкторско-технологическое обеспечение машиностроительных производств', tr: 'Makine İmalatının Tasarım ve Teknoloji Altyapısı', level: 'Lisans (03)' },
-      { code: '15.03.06', ru: 'Мехатроника и робототехника', tr: 'Mekatronik ve Robotik', level: 'Lisans (03)', note: 'TR: Mekatronik Mühendisliği' },
+      { code: '15.03.01', ru: 'Машиностроение', tr: 'Makine Mühendisliği', level: 'Lisans (03)', note: 'İmalat yöntemleri, CAD/CAM tasarımı, mukavemet ve üretim hatlarını kapsar. Türkiye’deki Makine Mühendisliği bölümleriyle doğrudan örtüşür.' },
+      { code: '15.03.02', ru: 'Технологические машины и оборудование', tr: 'Teknolojik Makineler ve Ekipmanlar', level: 'Lisans (03)', note: 'Petrokimya, gıda, maden veya hafif sanayide kullanılan özel üretim makinelerinin tasarımına odaklanır. Sektör odaklı makine mühendisliği profili taşır.' },
+      { code: '15.03.03', ru: 'Прикладная механика', tr: 'Uygulamalı Mekanik', level: 'Lisans (03)', note: 'Yapısal analiz, sonlu elemanlar yöntemi (FEA), titreşim ve dinamik hesaplamalar ağırlıklıdır. Havacılık, otomotiv ve savunma sanayiinde Ar-Ge mühendisliği için idealdir.' },
+      { code: '15.03.04', ru: 'Автоматизация технологических процессов и производств', tr: 'Teknolojik Süreç ve Üretim Otomasyonu', level: 'Lisans (03)', note: 'Fabrika otomasyonu, PLC programlama, sensör ağları ve SCADA sistemlerini öğretir. Türkiye’deki Kontrol ve Otomasyon Mühendisliğine karşılık gelir.' },
+      { code: '15.03.05', ru: 'Конструкторско-технологическое обеспечение машиностроительных производств', tr: 'Makine İmalatının Tasarım ve Teknoloji Altyapısı', level: 'Lisans (03)', note: 'CNC tezgâhları, talaşlı imalat, kalıpçılık ve üretim planlama konularına yoğunlaşır. Doğrudan sanayi üretimi ve fabrika mühendisliği yetiştirir.' },
+      { code: '15.03.06', ru: 'Мехатроника и робототехника', tr: 'Mekatronik ve Robotik', level: 'Lisans (03)', note: 'Mekanik tasarım, elektronik kontrol ve gömülü yazılımı endüstriyel/mobil robotlarda birleştirir. Türkiye’deki Mekatronik Mühendisliğinin birebir karşılığıdır.' },
     ],
   },
   {
@@ -411,9 +411,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Temel Tıp Bilimleri',
     summary: 'Klasik hekimlikten farklı olarak tıbbi biyokimya, biyofizik ve tıbbi sibernetik uzmanlıklarını (6 yıl) kapsar.',
     programs: [
-      { code: '30.05.01', ru: 'Медицинская биохимия', tr: 'Tıbbi Biyokimya', level: 'Uzmanlık (05)' },
-      { code: '30.05.02', ru: 'Медицинская биофизика', tr: 'Tıbbi Biyofizik', level: 'Uzmanlık (05)' },
-      { code: '30.05.03', ru: 'Медицинская кибернетика', tr: 'Tıbbi Sibernetik', level: 'Uzmanlık (05)' },
+      { code: '30.05.01', ru: 'Медицинская биохимия', tr: 'Tıbbi Biyokimya', level: 'Uzmanlık (05)', note: 'Hastalıkların moleküler mekanizmaları, klinik laboratuvar tanı yöntemleri ve biyokimyasal analizler üzerine 6 yıllık uzmanlık eğitimidir. Mezunlar klinik laboratuvarlarda ve tıbbi Ar-Ge merkezlerinde görev alır; klasik hasta muayenesi yapan hekimlikten (31.05.01) farklıdır.' },
+      { code: '30.05.02', ru: 'Медицинская биофизика', tr: 'Tıbbi Biyofizik', level: 'Uzmanlık (05)', note: 'MR, tomografi, ultrason gibi ileri görüntüleme cihazlarının fiziksel temellerini ve radyasyon tıbbını kapsayan 6 yıllık programdır. Mezunlar genellikle fonksiyonel tanı, nükleer tıp ve biyomedikal araştırma alanlarında uzmanlaşır.' },
+      { code: '30.05.03', ru: 'Медицинская кибернетика', tr: 'Tıbbi Sibernetik', level: 'Uzmanlık (05)', note: 'Tıp bilimi ile bilişim, yapay zekâ, büyük sağlık verisi ve biyolojik sistem modellemesini birleştiren 6 yıllık uzmanlıktır. Türkiye’de doğrudan tek bir lisans karşılığı yoktur; sağlık bilişimi, biyoinformatik ve klinik veri analitiğiyle kesişir.' },
     ],
   },
   {
@@ -423,9 +423,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Klinik Tıp ve Diş Hekimliği',
     summary: 'Türkiye’de en çok bilinen Tıp ve Diş Hekimliği programları Rusya’da 05 (Uzmanlık) seviyesindedir.',
     programs: [
-      { code: '31.05.01', ru: 'Лечебное дело', tr: 'Genel Tıp (Tıp Doktorluğu)', level: 'Uzmanlık (05)', note: 'TR: Tıp Fakültesi (6 yıl)' },
-      { code: '31.05.02', ru: 'Педиатрия', tr: 'Pediatri (Çocuk Sağlığı Hekimliği)', level: 'Uzmanlık (05)', note: '6 yıl; Türkiye’den farklı olarak baştan ayrı programdır' },
-      { code: '31.05.03', ru: 'Стоматология', tr: 'Diş Hekimliği', level: 'Uzmanlık (05)', note: 'TR: Diş Hekimliği Fakültesi (5 yıl)' },
+      { code: '31.05.01', ru: 'Лечебное дело', tr: 'Genel Tıp (Tıp Doktorluğu)', level: 'Uzmanlık (05)', note: 'Türkiye’deki Tıp Fakültesinin doğrudan karşılığı olan 6 yıllık bütünleşik uzmanlık eğitimidir. Mezuniyet sonrası klinik branşta (cerrahi, dahiliye, kardiyoloji vb.) uzmanlaşmak için 08 (Ординатура) gerekir.' },
+      { code: '31.05.02', ru: 'Педиатрия', tr: 'Pediatri (Çocuk Sağlığı Hekimliği)', level: 'Uzmanlık (05)', note: 'Çocuk sağlığı ve hastalıkları odağında 6 yıllık ana uzmanlık programıdır. Türkiye’de TUS ile girilen bir uzmanlık alanıyken, Rusya’da 1. sınıftan itibaren ayrı bir fakülte programı olarak okutulur.' },
+      { code: '31.05.03', ru: 'Стоматология', tr: 'Diş Hekimliği', level: 'Uzmanlık (05)', note: 'Ağız, diş ve çene sağlığı ile klinik uygulamaları kapsayan 5 yıllık bütünleşik uzmanlık eğitimidir. Türkiye’deki Diş Hekimliği Fakültesinin doğrudan karşılığıdır.' },
     ],
   },
   {
@@ -435,7 +435,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Halk Sağlığı ve Koruyucu Hekimlik',
     summary: 'Epidemiyoloji, hijyen ve koruyucu sağlık uzmanlığı.',
     programs: [
-      { code: '32.05.01', ru: 'Медико-профилактическое дело', tr: 'Koruyucu Tıp ve Halk Sağlığı', level: 'Uzmanlık (05)' },
+      { code: '32.05.01', ru: 'Медико-профилактическое дело', tr: 'Koruyucu Tıp ve Halk Sağlığı', level: 'Uzmanlık (05)', note: 'Salgın hastalıkların önlenmesi, epidemiyoloji, çevre-gıda hijyeni ve halk sağlığı denetimi üzerine 6 yıllık eğitimdir. Klinik muayeneden ziyade toplum sağlığı kurumları ve laboratuvar hizmetlerine yönelik uzman yetiştirir.' },
     ],
   },
   {
@@ -445,7 +445,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Eczacılık',
     summary: '5 yıllık Uzmanlık (Специалитет) düzeyinde eczacılık eğitimi.',
     programs: [
-      { code: '33.05.01', ru: 'Фармация', tr: 'Eczacılık', level: 'Uzmanlık (05)', note: 'TR: Eczacılık Fakültesi (5 yıl)' },
+      { code: '33.05.01', ru: 'Фармация', tr: 'Eczacılık', level: 'Uzmanlık (05)', note: 'İlaç kimyası, farmakoloji, üretim teknolojisi ve klinik eczacılık derslerini kapsayan 5 yıllık bütünleşik uzmanlık programıdır. Türkiye’deki Eczacılık Fakültesinin doğrudan karşılığıdır.' },
     ],
   },
   {
@@ -455,7 +455,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Hemşirelik',
     summary: 'Sağlık grubunda Bakalavriat (03) olarak okutulan 4 yıllık hemşirelik lisansıdır.',
     programs: [
-      { code: '34.03.01', ru: 'Сестринское дело', tr: 'Hemşirelik', level: 'Lisans (03)', note: 'TR: Hemşirelik (4 yıl)' },
+      { code: '34.03.01', ru: 'Сестринское дело', tr: 'Hemşirelik', level: 'Lisans (03)', note: 'Klinik hasta bakımı, sağlık yönetimi ve hemşirelik uygulamalarını kapsayan 4 yıllık lisans programıdır. Tıp ve eczacılığın aksine Rusya’da 05 (Uzmanlık) değil 03 (Lisans) kodundadır.' },
     ],
   },
   {
@@ -497,8 +497,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Psikoloji Bilimleri',
     summary: 'Genel psikoloji ve çatışma çözümü (konfliktoloji) programları.',
     programs: [
-      { code: '37.03.01', ru: 'Психология', tr: 'Psikoloji', level: 'Lisans (03)', note: 'TR: Psikoloji' },
-      { code: '37.03.02', ru: 'Конфликтология', tr: 'Çatışma Çözümü ve Arabuluculuk (Konfliktoloji)', level: 'Lisans (03)' },
+      { code: '37.03.01', ru: 'Психология', tr: 'Psikoloji', level: 'Lisans (03)', note: 'Genel, gelişim, sosyal ve klinik psikoloji temellerini verir. Mezuniyet sonrası terapi/klinik alanda derinleşmek için yüksek lisans veya ek uzmanlık sertifikaları önerilir.' },
+      { code: '37.03.02', ru: 'Конфликтология', tr: 'Çatışma Çözümü ve Arabuluculuk (Konfliktoloji)', level: 'Lisans (03)', note: 'Kurumsal, toplumsal ve uluslararası anlaşmazlıkların analizi ile müzakere tekniklerine odaklanır. Psikoloji, sosyoloji ve hukuk kesişiminde disiplinlerarası bir alandır.' },
     ],
   },
   {
@@ -508,15 +508,15 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Ekonomi ve İşletme Yönetimi',
     summary: 'İktisat, işletme, YBS (İş Bilişimi), kamu yönetimi, ticaret ve İK gibi İİBF bölümlerinin kalbidir.',
     programs: [
-      { code: '38.03.01', ru: 'Экономика', tr: 'Ekonomi (İktisat)', level: 'Lisans (03)', note: 'TR: İktisat / Maliye / Bankacılık profilleri bu kodun altında yer alır' },
-      { code: '38.03.02', ru: 'Менеджмент', tr: 'İşletme ve Yönetim', level: 'Lisans (03)', note: 'TR: İşletme / Uluslararası Ticaret Yönetimi' },
-      { code: '38.03.03', ru: 'Управление персоналом', tr: 'İnsan Kaynakları Yönetimi', level: 'Lisans (03)', note: 'TR: İnsan Kaynakları Yönetimi' },
-      { code: '38.03.04', ru: 'Государственное и муниципальное управление', tr: 'Devlet ve Belediye Yönetimi', level: 'Lisans (03)', note: 'TR: Kamu Yönetimi / Siyaset Bilimi ve Kamu Yönetimi' },
-      { code: '38.03.05', ru: 'Бизнес-информатика', tr: 'İş Bilişimi (Business Informatics)', level: 'Lisans (03)', note: 'TR: Yönetim Bilişim Sistemleri (YBS)' },
-      { code: '38.03.06', ru: 'Торговое дело', tr: 'Ticaret İşletmeciliği', level: 'Lisans (03)', note: 'TR: Uluslararası Ticaret / Perakende' },
-      { code: '38.03.07', ru: 'Товароведение', tr: 'Emtia Bilimi ve Kalite Ekspertizi', level: 'Lisans (03)' },
-      { code: '38.03.10', ru: 'Жилищное хозяйство и коммунальная инфраструктура', tr: 'Konut İşletmeciliği ve Belediye Altyapı Yönetimi', level: 'Lisans (03)' },
-      { code: '38.05.01', ru: 'Экономическая безопасность', tr: 'Ekonomik Güvenlik ve Mali Denetim', level: 'Uzmanlık (05)', note: '5 yıllık finansal denetim ve hukuk-ekonomi karması' },
+      { code: '38.03.01', ru: 'Экономика', tr: 'Ekonomi (İktisat)', level: 'Lisans (03)', note: 'Makro/mikro iktisat, ekonometri ve finansal analiz temeli sunar. Maliye, muhasebe, bankacılık ve uluslararası ekonomi Türkiye’den farklı olarak ayrı kod değil bu kodun altındaki profillerdir.' },
+      { code: '38.03.02', ru: 'Менеджмент', tr: 'İşletme ve Yönetim', level: 'Lisans (03)', note: 'Şirket yönetimi, pazarlama, finans, strateji ve lojistik süreçlerini kapsar. Türkiye’deki İşletme ve Uluslararası İşletmecilik bölümlerinin karşılığıdır.' },
+      { code: '38.03.03', ru: 'Управление персоналом', tr: 'İnsan Kaynakları Yönetimi', level: 'Lisans (03)', note: 'İşe alım, performans yönetimi, ücretlendirme ve iş hukuku konularına odaklanır. Orta ve büyük ölçekli şirketlerin İK departmanlarına uzman yetiştirir.' },
+      { code: '38.03.04', ru: 'Государственное и муниципальное управление', tr: 'Devlet ve Belediye Yönetimi', level: 'Lisans (03)', note: 'Kamu politikaları, yerel yönetimler, idare hukuku ve kamu maliyesi eğitimi verir. Türkiye’deki Kamu Yönetimi veya Siyaset Bilimi ve Kamu Yönetimi bölümlerine denktir.' },
+      { code: '38.03.05', ru: 'Бизнес-информатика', tr: 'İş Bilişimi (Business Informatics)', level: 'Lisans (03)', note: 'İşletme yönetimiyle yazılım, ERP sistemleri ve veri analitiğini birleştirir. Türkiye’deki Yönetim Bilişim Sistemleri (YBS) bölümünün birebir karşılığıdır.' },
+      { code: '38.03.06', ru: 'Торговое дело', tr: 'Ticaret İşletmeciliği', level: 'Lisans (03)', note: 'Toptan/perakende ticaret, tedarik zinciri, gümrük ve e-ticaret operasyonlarını işler. Türkiye’deki Uluslararası Ticaret ve Lojistik alanıyla büyük ölçüde kesişir.' },
+      { code: '38.03.07', ru: 'Товароведение', tr: 'Emtia Bilimi ve Kalite Ekspertizi', level: 'Lisans (03)', note: 'Ürün kalite standartları, gümrük ekspertizi ve tüketici ürünleri denetimine odaklanır. Dış ticaret ve perakende kalite kontrol süreçlerinde kullanılır.' },
+      { code: '38.03.10', ru: 'Жилищное хозяйство и коммунальная инфраструктура', tr: 'Konut İşletmeciliği ve Belediye Altyapı Yönetimi', level: 'Lisans (03)', note: 'Kentsel altyapı, site/tesis yönetimi ve kamu hizmetlerinin işletilmesini öğretir. İnşaat işletmesi ve yerel yönetim kesişimindedir.' },
+      { code: '38.05.01', ru: 'Экономическая безопасность', tr: 'Ekonomik Güvenlik ve Mali Denetim', level: 'Uzmanlık (05)', note: '5 yıllık bütünleşik uzmanlık programıdır; muhasebe denetimi, vergi hukuku ve finansal risk analizini birleştirir. Şirketlerde iç denetim ve mali danışmanlık için güçlü bir altyapı sunar.' },
     ],
   },
   {
@@ -526,9 +526,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Sosyoloji ve Sosyal Hizmet',
     summary: 'Sosyoloji, sosyal hizmetler ve gençlik çalışmaları.',
     programs: [
-      { code: '39.03.01', ru: 'Социология', tr: 'Sosyoloji', level: 'Lisans (03)', note: 'TR: Sosyoloji' },
-      { code: '39.03.02', ru: 'Социальная работа', tr: 'Sosyal Hizmet', level: 'Lisans (03)', note: 'TR: Sosyal Hizmet' },
-      { code: '39.03.03', ru: 'Организация работы с молодежью', tr: 'Gençlik Çalışmaları Organizasyonu', level: 'Lisans (03)' },
+      { code: '39.03.01', ru: 'Социология', tr: 'Sosyoloji', level: 'Lisans (03)', note: 'Toplumsal yapı, saha araştırmaları, anket metodolojisi ve istatistiksel veri analizini kapsar. Araştırma şirketleri, STK’lar ve kamu kurumlarında çalışma alanı sunar.' },
+      { code: '39.03.02', ru: 'Социальная работа', tr: 'Sosyal Hizmet', level: 'Lisans (03)', note: 'Dezavantajlı grupların desteklenmesi, sosyal politikalar ve toplumsal danışmanlık odaklıdır. Türkiye’deki Sosyal Hizmet bölümlerine karşılık gelir.' },
+      { code: '39.03.03', ru: 'Организация работы с молодежью', tr: 'Gençlik Çalışmaları Organizasyonu', level: 'Lisans (03)', note: 'Gençlik projeleri, sivil toplum koordinasyonu ve kampüs/topluluk yönetimi üzerine uzmanlaştırır.' },
     ],
   },
   {
@@ -538,9 +538,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Hukuk Bilimleri',
     summary: 'Hukuk lisansı ve ulusal güvenlik hukuku uzmanlığı. Not: Uluslararası öğrenciler için YÖK denklik ders farkları ayrıca incelenmelidir.',
     programs: [
-      { code: '40.03.01', ru: 'Юриспруденция', tr: 'Hukuk', level: 'Lisans (03)', note: 'TR: Hukuk (Not: Farklı hukuk sistemleri nedeniyle denklikte fark dersleri çıkabilir)' },
-      { code: '40.03.02', ru: 'Обеспечение законности и правопорядка', tr: 'Hukuk ve Kamu Düzeni Güvenliği', level: 'Lisans (03)' },
-      { code: '40.05.01', ru: 'Правовое обеспечение национальной безопасности', tr: 'Ulusal Güvenliğin Hukuki Güvencesi', level: 'Uzmanlık (05)' },
+      { code: '40.03.01', ru: 'Юриспруденция', tr: 'Hukuk', level: 'Lisans (03)', note: 'Rus medeni, ceza, idare ve uluslararası hukuk sistemlerini kapsayan 4 yıllık lisanstır. Türkiye’de avukatlık/denklik hedefleyenlerin ülke hukuku farkı nedeniyle YÖK ek ders şartlarını önceden araştırması gerekir.' },
+      { code: '40.03.02', ru: 'Обеспечение законности и правопорядка', tr: 'Hukuk ve Kamu Düzeni Güvenliği', level: 'Lisans (03)', note: 'Kamu düzeni, kolluk ve idari denetim süreçlerine yönelik hukuk ağırlıklı eğitim verir. Çoğunlukla kamu görevlileri ve güvenlik idaresi odaklıdır.' },
+      { code: '40.05.01', ru: 'Правовое обеспечение национальной безопасности', tr: 'Ulusal Güvenliğin Hukuki Güvencesi', level: 'Uzmanlık (05)', note: '5 yıllık hukuk uzmanlığı programıdır; ceza hukuku, soruşturma ve devlet güvenliği mevzuatına ağırlık verir. Uluslararası öğrenciler için bazı profillerde kısıtlamalar olabilir.' },
     ],
   },
   {
@@ -550,11 +550,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Siyaset Bilimi, Uluslararası İlişkiler ve Bölge Çalışmaları',
     summary: 'Diplomatik ve bölgesel çalışmaların tamamı bu küme altındadır (58.03.01 ile yakından ilişkilidir).',
     programs: [
-      { code: '41.03.01', ru: 'Зарубежное регионоведение', tr: 'Yabancı Bölge Çalışmaları (Area Studies)', level: 'Lisans (03)', note: 'Dil + tarih + bölge siyaseti odaklıdır' },
-      { code: '41.03.02', ru: 'Регионоведение России', tr: 'Rusya Bölge Çalışmaları', level: 'Lisans (03)' },
-      { code: '41.03.04', ru: 'Политология', tr: 'Siyaset Bilimi', level: 'Lisans (03)', note: 'TR: Siyaset Bilimi' },
-      { code: '41.03.05', ru: 'Международные отношения', tr: 'Uluslararası İlişkiler', level: 'Lisans (03)', note: 'TR: Uluslararası İlişkiler' },
-      { code: '41.03.06', ru: 'Публичная политика и социальные науки', tr: 'Kamu Politikası ve Sosyal Bilimler', level: 'Lisans (03)' },
+      { code: '41.03.01', ru: 'Зарубежное регионоведение', tr: 'Yabancı Bölge Çalışmaları (Area Studies)', level: 'Lisans (03)', note: 'Seçilen bir bölgenin (ör. Avrupa, Orta Doğu, Avrasya veya Doğu Asya) dilini, tarihini, ekonomisini ve siyasetini birlikte öğretir. Dil ağırlığı klasik siyaset bilimine göre çok daha yüksektir.' },
+      { code: '41.03.02', ru: 'Регионоведение России', tr: 'Rusya Bölge Çalışmaları', level: 'Lisans (03)', note: 'Rusya’nın siyasi yapısı, tarihi, kültürü ve bölgesel kalkınma dinamiklerine odaklanır. Özellikle yabancı öğrenciler için Rusya uzmanlığı kazandıran bir programdır.' },
+      { code: '41.03.04', ru: 'Политология', tr: 'Siyaset Bilimi', level: 'Lisans (03)', note: 'Siyasal düşünce tarihi, karşılaştırmalı siyaset, seçim sistemleri ve kamuoyu analizini işler. Türkiye’deki Siyaset Bilimi bölümlerinin karşılığıdır.' },
+      { code: '41.03.05', ru: 'Международные отношения', tr: 'Uluslararası İlişkiler', level: 'Lisans (03)', note: 'Diplomasi tarihi, dış politika analizi, uluslararası hukuk ve en az iki yabancı dili kapsar. Türkiye’deki Uluslararası İlişkiler bölümlerine birebir denk düşer.' },
+      { code: '41.03.06', ru: 'Публичная политика и социальные науки', tr: 'Kamu Politikası ve Sosyal Bilimler', level: 'Lisans (03)', note: 'Devlet politikalarının tasarımı, toplumsal etkisi ve sivil toplum ilişkileri üzerine yoğunlaşır. Siyaset bilimi, sosyoloji ve ekonomi yöntemlerini bir arada kullanır.' },
     ],
   },
   {
@@ -564,11 +564,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Medya, İletişim ve Gazetecilik',
     summary: 'İletişim fakültesi bölümlerinin Rusya’daki karşılıkları.',
     programs: [
-      { code: '42.03.01', ru: 'Реклама и связи с общественностью', tr: 'Reklamcılık ve Halkla İlişkiler', level: 'Lisans (03)', note: 'TR: Halkla İlişkiler ve Reklamcılık' },
-      { code: '42.03.02', ru: 'Журналистика', tr: 'Gazetecilik', level: 'Lisans (03)', note: 'TR: Gazetecilik' },
-      { code: '42.03.03', ru: 'Издательское дело', tr: 'Yayıncılık', level: 'Lisans (03)' },
-      { code: '42.03.04', ru: 'Телевидение', tr: 'Televizyon', level: 'Lisans (03)', note: 'TR: Radyo, Televizyon ve Sinema (TV odaklı)' },
-      { code: '42.03.05', ru: 'Медиакоммуникации', tr: 'Medya İletişimi', level: 'Lisans (03)', note: 'TR: Yeni Medya ve İletişim' },
+      { code: '42.03.01', ru: 'Реклама и связи с общественностью', tr: 'Reklamcılık ve Halkla İlişkiler', level: 'Lisans (03)', note: 'Marka iletişimi, dijital pazarlama, kriz yönetimi ve kurumsal halkla ilişkileri kapsar. Türkiye’deki Halkla İlişkiler ve Reklamcılık bölümünün doğrudan karşılığıdır.' },
+      { code: '42.03.02', ru: 'Журналистика', tr: 'Gazetecilik', level: 'Lisans (03)', note: 'Haber yazımı, röportaj teknikleri, editörlük ve dijital yayıncılık üzerine eğitim verir. Birçok üniversitede yaratıcı sınav veya portföy değerlendirmesi istenir.' },
+      { code: '42.03.03', ru: 'Издательское дело', tr: 'Yayıncılık', level: 'Lisans (03)', note: 'Kitap ve dergi editörlüğü, tipografi, sayfa tasarımı ve telif süreçlerini öğretir. Basılı ve dijital yayınevleri için içerik yöneticisi yetiştirir.' },
+      { code: '42.03.04', ru: 'Телевидение', tr: 'Televizyon', level: 'Lisans (03)', note: 'Stüdyo prodüksiyonu, kurgu, kameramanlık ve TV programcılığı odaklı uygulamalı bir bölümdür. Türkiye’deki Radyo, Televizyon ve Sinema (TV kanadı) ile örtüşür.' },
+      { code: '42.03.05', ru: 'Медиакоммуникации', tr: 'Medya İletişimi', level: 'Lisans (03)', note: 'Sosyal medya, multimedya hikâye anlatıcılığı, veri gazeteciliği ve dijital platform üretimini birleştirir. Türkiye’deki Yeni Medya ve İletişim bölümlerine karşılık gelir.' },
     ],
   },
   {
@@ -578,9 +578,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Turizm, Otelcilik ve Hizmet',
     summary: 'Turizm işletmeciliği, otelcilik ve hizmet sektörü yönetimi.',
     programs: [
-      { code: '43.03.01', ru: 'Сервис', tr: 'Hizmet Yönetimi', level: 'Lisans (03)' },
-      { code: '43.03.02', ru: 'Туризм', tr: 'Turizm', level: 'Lisans (03)', note: 'TR: Turizm İşletmeciliği' },
-      { code: '43.03.03', ru: 'Гостиничное дело', tr: 'Otelcilik (Konaklama İşletmeciliği)', level: 'Lisans (03)', note: 'TR: Otel Yöneticiliği' },
+      { code: '43.03.01', ru: 'Сервис', tr: 'Hizmet Yönetimi', level: 'Lisans (03)', note: 'Hizmet sektöründe müşteri deneyimi, kalite standartları ve operasyon yönetimi üzerine odaklanır. Havacılık, etkinlik ve kurumsal hizmet firmalarına personel yetiştirir.' },
+      { code: '43.03.02', ru: 'Туризм', tr: 'Turizm', level: 'Lisans (03)', note: 'Seyahat acenteciliği, tur planlama, turizm pazarlaması ve rehberlik temellerini kapsar. Türkiye’deki Turizm İşletmeciliği bölümlerinin karşılığıdır.' },
+      { code: '43.03.03', ru: 'Гостиничное дело', tr: 'Otelcilik (Konaklama İşletmeciliği)', level: 'Lisans (03)', note: 'Konaklama tesisleri, ön büro, yiyecek-içecek operasyonları ve gelir yönetimine yoğunlaşır. Özellikle Türkiye–Rusya turizm koridorunda iş imkânı yüksektir.' },
     ],
   },
   {
@@ -590,11 +590,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Eğitim ve Öğretmenlik Bilimleri',
     summary: 'Tek branş veya çift branşlı öğretmenlik, psikolojik danışmanlık ve özel eğitim.',
     programs: [
-      { code: '44.03.01', ru: 'Педагогическое образование', tr: 'Öğretmenlik Eğitimi (Tek Branş)', level: 'Lisans (03)' },
-      { code: '44.03.02', ru: 'Психолого-педагогическое образование', tr: 'Psikolojik-Pedagojik Eğitim', level: 'Lisans (03)', note: 'TR: Rehberlik ve Psikolojik Danışmanlık (PDR) yaklaşımı' },
-      { code: '44.03.03', ru: 'Специальное (дефектологическое) образование', tr: 'Özel Eğitim', level: 'Lisans (03)', note: 'TR: Özel Eğitim Öğretmenliği' },
-      { code: '44.03.04', ru: 'Профессиональное обучение (по отраслям)', tr: 'Mesleki Eğitim Öğretmenliği (Sektörlere Göre)', level: 'Lisans (03)' },
-      { code: '44.03.05', ru: 'Педагогическое образование (с двумя профилями подготовки)', tr: 'Öğretmenlik Eğitimi (Çift Branş — 5 Yıl)', level: 'Lisans (03)' },
+      { code: '44.03.01', ru: 'Педагогическое образование', tr: 'Öğretmenlik Eğitimi (Tek Branş)', level: 'Lisans (03)', note: 'Matematik, Rusça, tarih veya yabancı dil gibi tek bir branşta 4 yıllık öğretmenlik eğitimidir. Hangi branş olduğu mutlaka alt profil (Профиль) adından kontrol edilmelidir.' },
+      { code: '44.03.02', ru: 'Психолого-педагогическое образование', tr: 'Psikolojik-Pedagojik Eğitim', level: 'Lisans (03)', note: 'Okul psikolojisi, öğrenci danışmanlığı ve eğitsel rehberlik konularını kapsar. Türkiye’deki Rehberlik ve Psikolojik Danışmanlık (PDR) bölümüne yakındır.' },
+      { code: '44.03.03', ru: 'Специальное (дефектологическое) образование', tr: 'Özel Eğitim', level: 'Lisans (03)', note: 'Konuşma terapisi (logopedi) ve özel gereksinimli bireylerin eğitimi üzerine uzmanlaştırır. Türkiye’deki Özel Eğitim Öğretmenliği alanına karşılık gelir.' },
+      { code: '44.03.04', ru: 'Профессиональное обучение (по отраслям)', tr: 'Mesleki Eğitim Öğretmenliği (Sektörlere Göre)', level: 'Lisans (03)', note: 'Meslek liseleri ve teknik okullarda ilgili sektöre (bilişim, ekonomi, tasarım vb.) yönelik eğitmen yetiştirir. Pedagoji dersleri ile alan dersleri birlikte verilir.' },
+      { code: '44.03.05', ru: 'Педагогическое образование (с двумя профилями подготовки)', tr: 'Öğretmenlik Eğitimi (Çift Branş — 5 Yıl)', level: 'Lisans (03)', note: 'İngilizce–Rusça veya Matematik–Fizik gibi iki öğretmenlik branşını aynı anda kazandıran 5 yıllık programdır. Mezunlara tek diplomayla iki alanda ders verme yetkisi sağlar.' },
     ],
   },
   {
@@ -604,10 +604,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Dilbilim, Filoloji ve Çeviri',
     summary: 'Edebiyat/kuram odaklı Filoloji ile tercümanlık/dil öğretimi odaklı Lingvistika ayrımına dikkat edilmelidir.',
     programs: [
-      { code: '45.03.01', ru: 'Филология', tr: 'Filoloji (Dil ve Edebiyat)', level: 'Lisans (03)', note: 'TR: Rus/İngiliz/Türk Dili ve Edebiyatı' },
-      { code: '45.03.02', ru: 'Лингвистика', tr: 'Dilbilim ve Mütercim-Tercümanlık', level: 'Lisans (03)', note: 'TR: Mütercim-Tercümanlık / Yabancı Dil Öğretimi odaklı' },
-      { code: '45.03.03', ru: 'Фундаментальная и прикладная лингвистика', tr: 'Temel ve Uygulamalı Dilbilim', level: 'Lisans (03)', note: 'Hesaplamalı dilbilim / NLP ile kesişir' },
-      { code: '45.03.04', ru: 'Интеллектуальные системы в гуманитарной сфере', tr: 'Beşerî Bilimlerde Akıllı Sistemler', level: 'Lisans (03)' },
+      { code: '45.03.01', ru: 'Филология', tr: 'Filoloji (Dil ve Edebiyat)', level: 'Lisans (03)', note: 'Dil kuramı, edebiyat tarihi ve metin çözümleme ağırlıklı klasik edebiyat fakültesi eğitimidir. Türkiye’deki Rus Dili ve Edebiyatı veya Türk Dili ve Edebiyatı bölümlerinin karşılığıdır.' },
+      { code: '45.03.02', ru: 'Лингвистика', tr: 'Dilbilim ve Mütercim-Tercümanlık', level: 'Lisans (03)', note: 'Pratik yabancı dil hâkimiyeti, yazılı-sözlü çeviri ve yabancı dil öğretimi üzerine odaklanır. Türkiye’deki Mütercim-Tercümanlık ve Yabancı Dil Öğretmenliği çizgisine daha yakındır.' },
+      { code: '45.03.03', ru: 'Фундаментальная и прикладная лингвистика', tr: 'Temel ve Uygulamalı Dilbilim', level: 'Lisans (03)', note: 'Dil yapılarının bilgisayarlı modellenmesi, derlem analizi ve doğal dil işleme (NLP) ile kesişir. Hem dil yeteneği hem analitik/programlama ilgisi olan öğrencilere uygundur.' },
+      { code: '45.03.04', ru: 'Интеллектуальные системы в гуманитарной сфере', tr: 'Beşerî Bilimlerde Akıllı Sistemler', level: 'Lisans (03)', note: 'Dijital beşerî bilimler, metin madenciliği ve yapay zekâ araçlarının sosyal/kültürel alanlarda kullanımını öğretir.' },
     ],
   },
   {
@@ -723,7 +723,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Görsel Sanatlar ve Tasarım',
     summary: 'Grafik/endüstriyel/moda tasarım, restorasyon, dekoratif sanatlar ve tekstil tasarımı.',
     programs: [
-      { code: '54.03.01', ru: 'Дизайн', tr: 'Tasarım (Grafik, Endüstriyel, Moda, İç Mekan profilleri)', level: 'Lisans (03)', note: 'TR: Grafik Tasarım / Endüstriyel Tasarım / Moda Tasarımı' },
+      { code: '54.03.01', ru: 'Дизайн', tr: 'Tasarım (Grafik, Endüstriyel, Moda, İç Mekan profilleri)', level: 'Lisans (03)', note: 'Grafik, UX/UI, moda, endüstriyel veya iç mekân tasarımının tamamı bu tek kod altında profillere ayrılır. Kabulde genellikle portföy veya yetenek sınavı istenir.' },
       { code: '54.03.02', ru: 'Декоративно-прикладное искусство и народные промыслы', tr: 'Dekoratif Uygulamalı Sanatlar ve El Sanatları', level: 'Lisans (03)' },
       { code: '54.03.03', ru: 'Искусство костюма и текстиля', tr: 'Kostüm ve Tekstil Sanatı', level: 'Lisans (03)' },
       { code: '54.03.04', ru: 'Реставрация', tr: 'Sanat Eseri Restorasyonu', level: 'Lisans (03)' },
@@ -737,7 +737,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Sinema ve Ekran Sanatları',
     summary: 'Sinema yönetmenliği, görüntü yönetmenliği, ses tasarımı ve yapımcılık genelde Uzmanlık (05) olarak okutulur.',
     programs: [
-      { code: '55.05.01', ru: 'Режиссура кино и телевидения', tr: 'Sinema ve Televizyon Yönetmenliği', level: 'Uzmanlık (05)', note: 'TR: Sinema ve Televizyon (5 yıl)' },
+      { code: '55.05.01', ru: 'Режиссура кино и телевидения', tr: 'Sinema ve Televizyon Yönetmenliği', level: 'Uzmanlık (05)', note: 'Senaryo, kamera yönetimi, oyunculuk yönetimi ve kurguyu kapsayan 5 yıllık uygulamalı uzmanlık programıdır. Türkiye’deki Sinema ve Televizyon bölümlerinin yönetmenlik odaklı karşılığıdır.' },
     ],
   },
   {
@@ -763,7 +763,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Şarkiyat (Doğu Bilimleri) ve Afrika Çalışmaları',
     summary: 'OKSO sınıflandırmasında 58. grup olarak ayrı tanımlanır; Asya, Orta Doğu ve Afrika dilleri, tarihi ve siyaseti üzerine kapsamlı bölge uzmanlığı sunar.',
     programs: [
-      { code: '58.03.01', ru: 'Востоковедение и африканистика', tr: 'Şarkiyat ve Afrika Çalışmaları', level: 'Lisans (03)', note: 'Dil + tarih + siyaset; yeni BVO pilotunda 5-6 yıla çıkabilen alanlardan biridir' },
+      { code: '58.03.01', ru: 'Востоковедение и африканистика', tr: 'Şarkiyat ve Afrika Çalışmaları', level: 'Lisans (03)', note: 'Asya, Orta Doğu ve Afrika dillerini (Arapça, Çince, Japonca, Türkçe vb.) tarih ve siyasetle birlikte derinlemesine öğretir. Yoğun dil yükü nedeniyle yeni БВО pilotunda 5–6 yıla çıkabilen alanlardan biridir.' },
     ],
   },
 ];
