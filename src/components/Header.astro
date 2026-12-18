@@ -72,12 +72,12 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-2 lg:ml-auto lg:flex">
+    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-1 lg:ml-auto lg:flex xl:gap-2">
       <a
         href={homeHref}
         aria-current={isActive(homeHref, true) ? 'page' : undefined}
         class:list={[
-          'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+          'whitespace-nowrap rounded-[var(--radius-button)] px-3 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors xl:px-4',
           isActive(homeHref, true)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
@@ -221,14 +221,78 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
       </a>
     </nav>
 
-    <!-- Desktop Primary Red CTA + Mobile Hamburger -->
-    <div class="flex items-center gap-3">
+    <!-- Desktop Primary Red CTA + Language Switcher + Mobile Hamburger -->
+    <div class="flex shrink-0 items-center gap-2.5 xl:gap-3">
       <a
         href={`${prefix}/iletisim`}
-        class="hidden rounded-xl bg-[var(--color-crimson)] px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center"
+        class="hidden whitespace-nowrap rounded-xl bg-[var(--color-crimson)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center xl:px-5"
       >
         {dict.nav.join}
       </a>
+
+      <!-- Language Switcher Dropdown: Kept in flex flow to prevent overlap on zoom/narrow desktop viewports -->
+      <div id="lang-nav-dropdown" class="group relative hidden lg:block">
+        <button
+          type="button"
+          id="lang-dropdown-trigger"
+          aria-expanded="false"
+          aria-haspopup="true"
+          aria-controls="lang-dropdown-menu"
+          aria-label={lang === 'ru' ? 'Выбор языка' : 'Dil seçimi'}
+          class="inline-flex items-center gap-1 rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-2.5 py-2 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+        >
+          <span>{lang === 'ru' ? 'RU' : 'TR'}</span>
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+
+        <div
+          id="lang-dropdown-menu"
+          role="menu"
+          class="invisible absolute right-0 top-full z-50 w-36 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+        >
+          <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
+            <a
+              href={trSwitchHref}
+              role="menuitem"
+              hreflang="tr"
+              class:list={[
+                'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+                lang === 'tr'
+                  ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                  : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+              ]}
+            >
+              <span>Türkçe</span>
+              <span class="opacity-70">TR</span>
+            </a>
+            <a
+              href={ruSwitchHref}
+              role="menuitem"
+              hreflang="ru"
+              class:list={[
+                'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+                lang === 'ru'
+                  ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                  : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+              ]}
+            >
+              <span>Русский</span>
+              <span class="opacity-70">RU</span>
+            </a>
+          </div>
+        </div>
+      </div>
 
       <button
         type="button"
@@ -244,73 +308,6 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
           <line x1="4" y1="17" x2="20" y2="17" />
         </svg>
       </button>
-    </div>
-  </div>
-
-  <!-- Language Switcher Dropdown: Positioned outside rtob-container to the right of CTA without shifting navbar -->
-  <div
-    id="lang-nav-dropdown"
-    class="group hidden lg:block lg:absolute lg:right-3 lg:top-1/2 lg:-translate-y-1/2 min-[1350px]:right-auto min-[1350px]:left-[calc(50%+596px)]"
-  >
-    <button
-      type="button"
-      id="lang-dropdown-trigger"
-      aria-expanded="false"
-      aria-haspopup="true"
-      aria-controls="lang-dropdown-menu"
-      aria-label={lang === 'ru' ? 'Выбор языка' : 'Dil seçimi'}
-      class="inline-flex items-center gap-1 rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-2.5 py-2 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
-    >
-      <span>{lang === 'ru' ? 'RU' : 'TR'}</span>
-      <svg
-        class="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180"
-        viewBox="0 0 20 20"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path
-          fill-rule="evenodd"
-          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-          clip-rule="evenodd"
-        />
-      </svg>
-    </button>
-
-    <div
-      id="lang-dropdown-menu"
-      role="menu"
-      class="invisible absolute right-0 top-full z-50 w-36 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
-    >
-      <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
-        <a
-          href={trSwitchHref}
-          role="menuitem"
-          hreflang="tr"
-          class:list={[
-            'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
-            lang === 'tr'
-              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-              : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
-          ]}
-        >
-          <span>Türkçe</span>
-          <span class="opacity-70">TR</span>
-        </a>
-        <a
-          href={ruSwitchHref}
-          role="menuitem"
-          hreflang="ru"
-          class:list={[
-            'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
-            lang === 'ru'
-              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-              : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
-          ]}
-        >
-          <span>Русский</span>
-          <span class="opacity-70">RU</span>
-        </a>
-      </div>
     </div>
   </div>
 
