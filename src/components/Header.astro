@@ -333,45 +333,73 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         {dict.nav.home}
       </a>
 
-      <div class="my-1 border-y border-[var(--color-border)] py-2">
-        <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          {dict.nav.rtob}
-        </p>
-        {rtobDropdownLinks.slice(0, 3).map((link) => (
-          <a
-            href={link.href}
-            aria-current={isActive(link.href) ? 'page' : undefined}
-            class:list={[
-              'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
-              isActive(link.href)
-                ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-                : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
-            ]}
+      <details class="group my-1 border-y border-[var(--color-border)] py-2">
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
+          <span>{dict.nav.rtob}</span>
+          <svg
+            class="h-4 w-4 transition-transform duration-150 group-open:rotate-180"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            {link.label}
-          </a>
-        ))}
-      </div>
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-1 space-y-0.5">
+          {rtobDropdownLinks.slice(0, 3).map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              class:list={[
+                'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+                isActive(link.href)
+                  ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                  : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </details>
 
-      <div class="mb-1 border-b border-[var(--color-border)] pb-2">
-        <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          {dict.nav.guides}
-        </p>
-        {guidesDropdownLinks.map((link) => (
-          <a
-            href={link.href}
-            aria-current={isActive(link.href, link.exact) ? 'page' : undefined}
-            class:list={[
-              'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
-              isActive(link.href, link.exact)
-                ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-                : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
-            ]}
+      <details class="group mb-1 border-b border-[var(--color-border)] pb-2">
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
+          <span>{dict.nav.guides}</span>
+          <svg
+            class="h-4 w-4 transition-transform duration-150 group-open:rotate-180"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            {link.label}
-          </a>
-        ))}
-      </div>
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </summary>
+        <div class="mt-1 space-y-0.5">
+          {guidesDropdownLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isActive(link.href, link.exact) ? 'page' : undefined}
+              class:list={[
+                'block rounded-[var(--radius-button)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+                isActive(link.href, link.exact)
+                  ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                  : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </details>
 
       <a
         href={`${prefix}/veriler`}
