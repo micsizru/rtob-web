@@ -30,6 +30,7 @@ const guidesDropdownLinks = [
   { href: `${prefix}/rehberler/st-petersburg`, label: dict.nav.guideStPetersburg, exact: false },
   { href: `${prefix}/rehberler/nijniy-novgorod`, label: dict.nav.guideNijniyNovgorod, exact: false },
   { href: `${prefix}/rehberler/vize`, label: dict.nav.guideVize, exact: false },
+  { href: `${prefix}/rehberler/bolum-kodlari`, label: dict.nav.guideBolumKodlari, exact: false },
 ];
 
 const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : '/';
@@ -184,7 +185,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         <div
           id="guides-dropdown-menu"
           role="menu"
-          class="invisible absolute left-0 top-full z-50 w-60 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+          class="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
         >
           <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
             {guidesDropdownLinks.map((link) => (

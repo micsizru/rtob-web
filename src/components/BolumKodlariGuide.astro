@@ -1,0 +1,1074 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { educationAreas, enlargedGroups } from '../data/education-codes';
+
+interface Props {
+  lang?: 'tr' | 'ru';
+}
+
+const { lang = 'tr' } = Astro.props;
+const prefix = lang === 'ru' ? '/ru' : '';
+
+const totalPrograms = enlargedGroups.reduce((acc, g) => acc + g.programs.length, 0);
+
+const tocItems = [
+  { id: 'dereceler', label: 'Rusya’da Eğitim Dereceleri ve Türkiye Karşılıkları' },
+  { id: 'yeni-sistem', label: 'Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş' },
+  { id: 'kod-anatomisi', label: '6 Haneli Bölüm Kodları (ОКСО) Nasıl Okunur?' },
+  { id: 'alt-alan-farklari', label: 'Alt Kod Farklılıkları: Benzer Bölümler Nasıl Ayrılır?' },
+  { id: 'mufredat-uyarisi', label: 'Altın Kural: Kod Değil, Üniversite Müfredatı Belirleyicidir' },
+  { id: 'kod-katalogu', label: 'Tüm Alan Grupları ve Bölüm Kodları Kataloğu (01–58)' },
+  { id: 'sss', label: 'Sıkça Sorulan Sorular (Öğrenciler ve Denklik)' },
+];
+
+const degreeLevels = [
+  {
+    code: '01 · 02',
+    ru: 'Среднее профессиональное образование (СПО)',
+    tr: 'Orta Mesleki Eğitim (Kollej / Tehnikum)',
+    duration: '2–4 yıl',
+    yok: 'Meslek Lisesi / Ön Lisans (2 yıllık MYO)',
+    summary: 'Üniversite öncesi veya uygulamalı meslek yüksekokulu çizgisindeki teknikerlik ve zanaat programları.',
+  },
+  {
+    code: '03',
+    ru: 'Бакалавриат',
+    tr: 'Lisans',
+    duration: '4 yıl (bazı alanlarda 4,5–5)',
+    yok: '4 Yıllık Lisans Diploması',
+    summary: 'Klasik Bolonya uyumlu temel üniversite derecesi. Mezuniyet sonrası Yüksek Lisansa (04) veya yeni СВО basamağına geçilir.',
+  },
+  {
+    code: '04',
+    ru: 'Магистратура',
+    tr: 'Yüksek Lisans',
+    duration: '2 yıl',
+    yok: 'Tezli Yüksek Lisans',
+    summary: 'Lisans (03) veya Uzmanlık (05) mezunlarının derinleştiği ya da alan değiştirebildiği lisansüstü derece.',
+  },
+  {
+    code: '05',
+    ru: 'Специалитет',
+    tr: 'Uzmanlık (Bütünleşik Lisans+YL)',
+    duration: '5–6 yıl',
+    yok: '5–6 Yıllık Bütünleşik Lisans / Tıp-Eczacılık-Diş',
+    summary: 'Rusya’nın köklü tek aşamalı yükseköğretim derecesidir. Tıp, diş hekimliği, eczacılık, veterinerlik ve kritik mühendislikler bu koddadır; doğrudan doktoraya geçiş hakkı verir.',
+  },
+  {
+    code: '06 · 07',
+    ru: 'Аспирантура / Адъюнктура',
+    tr: 'Doktora (Akademik / Askerî)',
+    duration: '3–4 yıl',
+    yok: 'Doktora (PhD / Bilim Adayı)',
+    summary: 'Tez savunmasıyla “Кандидат наук” (PhD dengi) akademik unvanına giden araştırma basamağıdır.',
+  },
+  {
+    code: '08 · 09',
+    ru: 'Ординатура / Ассистентура-стажировка',
+    tr: 'Tıpta Uzmanlık / Sanatta Yeterlik',
+    duration: '2–3 yıl',
+    yok: 'TUS (Tıpta Uzmanlık) / Sanatta Yeterlik',
+    summary: '08 kodu klinik hekimlerin uzmanlık eğitimini (kardiyoloji, cerrahi vb.), 09 kodu ise konservatuvar ve güzel sanatlarda ileri icra uzmanlığını kapsar.',
+  },
+];
+
+const pilotUniversities = {
+  phase1: [
+    'МАИ (Moskova Havacılık Enstitüsü)',
+    'НИТУ «МИСИС» (Ulusal Bilim ve Teknoloji Üni.)',
+    'МПГУ (Moskova Devlet Pedagoji Üni.)',
+    'БФУ им. И. Канта (Baltık Federal Üni.)',
+    'Санкт-Петербургский горный университет (SPb Maden Üni.)',
+    'ТГУ (Tomsk Devlet Üniversitesi)',
+  ],
+  phase2: [
+    'МГТУ им. Н.Э. Баумана',
+    'МФТИ (Fizik ve Teknoloji Enstitüsü)',
+    'УрФУ (Ural Federal Üni.)',
+    'ДВФУ (Uzak Doğu Federal Üni.)',
+    'ЮФУ (Güney Federal Üni.)',
+    'РНИМУ им. Н.И. Пирогова',
+    'РУТ (МИИТ)',
+    'ТюмГУ (Tümen Devlet Üni.)',
+    'СПбГМТУ',
+    'Ставропольский ГАУ',
+    'МГПУ',
+  ],
+};
+
+const subCodeDeepDives = [
+  {
+    title: 'Bilişim ve Yazılım Labirenti: 01.03.02 · 02.03 · 09.03.01–04 · 10.03.01 · 38.03.05',
+    badge: 'En Çok Karıştırılan Grup',
+    intro:
+      'Türkiye’de “Bilgisayar Mühendisliği” veya “Yazılım Mühendisliği” diye tek başlık altında aradığımız alanlar Rusya’da teorik ağırlığına ve sektör odağına göre yedi ayrı koda bölünür:',
+    items: [
+      {
+        code: '01.03.02',
+        name: 'Прикладная математика и информатика',
+        meaning: 'Ağır matematik + algoritma + veri bilimi temeli. Türkiye’deki Matematik Mühendisliği veya teorik Bilgisayar Bilimleri çizgisine yakındır.',
+      },
+      {
+        code: '02.03.01 / 02',
+        name: 'Математика и компьютерные науки · Фундаментальная информатика',
+        meaning: 'Bilgisayar bilimlerinin matematiksel altyapısına ve çekirdek algoritmalara odaklanır; klasik mühendislikten daha teoriktir.',
+      },
+      {
+        code: '09.03.01',
+        name: 'Информатика и вычислительная техника',
+        meaning: 'Donanım, işlemci mimarisi, işletim sistemleri ve yazılımı birlikte verir. Türkiye’deki klasik Bilgisayar Mühendisliğinin en yakın karşılığıdır.',
+      },
+      {
+        code: '09.03.02',
+        name: 'Информационные системы и технологии',
+        meaning: 'Kurumsal bilgi sistemleri, veritabanı mimarisi ve ağ teknolojileri ağırlıklıdır (Bilişim Sistemleri Mühendisliği).',
+      },
+      {
+        code: '09.03.03',
+        name: 'Прикладная информатика',
+        meaning: 'Yazılımı belirli bir sektöre (finans, tasarım, lojistik vb.) uyarlamaya odaklanır. Seçilen profile göre YBS ile Yazılım arasında konumlanır.',
+      },
+      {
+        code: '09.03.04',
+        name: 'Программная инженерия',
+        meaning: 'Doğrudan yazılım geliştirme yaşam döngüsü, mimari, test ve ekip mühendisliği odaklıdır. Türkiye’deki Yazılım Mühendisliğinin tam karşılığıdır.',
+      },
+      {
+        code: '10.03.01',
+        name: 'Информационная безопасность',
+        meaning: 'Kriptografi, ağ güvenliği ve siber savunma. Türkiye’deki Siber Güvenlik / Bilgi Güvenliği Mühendisliğine karşılık gelir.',
+      },
+      {
+        code: '38.03.05',
+        name: 'Бизнес-информатика',
+        meaning: 'Mühendislik değil Sosyal Bilimler (38) grubundadır; işletme, ERP ve BT proje yönetimini birleştirir (Türkiye’deki YBS — Yönetim Bilişim Sistemleri).',
+      },
+    ],
+  },
+  {
+    title: 'Ekonomi, İşletme ve Finans: 38.03.01 · 38.03.02 · 38.03.04 · 38.05.01',
+    badge: 'İİBF / İşletme Grubu',
+    intro:
+      'Türkiye’de ayrı fakülte bölümleri olarak görmeye alıştığımız İktisat, Maliye ve Bankacılık çoğu Rus üniversitesinde tek kod (38.03.01) altında farklı profiller olarak açılır:',
+    items: [
+      {
+        code: '38.03.01',
+        name: 'Экономика',
+        meaning: 'İktisat ana şemsiyesidir. Finans, muhasebe, uluslararası ekonomi veya veri analitiği bu kodun içindeki “профиль” seçimiyle belirlenir.',
+      },
+      {
+        code: '38.03.02',
+        name: 'Менеджмент',
+        meaning: 'İşletme ve yönetim bilimleri (pazarlama, stratejik yönetim, lojistik yönetimi, uluslararası işletme).',
+      },
+      {
+        code: '38.03.04',
+        name: 'Государственное и муниципальное управление',
+        meaning: 'Devlet ve belediye yönetimi; Türkiye’deki Kamu Yönetimi veya Siyaset Bilimi ve Kamu Yönetimi bölümlerine denk düşer.',
+      },
+      {
+        code: '38.05.01',
+        name: 'Экономическая безопасность',
+        meaning: '5 yıllık Uzmanlık (05) programıdır. Kurumsal mali denetim, finansal suç önleme ve adli muhasebe ağırlıklı karma eğitim verir.',
+      },
+    ],
+  },
+  {
+    title: 'Uluslararası İlişkiler, Siyaset ve Bölge Çalışmaları: 41.03.01–05 · 58.03.01',
+    badge: 'Diplomasi ve Bölge',
+    intro:
+      'Siyasal bilgiler alanında bölüm adları birbirine yakın görünse de dil eğitimi yoğunluğu ve teorik odak kodlara göre keskin biçimde değişir:',
+    items: [
+      {
+        code: '41.03.05',
+        name: 'Международные отношения',
+        meaning: 'Türkiye’deki Uluslararası İlişkiler bölümüdür; diplomasi tarihi, dış politika ve en az iki yabancı dil ağırlığı taşır.',
+      },
+      {
+        code: '41.03.04',
+        name: 'Политология',
+        meaning: 'Siyaset Bilimi; siyasal teori, seçim sistemleri, karşılaştırmalı siyaset ve kamuoyu analizi odaklıdır.',
+      },
+      {
+        code: '41.03.01',
+        name: 'Зарубежное регионоведение',
+        meaning: 'Yabancı Bölge Çalışmaları (Area Studies). Öğrenci seçtiği bölgenin (ör. Avrupa, Latin Amerika, Türkiye-Avrasya) dilini, hukukunu ve siyasetini birlikte okur.',
+      },
+      {
+        code: '58.03.01',
+        name: 'Востоковедение и африканистика',
+        meaning: 'Asya, Orta Doğu ve Afrika dilleri ile tarihini derinlemesine inceleyen Şarkiyat alanıdır; yeni BVO pilotunda 5–6 yıla uzayabilen programlardandır.',
+      },
+    ],
+  },
+  {
+    title: 'Dil, Edebiyat ve Çeviri: 45.03.01 · 45.03.02 · 45.03.03',
+    badge: 'Dil Bilimleri',
+    intro:
+      '“Rusça veya İngilizce okumak istiyorum” diyen adayların en kritik ayrımı Filoloji ile Lingvistika arasındaki farkı bilmektir:',
+    items: [
+      {
+        code: '45.03.01',
+        name: 'Филология',
+        meaning: 'Dilbilgisi kuramı ve edebiyat ağırlıklıdır (Türkiye’deki Rus Dili ve Edebiyatı / Türk Dili ve Edebiyatı karşılığı).',
+      },
+      {
+        code: '45.03.02',
+        name: 'Лингвистика',
+        meaning: 'Uygulamalı yabancı dil eğitimi, yazılı-sözlü çeviri ve dil öğretimi metodolojisidir (Mütercim-Tercümanlık / Yabancı Dil Öğretmenliği çizgisi).',
+      },
+      {
+        code: '45.03.03',
+        name: 'Фундаментальная и прикладная лингвистика',
+        meaning: 'Dil yapılarının bilgisayarlı modellenmesi, derlem dilbilimi ve yapay zekâ / doğal dil işleme (NLP) ile kesişen teknik alandır.',
+      },
+    ],
+  },
+  {
+    title: 'Tıp, Diş Hekimliği, Eczacılık ve Hemşirelik: 31.05 · 33.05 · 34.03',
+    badge: 'Sağlık Bilimleri',
+    intro:
+      'Sağlık alanındaki en büyük fark, Türkiye’de lisans veya uzmanlık olarak ayrılan bazı dalların Rusya’da baştan ayrı programlar olmasıdır:',
+    items: [
+      {
+        code: '31.05.01',
+        name: 'Лечебное дело',
+        meaning: '6 yıllık Genel Tıp eğitimi (Türkiye’deki Tıp Fakültesi karşılığı). Mezuniyet sonrası klinik uzmanlık için 08 (Ординатура) gerekir.',
+      },
+      {
+        code: '31.05.02',
+        name: 'Педиатрия',
+        meaning: '6 yıllık Çocuk Sağlığı Hekimliği. Türkiye’de TUS ile girilen uzmanlıkken, Rusya’da 1. sınıftan itibaren ayrı bir ana uzmanlık programıdır.',
+      },
+      {
+        code: '31.05.03',
+        name: 'Стоматология',
+        meaning: '5 yıllık Diş Hekimliği Uzmanlık eğitimi.',
+      },
+      {
+        code: '33.05.01',
+        name: 'Фармация',
+        meaning: '5 yıllık Eczacılık Uzmanlık eğitimi.',
+      },
+      {
+        code: '34.03.01',
+        name: 'Сестринское дело',
+        meaning: 'Sağlık grubunda Bakalavriat (03) seviyesinde okutulan 4 yıllık Hemşirelik lisansıdır.',
+      },
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'Rusya’daki bölüm kodları (ОКСО) Türkiye’deki YÖK denklik sürecinde ne işe yarar?',
+    a: 'ОКСО kodu, aldığınız eğitimin resmi seviyesini (örneğin 03 Bakalavriat mı, 05 Spetsialitet mi, yoksa 02 meslek yüksekokulu mu) ve bağlı bulunduğu ana bilim alanını uluslararası ölçekte netleştirir. Ancak YÖK denklik incelemesinde tek başına koda değil; diploma ekindeki (Приложение к диплому) toplam kredi/saatlere, ders içeriklerine (Учебный план) ve mezuniyet derecesine bakılır.',
+  },
+  {
+    q: 'Бакалавриат (03) ile Специалитет (05) arasındaki temel fark nedir?',
+    a: 'Бакалавриат genellikle 4 yıl süren klasik lisans derecesidir ve doktora (Аспирантура) öncesinde 2 yıllık Yüksek Lisans (Магистратура - 04) gerektirir. Специалитет ise Rusya’nın 5–6 yıllık bütünleşik uzmanlık derecesidir (Tıp, Diş Hekimliği, Eczacılık, Nükleer Mühendislik vb.); mezunları doğrudan uzman unvanı alır ve yüksek lisans yapmadan doktoraya veya tıpta uzmanlığa (Ординатура) başvurabilir.',
+  },
+  {
+    q: 'Yeni БВО ve СВО eğitim sistemi şu an tüm Rus üniversitelerinde uygulanıyor mu?',
+    a: 'Hayır. Mayıs 2023 tarihli 343 sayılı ve Ocak 2026 tarihli 27 sayılı Cumhurbaşkanlığı kararnameleriyle yürütülen reform 2030’a kadar aşamalı pilot model olarak uygulanmaktadır. İlk etapta 6 üniversitede başlayan pilot uygulama 2026 itibarıyla 17 büyük üniversiteye genişletilmiştir. Diğer üniversiteler ülke genelindeki aşamalı geçiş takvimine kadar mevcut 03/04/05 standartlarıyla devam etmektedir.',
+  },
+  {
+    q: 'Aynı bölüm koduna sahip iki farklı üniversitede aynı dersleri mi görürüm?',
+    a: 'Kesinlikle hayır. ОКСО kodları genel geçer çatı alan kodlarıdır. Federal standart (ФГОС) ana çerçeveyi çizer; ancak her üniversite kendi eğitim programını (Образовательная программа) ve profilini (Профиль) bağımsız yazar. Hatta aynı üniversite içinde bile aynı koda (ör. 09.03.04 veya 38.03.01) bağlı iki farklı profilin ders müfredatı birbirinden tamamen farklı olabilir.',
+  },
+  {
+    q: 'Bazı kaynaklarda kodlar neden 7 haneli (ör. 2.09.03.04) görünüyor?',
+    a: 'ОК 009-2016 standardının tam hiyerarşik gösteriminde en başta 1’den 9’a kadar ana eğitim alanını belirten tek bir rakam daha bulunur (örneğin Mühendislik için 2). Üniversite tercih portallarında, russia-edu sisteminde ve diplomalarda bu ilk rakam düşürülür ve 6 haneli (XX.XX.XX) biçim kullanılır.',
+  },
+  {
+    q: '2017 öncesi eski diplomalarda neden farklı kodlar yer alıyor?',
+    a: 'Rusya 1 Temmuz 2017’de güncel ОК 009-2016 sınıflandırmasına geçmiştir. 2004–2017 arasında ОК 009-2003 (noktasız 6 haneli ve sonunda 62/65/68 seviye ekli kodlar), 1994–2004 arasında ise ОК 009-93 kullanılmıştır. Eski mezuniyet belgelerini değerlendirirken bu dönem farkı dikkate alınmalıdır.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: 'Rusya Üniversitelerinde Bölüm Kodları ve Eğitim Dereceleri',
+      description:
+        'Rusya yükseköğretim sistemindeki 6 haneli ОКСО bölüm kodları, Бакалавриат/Специалитет/Магистратура yapısı, yeni БВО ve СВО reformu ile Türkiye/YÖK karşılıkları rehberi.',
+      inLanguage: 'tr',
+      author: {
+        '@type': 'Organization',
+        name: 'Rusya Türk Öğrenci Birliği (RTÖB)',
+        url: 'https://rtob.org',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Rusya Türk Öğrenci Birliği (RTÖB)',
+      },
+      datePublished: '2026-12-18',
+      dateModified: '2026-12-18',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title="Rusya Bölüm Kodları ve Eğitim Dereceleri Rehberi — RTÖB"
+  description="Rusya üniversitelerinde bölüm kodları (ОКСО / XX.XX.XX) nasıl okunur? Lisans (Бакалавр), Uzmanlık (Специалитет), Yüksek Lisans ve yeni BVO/SVO sistemi ile Türkiye denklik rehberi."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <!-- Hero Section -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href={prefix || '/'} class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href={`${prefix}/rehberler`} class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">Bölüm Kodları ve Dereceler</span>
+      </nav>
+
+      <div class="max-w-4xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">Akademik Sistem · 2026</span>
+          <span class="text-sm text-[var(--color-text-muted)]">
+            RTÖB Akademik Rehber · ОКСО (ОК 009-2016) &amp; Yeni БВО / СВО Reformu
+          </span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          Rusya Üniversitelerinde Bölüm Kodları ve Eğitim Dereceleri
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Rusya’da üniversite veya burs başvurusu yaparken karşınıza çıkan{' '}
+          <code class="rounded bg-white px-1.5 py-0.5 font-mono text-sm font-semibold text-[var(--color-navy)] border border-[var(--color-border)]">09.03.04</code>,{' '}
+          <code class="rounded bg-white px-1.5 py-0.5 font-mono text-sm font-semibold text-[var(--color-navy)] border border-[var(--color-border)]">31.05.01</code> veya{' '}
+          <code class="rounded bg-white px-1.5 py-0.5 font-mono text-sm font-semibold text-[var(--color-navy)] border border-[var(--color-border)]">41.03.05</code>{' '}
+          gibi numaralar rastgele katalog sayıları değildir. Bunlar tüm Rusya Federasyonu yükseköğretim sisteminin omurgasını oluşturan{' '}
+          <strong>ОКСО (Eğitim Uzmanlıkları Sınıflandırıcısı)</strong> alan kodlarıdır.
+        </p>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
+          Bu rehber yalnızca “kodların açılımını” vermek için değil; Rusya’nın bölüm mantığını,{' '}
+          <strong>Bakalavriat – Spetsialitet – Magistratura</strong> ayrımını, pilot uygulamaya giren yeni{' '}
+          <strong>БВО ve СВО</strong> derecelerini, Türkiye’deki karşılıklarını ve tercih yaparken neden mutlaka üniversite müfredatını incelemeniz gerektiğini anlatmak için hazırlandı.
+        </p>
+
+        <div class="mt-6 rtob-bulletin rtob-bulletin--compact">
+          <p class="text-sm leading-relaxed text-[var(--color-text)]">
+            <strong class="text-[var(--color-navy)]">En Kritik Özet:</strong>{' '}
+            6 haneli bölüm kodları <strong>genel geçer çatı alan kodlarıdır</strong>. Aynı kodu taşıyan iki farklı üniversite — hatta aynı üniversite içindeki iki farklı program — birbirinden bambaşka dersler işleyebilir. Karar vermeden önce mutlaka ilgili üniversitenin <em>профиль</em> (alt program) ve <em>учебный план</em> (müfredat) belgelerine bakın.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-14">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">Bu Rehberde Neler Var?</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- 1. Dereceler ve Türkiye Karşılıkları -->
+        <article id="dereceler" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">1. Rusya’da Eğitim Dereceleri ve Türkiye Karşılıkları</h2>
+          </div>
+
+          <div class="space-y-4 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Türkiye’de yükseköğretim mimarisi ağırlıklı olarak <strong>Ön Lisans (2 yıl) → Lisans (4 yıl) → Yüksek Lisans (2 yıl) → Doktora</strong> çizgisinde ilerler. Rusya ise hem Bolonya Süreci’nden gelen <em>Lisans + Yüksek Lisans</em> yapısını hem de Sovyet/Rus akademisinin geleneksel 5–6 yıllık tek aşamalı <strong>Специалитет (Uzmanlık)</strong> modelini bir arada yürütür.
+            </p>
+            <p class="leading-relaxed">
+              Özellikle ilk kez başvuru yapan Türk öğrencilerin en sık düştüğü yanılgı, <strong>Специалитет (05)</strong> derecesini “2 yıllık yüksek lisans” veya “ön lisans” sanmaktır. Oysa <span lang="ru">Специалитет</span>, liseden hemen sonra girilen, 5 ila 6 yıl süren tam kapsamlı bir yükseköğretim derecesidir ve sahibine doğrudan uzman statüsüyle doktora (<span lang="ru">Аспирантура</span>) veya tıpta uzmanlık (<span lang="ru">Ординатура</span>) kapısını açar.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white">
+            <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface)] font-[family-name:var(--font-display)] text-xs uppercase tracking-wider text-[var(--color-navy)]">
+                  <th class="px-4 py-3.5">Kod</th>
+                  <th class="px-4 py-3.5">Rusça Derece Adı</th>
+                  <th class="px-4 py-3.5">Süre</th>
+                  <th class="px-4 py-3.5">Türkiye / YÖK Karşılığı</th>
+                  <th class="px-4 py-3.5">Kapsam ve Not</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--color-border)]">
+                {degreeLevels.map((lvl) => (
+                  <tr class="align-top transition-colors hover:bg-[var(--color-surface-alt)]">
+                    <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-bold text-[var(--color-crimson)]">
+                      {lvl.code}
+                    </td>
+                    <td class="px-4 py-3.5 font-semibold text-[var(--color-navy)]">
+                      <div lang="ru">{lvl.ru}</div>
+                      <div class="mt-0.5 text-xs font-normal text-[var(--color-text-muted)]">{lvl.tr}</div>
+                    </td>
+                    <td class="whitespace-nowrap px-4 py-3.5 font-medium text-[var(--color-text)]">
+                      {lvl.duration}
+                    </td>
+                    <td class="px-4 py-3.5 font-medium text-[var(--color-navy)]">
+                      {lvl.yok}
+                    </td>
+                    <td class="px-4 py-3.5 leading-relaxed text-[var(--color-text-muted)]">
+                      {lvl.summary}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 2. Yeni Sistem: BVO / SVO -->
+        <article id="yeni-sistem" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">2. Rusya’nın Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş</h2>
+          </div>
+
+          <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 space-y-5 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Son yıllarda Rus üniversitelerinin sayfalarını inceleyen adaylar klasik <span lang="ru">Бакалавриат</span> ve <span lang="ru">Магистратура</span> kavramlarının yanında <strong>БВО</strong> ve <strong>СВО</strong> kısaltmalarıyla karşılaşmaya başladı. Bu değişim, Rusya Federasyonu’nun 12 Mayıs 2023 tarihli 343 sayılı Cumhurbaşkanlığı Kararnamesi ile başlattığı ve 22 Ocak 2026 tarihli 27 sayılı Kararname ile <strong>2030 yılına kadar uzatıp genişlettiği</strong> ulusal yükseköğretim reformunun sonucudur.
+            </p>
+            <p class="leading-relaxed">
+              Reformun temel hedefi, klasik 4+2 Bolonya kalıbının dışına çıkıp her alanın ihtiyacına göre esnek eğitim süreleri tanımlamaktır. Örneğin bazı mühendislik ve öğretmenlik bölümlerinin 4 yıla sığdırılmak yerine 5 yıla çıkarılması, temel yükseköğretimi tek başına iş gücü piyasasına hazır hale getirmeyi amaçlar.
+            </p>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3 pt-2">
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <span class="inline-block rounded-full bg-[var(--color-navy)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-white">
+                  БВО · 4–6 Yıl
+                </span>
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
+                  Базовое высшее образование
+                </h3>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                  Temel Yükseköğretim
+                </p>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  Klasik Bakalavriat ve Spetsialitet’in yerini alır. Bilişim ve turizm gibi alanlarda 4 yıl; mühendislik, pedagoji ve doğa bilimlerinin çoğunda 5 yıl; ileri bilim veya şarkiyat gibi özel alanlarda 6 yıla kadar sürer.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <span class="inline-block rounded-full bg-[var(--color-crimson)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-white">
+                  СВО · 1–3 Yıl
+                </span>
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
+                  Специализированное высшее образование
+                </h3>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                  Uzmanlaşmış Yükseköğretim
+                </p>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  Magistratura (Yüksek Lisans), Ordinatura ve Asistanlık-Stajyerlik kademelerini birleştiren üst basamaktır. Mezunların belirli bir Ar-Ge, klinik veya yönetsel dalda derinleşmesini sağlar.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <span class="inline-block rounded-full bg-[var(--color-navy-soft)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-navy)]">
+                  Аспирантура
+                </span>
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
+                  Профессиональное образование
+                </h3>
+                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                  Bilimsel Doktora Basamağı
+                </p>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  Doktora eğitimi artık ayrı bir “profesyonel bilimsel eğitim” kademesi olarak konumlandırılır; odak noktası doğrudan tez hazırlığı ve <span lang="ru">Кандидат наук</span> savunmasıdır.
+                </p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-5 space-y-3">
+              <h3 class="text-base font-bold text-[var(--color-navy)]">
+                Hangi Üniversiteler Pilot Sistemde? Geçiş Nasıl İlerliyor?
+              </h3>
+              <p class="text-sm leading-relaxed text-[var(--color-text-muted)]">
+                Yeni modele geçiş tek gecede tüm ülkede aynı anda yapılmıyor. 2023’te <strong>6 öncü üniversiteyle</strong> başlayan pilot uygulama, 2026’da <strong>11 yeni üniversitenin katılımıyla 17 pilot üniversiteye</strong> genişletildi. Kalan Rus üniversiteleri ise 2027–2030 takvimi doğrultusunda aşamalı olarak kapsama alınana kadar klasik 03/04/05 standartlarıyla öğrenci almaya devam ediyor.
+              </p>
+              <div class="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2 text-xs">
+                <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
+                  <div class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wider text-[var(--color-navy)]">
+                    İlk 6 Pilot Üniversite (2023’ten beri)
+                  </div>
+                  <ul class="mt-2 space-y-1 text-[var(--color-text-muted)] list-disc list-inside">
+                    {pilotUniversities.phase1.map((u) => <li>{u}</li>)}
+                  </ul>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
+                  <div class="font-[family-name:var(--font-display)] font-bold uppercase tracking-wider text-[var(--color-crimson)]">
+                    Genişleme ile Katılan 11 Üniversite (2026)
+                  </div>
+                  <ul class="mt-2 grid grid-cols-1 gap-1 text-[var(--color-text-muted)] list-disc list-inside sm:grid-cols-2">
+                    {pilotUniversities.phase2.map((u) => <li>{u}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <p class="text-xs leading-relaxed text-[var(--color-text)] pt-1">
+                <strong>Türkiye ve YÖK Denklik Notu:</strong> Pilot üniversitelerden birinde <span lang="ru">БВО</span> (ör. 5 yıllık temel yükseköğretim) veya <span lang="ru">СВО</span> programına kayıt olacaksanız, mezuniyet sonrası Türkiye’de denklik işlemlerinde ders saatlerinin ve diploma düzeyinin doğru değerlendirilmesi için kayıt olduğunuz yılın program tanımını, ders müfredatını (<span lang="ru">учебный план</span>) ve diploma ekini (<span lang="ru">приложение к диплому</span>) mutlaka arşivleyin.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Kod Anatomisi -->
+        <article id="kod-anatomisi" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">3. 6 Haneli Bölüm Kodları (ОКСО) Nasıl Okunur?</h2>
+          </div>
+
+          <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 space-y-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Rusya’da 1 Temmuz 2017’den bu yana yürürlükte olan <strong>ОК 009-2016</strong> standardına göre her bölümün tam sınıflandırma kodu aslında 7 hanelidir (<code class="font-mono text-sm font-semibold text-[var(--color-navy)]">X.XX.XX.XX</code>). Ancak üniversite başvuru portallarında, <em>russia-edu</em> sisteminde ve diplomalarda baştaki tek haneli makro alan rakamı atılır; karşımıza çıkan 6 haneli standart biçim şöyledir:
+            </p>
+
+            <!-- Visual Code Anatomy Card -->
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+                <div class="rounded-xl border border-dashed border-[var(--color-border)] bg-white/70 px-3 py-2 opacity-75">
+                  <div class="font-mono text-xl sm:text-2xl font-bold text-[var(--color-text-muted)]">2.</div>
+                  <div class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    Makro Alan (Gizli)
+                  </div>
+                </div>
+                <div class="rounded-xl border-2 border-[var(--color-navy)] bg-white px-4 py-2.5 shadow-xs">
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-navy)]">09</div>
+                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
+                    1. Çift · Ana Grup
+                  </div>
+                </div>
+                <span class="font-mono text-2xl font-bold text-[var(--color-text-muted)]">.</span>
+                <div class="rounded-xl border-2 border-[var(--color-crimson)] bg-white px-4 py-2.5 shadow-xs">
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-crimson)]">03</div>
+                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-crimson)]">
+                    2. Çift · Derece
+                  </div>
+                </div>
+                <span class="font-mono text-2xl font-bold text-[var(--color-text-muted)]">.</span>
+                <div class="rounded-xl border-2 border-[var(--color-navy)]/60 bg-white px-4 py-2.5 shadow-xs">
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">04</div>
+                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+                    3. Çift · Alt Alan
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 text-sm">
+                <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
+                  <div class="font-bold text-[var(--color-navy)]">09 → Genişletilmiş Grup</div>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                    <strong>Укрупнённая группа:</strong> Alan ailesini gösterir. <code class="font-mono">09</code> “Bilişim ve Bilgisayar Teknolojileri” grubudur (baştaki gizli <code class="font-mono">2</code> ise bunun Mühendislik makro alanına bağlı olduğunu belirtir).
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
+                  <div class="font-bold text-[var(--color-crimson)]">03 → Eğitim Düzeyi</div>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                    <strong>Уровень образования:</strong> Hangi dereceyi alacağınızı söyler. <code class="font-mono">03</code> = Lisans (Бакалавриат), <code class="font-mono">04</code> = Yüksek Lisans, <code class="font-mono">05</code> = Uzmanlık (Специалитет).
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
+                  <div class="font-bold text-[var(--color-text)]">04 → Alt Yönelim Kodu</div>
+                  <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                    <strong>Направление подготовки:</strong> Grup içindeki spesifik dalın sıra numarasıdır. <code class="font-mono">09.03.04</code> = Yazılım Mühendisliği (Программная инженерия).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Practical Examples -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+                <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">31.05.01</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Лечебное дело</div>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  <strong>31</strong> (Klinik Tıp) + <strong>05</strong> (Uzmanlık / 6 yıl) + <strong>01</strong> (Genel Tıp). Türkiye’deki Tıp Fakültesi karşılığı.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+                <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">38.03.01</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Экономика</div>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  <strong>38</strong> (Ekonomi ve Yönetim) + <strong>03</strong> (Lisans / 4 yıl) + <strong>01</strong> (İktisat). Türkiye’deki İktisat karşılığı.
+                </p>
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
+                <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">41.04.05</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Международные отношения</div>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  <strong>41</strong> (Siyaset Bilimleri) + <strong>04</strong> (Yüksek Lisans / 2 yıl) + <strong>05</strong> (Uluslararası İlişkiler).
+                </p>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed text-[var(--color-text-muted)]">
+              <em>Tarihsel Not:</em> 1 Temmuz 2017 öncesi diplomalarda noktasız veya sonunda 62/65/68 ekleri taşıyan eski sınıflandırıcılar (<span lang="ru">ОК 009-2003</span> ve <span lang="ru">ОК 009-93</span>) görülür. Güncel tüm tercih ve kabul süreçlerinde <span lang="ru">ОК 009-2016</span> esas alınır.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Alt Alan Kod Farkları -->
+        <article id="alt-alan-farklari" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">4. Alt Kod Farklılıkları: Benzer Bölümler Nasıl Ayrılır?</h2>
+          </div>
+
+          <p class="leading-relaxed text-[var(--color-text)]">
+            Aynı ana alanın (<code class="font-mono text-sm">XX.03.aa</code>) veya komşu grupların altında son iki hanesi farklı olan bölümler ilk bakışta aynı gibi görünebilir. Oysa o son iki rakam, mezuniyet sonrası odak noktanızı ve ders ağırlığını belirler. İşte Türk öğrencilerin en sık karşılaştırdığı 5 kritik alan:
+          </p>
+
+          <div class="space-y-6">
+            {subCodeDeepDives.map((block) => (
+              <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-lg font-bold text-[var(--color-navy)]">{block.title}</h3>
+                  <span class="rounded-full bg-[var(--color-navy-soft)] px-3 py-1 font-[family-name:var(--font-display)] text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
+                    {block.badge}
+                  </span>
+                </div>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">{block.intro}</p>
+                <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {block.items.map((it) => (
+                    <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                      <div class="flex items-baseline gap-2">
+                        <span class="font-mono text-sm font-extrabold text-[var(--color-crimson)]">{it.code}</span>
+                        <span class="text-xs font-semibold text-[var(--color-navy)]" lang="ru">{it.name}</span>
+                      </div>
+                      <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text)]">{it.meaning}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <!-- 5. Altın Kural: Müfredat Uyarısı -->
+        <article id="mufredat-uyarisi" class="scroll-mt-24 space-y-6">
+          <div class="rtob-post-rejim-b-navy">
+            <span class="inline-block rounded-full bg-white/15 px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-white">
+              Altın Kural · Tercih Öncesi Kritik Uyarı
+            </span>
+            <h2 class="mt-3 text-white">
+              Kodlar Şemsiyedir: Aynı Kodun Altında Bambaşka Bölümler Gizli Olabilir
+            </h2>
+            <p class="mt-3 text-sm sm:text-base leading-relaxed text-white/90">
+              ОКСО kodları federal düzeyde tanımlanmış <strong>genel geçer ve kapsayıcı alan kodlarıdır</strong>. Ancak bu kodun içini dolduran programı, ders listesini ve uzmanlaşma yönünü <strong>her üniversite kendisi yazar</strong>.
+            </p>
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
+              <div class="rounded-xl border border-white/15 bg-white/10 p-4">
+                <div class="font-bold text-white">Aynı Üniversite İçinde Bile Farklıdır</div>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/85">
+                  Örneğin büyük bir üniversitede <code class="font-mono">38.03.01 Экономика</code> kodu altında hem “Bankacılık ve Finans”, hem “Veri Analitiği ve Ekonomi”, hem de “Uluslararası Ticaret Ekonomisi” ayrı profiller olarak açılabilir. Kod aynıdır ama gördüğünüz derslerin yarısı farklıdır.
+                </p>
+              </div>
+              <div class="rounded-xl border border-white/15 bg-white/10 p-4">
+                <div class="font-bold text-white">Farklı Üniversitelerde Bambaşka Olabilir</div>
+                <p class="mt-1.5 text-xs leading-relaxed text-white/85">
+                  A üniversitesindeki <code class="font-mono">09.03.03 Прикладная информатика</code> tamamen web/mobil yazılım geliştirmeye odaklanırken, B üniversitesindeki aynı kod sadece iktisadi muhasebe yazılımlarına veya grafik tasarıma odaklanabilir.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6">
+            <h3 class="text-lg font-bold text-[var(--color-navy)]">
+              İstediğiniz Eğitime Ulaşmak İçin 3 Adımlı Doğrulama Kontrolü
+            </h3>
+            <ol class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
+              <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <span class="font-[family-name:var(--font-display)] text-xs font-bold uppercase text-[var(--color-crimson)]">
+                  Adım 1 · Profili Sorun
+                </span>
+                <p class="mt-1.5 font-semibold text-[var(--color-navy)]">Sadece koda değil “Профиль” adına bakın</p>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  Üniversitenin yabancı öğrenci sayfasında bölüm kodunun hemen altında yazan alt odak adını (<span lang="ru">Профиль / Образовательная программа</span>) mutlaka okuyun.
+                </p>
+              </li>
+              <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <span class="font-[family-name:var(--font-display)] text-xs font-bold uppercase text-[var(--color-crimson)]">
+                  Adım 2 · Müfredatı İndirin
+                </span>
+                <p class="mt-1.5 font-semibold text-[var(--color-navy)]">“Учебный план” PDF’ini inceleyin</p>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  Her Rus üniversitesi resmi sitesinde <span lang="ru">Сведения об образовательной организации → Образование</span> sekmesi altında dönemlik ders saatlerini (<span lang="ru">Учебный план</span>) yayımlamak zorundadır.
+                </p>
+              </li>
+              <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <span class="font-[family-name:var(--font-display)] text-xs font-bold uppercase text-[var(--color-crimson)]">
+                  Adım 3 · Program Tanımını Okuyun
+                </span>
+                <p class="mt-1.5 font-semibold text-[var(--color-navy)]">Dil, staj ve derece modelini doğrulayın</p>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                  <span lang="ru">Описание образовательной программы</span> belgesinden eğitim dilini (Rusça/İngilizce), uygulama saatlerini ve programın klasik <code class="font-mono">03/05</code> mi yoksa yeni <span lang="ru">БВО</span> mu olduğunu teyit edin.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- 6. İnteraktif Alan & Bölüm Kodları Kataloğu -->
+        <article id="kod-katalogu" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">6. Tüm Alan Grupları ve Bölüm Kodları Kataloğu (01–58)</h2>
+          </div>
+
+          <p class="leading-relaxed text-[var(--color-text)]">
+            Aşağıdaki etkileşimli katalogda Rusya’daki <strong>58 genişletilmiş alan grubunu (01–58)</strong> ve bu grupların altındaki <strong>{totalPrograms} temel lisans (03) ile uzmanlık (05) bölüm kodunu</strong> arayabilir, makro alanlara göre filtreleyebilirsiniz.
+          </p>
+
+          <!-- Search & Filter Controls -->
+          <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="relative flex-1">
+                <label for="code-search" class="sr-only">Bölüm kodu veya adı ara</label>
+                <input
+                  id="code-search"
+                  type="search"
+                  placeholder="Kod veya bölüm ara (ör. 09.03, Yazılım, Tıp, Экономика, Hukuk...)"
+                  class="w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-navy)] focus:outline-none"
+                />
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="expand-all-btn"
+                  class="rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+                >
+                  Tümünü Aç
+                </button>
+                <button
+                  type="button"
+                  id="collapse-all-btn"
+                  class="rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--color-text-muted)] transition-colors hover:bg-white hover:text-[var(--color-navy)]"
+                >
+                  Tümünü Kapat
+                </button>
+              </div>
+            </div>
+
+            <!-- Area Filter Pills -->
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Eğitim alanına göre filtrele">
+              <button
+                type="button"
+                data-area="all"
+                class="area-filter-btn rounded-full border border-[var(--color-navy)] bg-[var(--color-navy)] px-3.5 py-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-white transition-colors"
+              >
+                Tümü (58 Grup)
+              </button>
+              {educationAreas.map((area) => (
+                <button
+                  type="button"
+                  data-area={area.id}
+                  class="area-filter-btn rounded-full border border-[var(--color-border)] bg-white px-3.5 py-1.5 font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-navy)]/50 hover:text-[var(--color-navy)]"
+                >
+                  {area.id}. {area.tr}
+                </button>
+              ))}
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-[var(--color-text-muted)]">
+              <span id="catalog-status">58 alan grubu gösteriliyor</span>
+              <span>İpucu: Bir grubun üzerine tıklayarak alt bölüm kodlarını açabilirsiniz.</span>
+            </div>
+          </div>
+
+          <!-- Groups Accordion List -->
+          <div id="catalog-list" class="space-y-3">
+            {enlargedGroups.map((group) => {
+              const area = educationAreas.find((a) => a.id === group.areaId);
+              const searchIndex = [
+                group.code,
+                group.tr,
+                group.ru,
+                group.summary,
+                area?.tr ?? '',
+                ...group.programs.flatMap((p) => [p.code, p.tr, p.ru, p.note ?? '']),
+              ]
+                .join(' ')
+                .toLowerCase();
+
+              return (
+                <details
+                  class="catalog-group group rounded-2xl border border-[var(--color-border)] bg-white transition-colors open:border-[var(--color-navy)]/40"
+                  data-area={group.areaId}
+                  data-search={searchIndex}
+                >
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                    <div class="flex items-start gap-3.5">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-navy-soft)] font-mono text-sm font-extrabold text-[var(--color-navy)]">
+                        {group.code}
+                      </span>
+                      <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                          <h3 class="text-base font-bold text-[var(--color-navy)]">{group.tr}</h3>
+                          <span class="text-xs font-medium text-[var(--color-text-muted)]" lang="ru">
+                            · {group.ru}
+                          </span>
+                        </div>
+                        <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
+                          {group.summary}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex shrink-0 items-center gap-2.5 pt-1">
+                      <span class="hidden rounded-full bg-[var(--color-surface)] px-2.5 py-1 text-[11px] font-semibold text-[var(--color-text-muted)] sm:inline-block">
+                        {group.programs.length > 0 ? `${group.programs.length} alt kod` : 'Özel alan'}
+                      </span>
+                      <svg
+                        class="h-4 w-4 text-[var(--color-navy)] transition-transform duration-150 group-open:rotate-180"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                  </summary>
+
+                  <div class="border-t border-[var(--color-border)] bg-[var(--color-surface-alt)] px-5 py-4">
+                    {group.programs.length > 0 ? (
+                      <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                        {group.programs.map((prog) => (
+                          <div
+                            class="catalog-program rounded-xl border border-[var(--color-border)] bg-white p-3.5"
+                            data-search={`${prog.code} ${prog.tr} ${prog.ru} ${prog.note ?? ''}`.toLowerCase()}
+                          >
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-mono text-sm font-extrabold text-[var(--color-crimson)]">
+                                {prog.code}
+                              </span>
+                              <span
+                                class:list={[
+                                  'rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider',
+                                  prog.level.includes('05')
+                                    ? 'bg-[var(--color-crimson-soft)] text-[var(--color-crimson)]'
+                                    : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]',
+                                ]}
+                              >
+                                {prog.level}
+                              </span>
+                            </div>
+                            <div class="mt-1.5 text-sm font-semibold text-[var(--color-navy)]">
+                              {prog.tr}
+                            </div>
+                            <div class="mt-0.5 text-xs text-[var(--color-text-muted)]" lang="ru">
+                              {prog.ru}
+                            </div>
+                            {prog.note && (
+                              <div class="mt-2 rounded-lg bg-[var(--color-surface)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--color-text)]">
+                                {prog.note}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p class="text-xs leading-relaxed text-[var(--color-text-muted)]">
+                        Bu alan grubundaki programlar özel devlet/savunma akademileri bünyesinde yürütüldüğünden standart sivil lisans listelerinde yer almaz.
+                      </p>
+                    )}
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+
+          <div
+            id="catalog-empty"
+            hidden
+            class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center text-sm text-[var(--color-text-muted)]"
+          >
+            Aramanızla eşleşen bölüm kodu bulunamadı. Farklı bir anahtar kelime veya alan filtresi deneyin.
+          </div>
+        </article>
+
+        <!-- 7. SSS -->
+        <article id="sss" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">7. Sıkça Sorulan Sorular</h2>
+          </div>
+
+          <div class="space-y-3">
+            {faqs.map((item) => (
+              <details class="group rounded-2xl border border-[var(--color-border)] bg-white p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <svg
+                    class="h-4 w-4 shrink-0 text-[var(--color-crimson)] transition-transform duration-150 group-open:rotate-180"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </summary>
+                <p class="mt-3 border-t border-[var(--color-border)] pt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </article>
+
+        <!-- Footer CTA -->
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-[var(--color-navy)]">
+              Rusya’da okuyan öğrencilerden bölüm tavsiyesi almak ister misiniz?
+            </h3>
+            <p class="mt-1 text-sm text-[var(--color-text-muted)]">
+              RTÖB öğrenci ağına katılarak aynı bölümde veya şehirde okuyan Türk öğrencilerle doğrudan iletişime geçebilirsiniz.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-wrap gap-3">
+            <a
+              href={`${prefix}/veriler`}
+              class="inline-flex items-center justify-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-4 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+            >
+              Bölüm İstatistikleri
+            </a>
+            <a
+              href={`${prefix}/iletisim`}
+              class="inline-flex items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+            >
+              Aramıza Katıl
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const searchInput = document.getElementById('code-search');
+      const areaButtons = Array.from(document.querySelectorAll('.area-filter-btn'));
+      const groups = Array.from(document.querySelectorAll('.catalog-group'));
+      const statusEl = document.getElementById('catalog-status');
+      const emptyEl = document.getElementById('catalog-empty');
+      const expandAllBtn = document.getElementById('expand-all-btn');
+      const collapseAllBtn = document.getElementById('collapse-all-btn');
+
+      if (!searchInput || !groups.length) return;
+
+      let activeArea = 'all';
+
+      const applyFilters = () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        groups.forEach((group) => {
+          const areaMatch = activeArea === 'all' || group.dataset.area === activeArea;
+          const groupText = group.dataset.search || '';
+          const queryMatch = !query || groupText.includes(query);
+          const isVisible = areaMatch && queryMatch;
+
+          group.hidden = !isVisible;
+          if (isVisible) {
+            visibleCount += 1;
+            const programs = Array.from(group.querySelectorAll('.catalog-program'));
+            if (query) {
+              group.open = true;
+              const groupHeaderMatches =
+                group.querySelector('summary')?.textContent?.toLowerCase().includes(query) ?? false;
+              programs.forEach((prog) => {
+                const progMatches = (prog.dataset.search || '').includes(query);
+                prog.hidden = !groupHeaderMatches && !progMatches;
+              });
+            } else {
+              programs.forEach((prog) => {
+                prog.hidden = false;
+              });
+            }
+          }
+        });
+
+        if (statusEl) {
+          statusEl.textContent = `${visibleCount} alan grubu gösteriliyor`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+      };
+
+      areaButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeArea = btn.dataset.area || 'all';
+          areaButtons.forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle('bg-[var(--color-navy)]', selected);
+            b.classList.toggle('border-[var(--color-navy)]', selected);
+            b.classList.toggle('text-white', selected);
+            b.classList.toggle('font-bold', selected);
+            b.classList.toggle('bg-white', !selected);
+            b.classList.toggle('border-[var(--color-border)]', !selected);
+            b.classList.toggle('text-[var(--color-text)]', !selected);
+            b.classList.toggle('font-semibold', !selected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      expandAllBtn?.addEventListener('click', () => {
+        groups.forEach((g) => {
+          if (!g.hidden) g.open = true;
+        });
+      });
+
+      collapseAllBtn?.addEventListener('click', () => {
+        groups.forEach((g) => {
+          g.open = false;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
