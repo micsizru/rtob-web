@@ -14,40 +14,101 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <h1>О нас</h1>
         <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
           <strong>Союз Турецких Студентов в России (RTÖB)</strong> — это добровольная студенческая сеть,
-          объединяющая турецких студентов, исследователей и официальные учреждения по всей Российской Федерации
-          на основе солидарности и взаимопомощи.
+          объединяющая турецких студентов, обучающихся в разных городах и университетах Российской
+          Федерации, на общей почве солидарности, культуры и общения.
+        </p>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
+          Благодаря городским и университетским представительствам от Москвы и Санкт-Петербурга до
+          Казани, Екатеринбурга и Северного Кавказа мы выстраиваем крепкое сообщество, где студенты
+          из разных сфер и городов делятся разнообразным опытом, обогащая друг друга и не оставаясь
+          одни вдали от дома.
         </p>
       </div>
 
-      <!-- Solidarity, Experience Sharing & Academic Guidance -->
-      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-7">
-          <h2 class="text-2xl">Солидарность, передача опыта и академическая навигация</h2>
+      <!-- Mission & Vision -->
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
+          <h2 class="text-2xl">Наша миссия</h2>
           <p class="mt-3 text-[var(--color-text-muted)]">
-            От первых шагов студента, только начинающего обучение в России, до выпуска и начала карьеры
-            мы опираемся на передачу реального кампусного опыта между поколениями. Через городские и
-            университетские представительства мы помогаем студентам быстро получать актуальную информацию
-            и выстраиваем устойчивые связи с преподавателями, выпускниками и официальными ведомствами.
+            Объединять турецких студентов в России независимо от города и вуза, поддерживать живую
+            взаимовыручку и создавать общую среду, в которой студенты помогают друг другу на
+            академическом, социальном и карьерном пути. Вместе с тем — служить голосом и точкой
+            притяжения студентов благодаря связям с официальными представительствами, культурными
+            центрами и деловым сообществом.
           </p>
         </div>
 
-        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-5">
-          <h2 class="text-2xl">Мост между студентами, наукой и ведомствами</h2>
-          <ul class="mt-4 space-y-2.5 text-sm text-[var(--color-text-muted)]">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
-              <span>Точная, актуальная и надёжная навигация для новых и действующих студентов.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
-              <span>Межуниверситетская академическая, культурная и карьерная солидарность.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
-              <span>Конструктивное взаимодействие с официальными представительствами и академической средой.</span>
-            </li>
-          </ul>
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
+          <h2 class="text-2xl">Наше видение</h2>
+          <p class="mt-3 text-[var(--color-text-muted)]">
+            Быть устойчивым и образцовым студенческим объединением, в котором турецкие студенты по
+            всей России поддерживают тесные связи друг с другом, а своими культурными и
+            общественными инициативами вносят весомый вклад в развитие дружбы между Турцией и
+            Россией.
+          </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field Activities -->
+  <section class="border-b border-[var(--color-border)] bg-white py-12 sm:py-14">
+    <div class="rtob-container">
+      <div class="max-w-2xl">
+        <h2>Основные направления работы</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Ключевые направления, объединяющие наши студенческие сообщества, представительства и
+          партнёрские организации.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+            <h3 class="text-lg">Солидарность в городах и вузах</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Объединяем турецких студентов в разных городах и университетах, создавая пространство
+            для знакомства, обмена знаниями и взаимной поддержки на местах.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+            <h3 class="text-lg">Мост к карьере и деловой среде</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Совместно с такими партнёрами, как Союз российских и турецких предпринимателей (RTİB),
+            организуем встречи и беседы, где студенты напрямую узнают от опытных специалистов о
+            деловой культуре, требованиях рынка и карьерных возможностях в России.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+            <h3 class="text-lg">Институциональное взаимодействие и общие встречи</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            В сотрудничестве с Посольством Турецкой Республики в Москве, Генеральными консульствами,
+            Институтом Юнуса Эмре и Русским домом проводим ифтары, праздничные встречи, памятные
+            мероприятия и информационные сессии.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+            <h3 class="text-lg">Культурное представительство и мероприятия</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Вместе с турецкими студенческими сообществами в вузах организуем «Вечера Турции»,
+            праздники Навруз и культурные фестивали, знакомя с нашей культурой и укрепляя дружбу с
+            братскими и местными студенческими объединениями.
+          </p>
+        </article>
       </div>
     </div>
   </section>

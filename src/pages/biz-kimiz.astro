@@ -12,42 +12,101 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="max-w-3xl">
         <h1>Biz Kimiz?</h1>
         <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
-          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>; Rusya Federasyonu genelindeki Türk
-          öğrencileri, akademisyenleri ve resmi kurumları ortak bir dayanışma zemininde buluşturan
-          gönüllü öğrenci ağıdır.
+          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>; Rusya Federasyonu'nun farklı şehir ve
+          üniversitelerinde eğitim gören Türk öğrencileri ortak bir dayanışma, kültür ve iletişim
+          zemininde buluşturan gönüllü öğrenci ağıdır.
+        </p>
+        <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
+          Moskova'dan St. Petersburg'a, Kazan'dan Yekaterinburg ve Kuzey Kafkasya'ya uzanan şehir ve
+          üniversite temsilciliklerimizle; farklı alanlarda ve şehirlerde eğitim alan öğrencilerin
+          birbirinden farklı deneyimlerini paylaşarak birbirini zenginleştirdiği, gurbette yalnız
+          hissedilmeyen güçlü bir topluluk yapısı kurarız.
         </p>
       </div>
 
-      <!-- Solidarity, Experience Sharing & Academic Guidance -->
-      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-7">
-          <h2 class="text-2xl">Dayanışma, Deneyim Aktarımı ve Akademik Rehberlik</h2>
+      <!-- Mission & Vision -->
+      <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
+          <h2 class="text-2xl">Misyonumuz</h2>
           <p class="mt-3 text-[var(--color-text-muted)]">
-            Rusya'da eğitim yolculuğuna yeni başlayan bir öğrencinin ilk adımlarından mezuniyet ve
-            kariyer aşamasına kadar uzanan süreçte, nesiller arası gerçek kampüs deneyimini
-            paylaşmayı esas alırız. Şehir ve üniversite temsilciliklerimiz aracılığıyla öğrencilerin
-            güncel bilgiye hızla ulaşmasını sağlar; akademisyenler, mezunlar ve resmi kurumlarla
-            kalıcı köprüler kurarız.
+            Rusya'da eğitim hayatını sürdüren Türk öğrencileri şehir ve üniversite ayırt etmeksizin
+            bir araya getirmek; karşılıklı dayanışmayı canlı tutmak ve öğrencilerin akademik, sosyal
+            ve kariyer yolculuklarında birbirine güç vereceği ortak bir zemin oluşturmak. Aynı zamanda
+            resmi temsilcilikler, kültür kurumları ve iş dünyasıyla kurduğumuz bağlar sayesinde
+            öğrencilerimizin sesi ve buluşma noktası olmak.
           </p>
         </div>
 
-        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 lg:col-span-5">
-          <h2 class="text-2xl">Öğrenci, Akademi ve Kurum Köprüsü</h2>
-          <ul class="mt-4 space-y-2.5 text-sm text-[var(--color-text-muted)]">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
-              <span>Yeni gelen ve mevcut öğrencilere doğru, güncel ve güvenilir rehberlik.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
-              <span>Üniversiteler arası akademik, kültürel ve kariyer odaklı dayanışma.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
-              <span>Resmi temsilcilikler ve akademisyenlerle sağlıklı iletişim zemini.</span>
-            </li>
-          </ul>
+        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
+          <h2 class="text-2xl">Vizyonumuz</h2>
+          <p class="mt-3 text-[var(--color-text-muted)]">
+            Rusya'nın dört bir yanındaki Türk öğrencilerin birbiriyle güçlü bağlar kurduğu, ürettiği
+            kültürel ve sosyal çalışmalarla hem kendi topluluğuna hem de Türkiye-Rusya dostluğuna
+            değer kattığı, sürekliliği olan örnek bir öğrenci dayanışma ağı olmak.
+          </p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field Activities -->
+  <section class="border-b border-[var(--color-border)] bg-white py-12 sm:py-14">
+    <div class="rtob-container">
+      <div class="max-w-2xl">
+        <h2>Sahadaki Çalışma Alanlarımız</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Öğrenci topluluklarımızı, temsilciliklerimizi ve paydaş kurumları bir araya getiren başlıca
+          çalışma alanlarımız.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+            <h3 class="text-lg">Üniversite ve Şehir Dayanışması</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Farklı şehirlerde ve üniversitelerde okuyan Türk öğrencileri bir araya getirir; bilgi
+            paylaşımı, tanışma ve yerel dayanışma ortamı oluştururuz.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+            <h3 class="text-lg">Kariyer ve İş Dünyası Köprüsü</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Rus-Türk İş İnsanları Birliği (RTİB) gibi paydaşlarla düzenlenen söyleşi ve buluşmalar
+            aracılığıyla öğrencilerin Rusya'daki iş kültürünü, sektör beklentilerini ve kariyer
+            fırsatlarını doğrudan deneyimli isimlerden dinlemesini sağlarız.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+            <h3 class="text-lg">Kurumsal Temsil ve Ortak Buluşmalar</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            T.C. Moskova Büyükelçiliği, Başkonsolosluklar, Yunus Emre Enstitüsü ve Rus Evi ile iş
+            birliği içinde iftar programları, bayram buluşmaları, anma günleri ve bilgilendirme
+            toplantıları düzenleriz.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+            <h3 class="text-lg">Kültürel Temsil ve Etkinlikler</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Üniversitelerdeki Türk öğrenci topluluklarıyla Türk Gecesi, Nevruz ve kültür festivalleri
+            gibi etkinliklere öncülük ederek kültürümüzü tanıtır, kardeş topluluklar ve yerel
+            öğrencilerle dostluk bağlarını güçlendiririz.
+          </p>
+        </article>
       </div>
     </div>
   </section>
