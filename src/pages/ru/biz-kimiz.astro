@@ -65,29 +65,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
         <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
           <div class="flex items-center gap-2.5">
-            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
-            <h3 class="text-lg">Солидарность в городах и вузах</h3>
-          </div>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-            Объединяем турецких студентов в разных городах и университетах, создавая пространство
-            для знакомства, обмена знаниями и взаимной поддержки на местах.
-          </p>
-        </article>
-
-        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-          <div class="flex items-center gap-2.5">
-            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
-            <h3 class="text-lg">Мост к карьере и деловой среде</h3>
-          </div>
-          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-            Совместно с такими партнёрами, как Союз российских и турецких предпринимателей (RTİB),
-            организуем встречи и беседы, где студенты напрямую узнают от опытных специалистов о
-            деловой культуре, требованиях рынка и карьерных возможностях в России.
-          </p>
-        </article>
-
-        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
-          <div class="flex items-center gap-2.5">
             <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
             <h3 class="text-lg">Институциональное взаимодействие и общие встречи</h3>
           </div>
@@ -107,6 +84,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
             Вместе с турецкими студенческими сообществами в вузах организуем «Вечера Турции»,
             праздники Навруз и культурные фестивали, знакомя с нашей культурой и укрепляя дружбу с
             братскими и местными студенческими объединениями.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-navy)]"></span>
+            <h3 class="text-lg">Мост к карьере и деловой среде</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Совместно с такими партнёрами, как Союз российских и турецких предпринимателей (RTİB),
+            организуем дни карьеры, встречи и беседы, где студенты напрямую узнают от опытных
+            специалистов о деловой культуре, требованиях рынка и карьерных возможностях в России.
+          </p>
+        </article>
+
+        <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--color-crimson)]"></span>
+            <h3 class="text-lg">Солидарность в городах и вузах</h3>
+          </div>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Объединяем турецких студентов в разных городах и университетах, создавая пространство
+            для знакомства, обмена знаниями и взаимной поддержки на местах.
           </p>
         </article>
       </div>
@@ -131,22 +131,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
 
       <!-- Bottom Navigation CTA -->
-      <div class="mt-10 flex flex-wrap items-center gap-4">
+      <div class="mt-10 grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
         <a
           href="/ru/kurallar"
-          class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+          class="inline-flex w-full items-center justify-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)] sm:w-auto"
         >
           Правила сообщества
         </a>
         <a
           href="/ru/yonetim"
-          class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+          class="inline-flex w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-navy)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)] sm:w-auto"
         >
           Руководство и представители
         </a>
         <a
           href="/ru/iletisim"
-          class="inline-flex items-center rounded-full bg-[var(--color-crimson)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+          class="inline-flex w-full items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26] sm:w-auto"
         >
           Вступить в союз
         </a>
