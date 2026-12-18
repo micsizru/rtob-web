@@ -72,17 +72,3 @@ rtob-web/
             ├── nijniy-novgorod.astro # /rehberler/nijniy-novgorod — Nijniy Novgorod varış rehberi
             └── vize.astro           # /rehberler/vize — Vize rehberi
 ```
-
----
-
-## 3. İçerik ve Veri Güncelleme Rehberi
-
-| Değişiklik İhtiyacı | Düzenlenecek Dosya / Klasör |
-| :--- | :--- |
-| **Kurallar metnini düzenlemek** | `src/data/rules.md` |
-| **Yönetim / Konsey / Temsilci eklemek-çıkarmak** | `src/data/team.json` *(fotoğraflar `public/images/team/` içine konur; `approved: true` olanlar gösterilir)* |
-| **Üniversite logosu eklemek veya değiştirmek** | `public/logos/universities/<slug>.(svg\|png\|jpg)` içine koyup `node scripts/generate-stats.mjs` çalıştırın |
-| **Öğrenci CSV verisi güncellendiğinde grafikleri yenilemek** | CSV dosyası `data-raw/students.csv` konumuna konur (veya yol parametre olarak verilir) → `node scripts/generate-stats.mjs` çalıştırılır *(yeni bir bölüm adı çıkarsa `src/data/department-map.json` içine eklenir)* |
-| **Bölüm birleştirme / Türkiye karşılığı düzenleme** | `scripts/generate-stats.mjs` içindeki `subgroupMergeMap` + `src/data/department-map.json` |
-| **Üst menü / dropdown linkleri ve CTA yazısı** | `src/components/Header.astro` ve `src/i18n/tr.json` |
-| **Renk, radius ve kurumsal stiller** | `src/styles/tokens.css` |
