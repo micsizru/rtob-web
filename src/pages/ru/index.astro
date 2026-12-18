@@ -1,0 +1,297 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UniMarquee from '../../components/UniMarquee.astro';
+import StatsStrip from '../../components/StatsStrip.astro';
+import stats from '../../data/stats.json';
+import ru from '../../i18n/ru.json';
+---
+
+<BaseLayout
+  lang="ru"
+  title={`${ru.brand.name} (${ru.brand.shortName})`}
+  description={ru.meta.defaultDescription}
+>
+  <!-- 1. Hero Section -->
+  <section class="py-12 md:py-20">
+    <div class="rtob-container">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <h1 class="text-[var(--color-navy)]">
+            Сеть солидарности и общения турецких студентов в России
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--color-text-muted)] md:text-lg">
+            <strong class="font-semibold text-[var(--color-navy)]">Союз Турецких Студентов в России (RTÖB)</strong>
+            объединяет турецких студентов в +50 университетах вокруг взаимопомощи, передачи опыта между поколениями,
+            кампусных представительств и общей площадки взаимодействия с официальными учреждениями.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="/ru/iletisim"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-7 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+            >
+              Вступить в союз
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/ru/veriler#universiteler"
+              class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-navy)] bg-white px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+            >
+              Посмотреть университеты
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Architectural Bento Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-[var(--radius-card-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-8">
+            <div class="border-b border-[var(--color-border)] pb-5">
+              <div class="p-1">
+                <img
+                  src="/rtob-logo-seffaf.png"
+                  alt="Логотип Союза Турецких Студентов в России"
+                  class="rtob-logo-mark h-10 w-auto"
+                />
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-4">
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  {stats.studentCountDisplay}
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Активная сеть студентов
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-crimson)]">
+                  +50
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Университетских сообществ
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  5
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Городских представительств
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[var(--color-border)] bg-white p-4">
+                <div class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+                  +50
+                </div>
+                <div class="mt-1 text-xs font-medium text-[var(--color-text-muted)]">
+                  Представителей в вузах
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Üniversitelerimiz Sliding Strip -->
+  <UniMarquee lang="ru" />
+
+  <!-- 3. Для кого? (3-Card Grid) -->
+  <section class="py-16 md:py-20">
+    <div class="rtob-container">
+      <div class="max-w-2xl">
+        <h2 class="text-[var(--color-navy)]">
+          Для кого?
+        </h2>
+        <p class="mt-2 text-base text-[var(--color-text-muted)]">
+          RTÖB укрепляет студенческую сеть в +50 университетах за счёт солидарности, обмена опытом и институционального взаимодействия.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Студенты и абитуриенты
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Мы рядом в {stats.cityCount} городах: дружеская сеть поддержки, передача опыта адаптации к кампусу и городские гиды.
+          </p>
+          <a
+            href="/ru/iletisim"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            Вступить в сообщество <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-crimson-soft)] text-[var(--color-crimson)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Представители городов и вузов
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Локальная координация в +50 университетах, встреча вновь прибывших студентов и межгородской обмен опытом.
+          </p>
+          <a
+            href="/ru/yonetim"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            Структура представительств <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="flex flex-col rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4" />
+            </svg>
+          </div>
+          <h3 class="mt-5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+            Официальные ведомства и бизнес
+          </h3>
+          <p class="mt-2.5 flex-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            Прямой мост взаимодействия с Посольством, Отделом образования, RTİB и партнёрскими организациями по вопросам стажировок, карьеры и общественных проектов.
+          </p>
+          <a
+            href="/ru/biz-kimiz"
+            class="mt-5 inline-flex items-center gap-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] hover:text-[var(--color-navy)]"
+          >
+            О нас <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RTÖB в цифрах Preview -->
+  <div class="border-t border-[var(--color-border)]">
+    <StatsStrip lang="ru" />
+  </div>
+
+  <!-- 5. Официальные учреждения -->
+  <section class="border-y border-[var(--color-border)] bg-[var(--color-surface)] py-12">
+    <div class="rtob-container">
+      <h2 class="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+        Официальные представительства
+      </h2>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            Посольство Турецкой Республики в Москве
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Основное дипломатическое представительство по паспортным, нотариальным и консульским вопросам.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7-й Ростовский переулок, 12, 115127 Москва</li>
+            <li>Тел: +7 495 994 48 08 · Консульство: +7 495 994 93 59 · Экстренная: +7 906 770 11 90</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            Советник по образованию ТР в Москве
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Официальный консультационный орган по студенческим справкам, эквивалентности дипломов и учебным вопросам.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7-й Ростовский переулок, 12, 115127 Москва</li>
+            <li>Тел: +7 499 245 67 35 · moskova@meb.gov.tr</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            Генеральное консульство ТР в Санкт-Петербурге
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Консульский орган по Санкт-Петербургу и Северо-Западному региону России.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>7-я Советская улица, 24, 191036 Санкт-Петербург</li>
+            <li>Тел: +7 812 577 18 12 · Консульство: +7 812 577 44 69 · Экстренная: +7 933 340 91 33</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            Генеральное консульство ТР в Казани
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Консульский орган по Республике Татарстан и Поволжью.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>Улица Максима Горького, 23/27, 420015 Казань</li>
+            <li>Тел: +7 843 299 53 10 · +7 843 299 53 11 · Дежурный: +7 937 524 93 17</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--color-border)] bg-white p-5">
+          <h3 class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)]">
+            Генеральное консульство ТР в Краснодаре
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            Консульский орган по Югу России и Северному Кавказу.
+          </p>
+          <ul class="mt-2.5 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--color-text-muted)]">
+            <li>Улица Северная, 369, 350002 Краснодар</li>
+            <li>Тел: +7 861 214 12 51 · Дежурный: +7 918 632 54 92</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bottom CTA Banner -->
+  <section class="py-16 md:py-20">
+    <div class="rtob-container">
+      <div class="rounded-[var(--radius-card-lg)] bg-[var(--color-navy)] px-6 py-12 text-white md:px-12 md:py-14">
+        <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+          <div class="max-w-2xl">
+            <h2 class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-white md:text-4xl">
+              Вы не одни в России.
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-white/80">
+              Присоединяйтесь к турецкому студенческому сообществу в вашем городе и университете, связывайтесь с представительствами и станьте частью сети взаимопомощи.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/ru/iletisim"
+              class="inline-flex items-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-7 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+            >
+              Вступить в союз
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/ru/kurallar"
+              class="inline-flex items-center rounded-[var(--radius-button)] border border-white/35 bg-transparent px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-white/10"
+            >
+              Правила сообщества
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

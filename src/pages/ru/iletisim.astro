@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  lang="ru"
+  title="Вступить в союз и контакты — Союз Турецких Студентов в России (RTÖB)"
+  description="2-шаговый порядок вступления в сообщество Союза Турецких Студентов в России (RTÖB) и официальные каналы связи."
+>
+  <!-- Page Header -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <span class="rtob-pill rtob-pill-crimson">Присоединиться к сети</span>
+        <h1 class="mt-4">Вступить в союз и связаться с нами</h1>
+        <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
+          Чтобы присоединиться к сообществу <strong>Союза Турецких Студентов в России (RTÖB)</strong>
+          или связаться с нашими городскими и университетскими представительствами, используйте
+          следующие 2 шага и официальные каналы связи.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rtob-container space-y-14 py-12">
+    <!-- 2-Step Onboarding -->
+    <section aria-labelledby="heading-onboarding">
+      <div class="max-w-3xl">
+        <h2 id="heading-onboarding">Вступление в сообщество за 2 шага</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Для быстрого распределения в чат вашего города и университета процесс вступления состоит из двух коротких шагов.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Step 1: WhatsApp -->
+        <article
+          id="whatsapp-grubu"
+          class="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8"
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-navy)] font-[family-name:var(--font-display)] text-base font-extrabold text-white">
+                1
+              </span>
+              <span class="rtob-pill rtob-pill-navy">Шаг 1</span>
+            </div>
+            <h3 class="mt-4 text-2xl">Сначала вступите в нашу группу WhatsApp</h3>
+            <p class="mt-3 text-[var(--color-text-muted)]">
+              На первом этапе присоединитесь к приветственной и координационной группе RTÖB в WhatsApp.
+              Это первая точка контакта для новых и действующих студентов.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
+            <a
+              href="https://chat.whatsapp.com/JKiUGmKT7xi7QhEgZzqqHD"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-navy)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)] sm:w-auto"
+            >
+              Вступить в группу WhatsApp
+            </a>
+          </div>
+        </article>
+
+        <!-- Step 2: Taplink Form -->
+        <article
+          id="tanisma-formu"
+          class="flex flex-col justify-between rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8"
+        >
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] font-[family-name:var(--font-display)] text-base font-extrabold text-white">
+                2
+              </span>
+              <span class="rtob-pill rtob-pill-crimson">Шаг 2</span>
+            </div>
+            <h3 class="mt-4 text-2xl">
+              Заполните анкету и напишите в группу «Doldurdum»
+            </h3>
+            <p class="mt-3 text-[var(--color-text-muted)]">
+              После заполнения анкеты знакомства и вступления на Taplink отправьте в группу WhatsApp
+              сообщение <strong class="text-[var(--color-navy)]">«Doldurdum»</strong>.
+              Координационная команда направит вас в сеть вашего города и университета.
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
+            <a
+              href="https://rusyaturkogrencibirligi.taplink.ws/?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-crimson)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26] sm:w-auto"
+            >
+              Заполнить анкету на Taplink
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Official Channels -->
+    <section aria-labelledby="heading-channels">
+      <div class="max-w-3xl">
+        <h2 id="heading-channels">Официальные каналы связи</h2>
+        <p class="mt-2 text-[var(--color-text-muted)]">
+          Для институционального сотрудничества, запросов СМИ, академических мероприятий и вопросов студентов:
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- LinkedIn -->
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+          <div>
+            <span class="rtob-pill rtob-pill-navy">Профессиональная сеть</span>
+            <h3 class="mt-4 text-xl">LinkedIn</h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Официальная страница для академических анонсов, сети выпускников, стажировок и карьеры.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a
+              href="#linkedin-resmi"
+              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+            >
+              Rusya Türk Öğrenci Birliği
+            </a>
+          </div>
+        </article>
+
+        <!-- Instagram -->
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+          <div>
+            <span class="rtob-pill rtob-pill-crimson">Соцсети</span>
+            <h3 class="mt-4 text-xl">Instagram</h3>
+            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+              Анонсы мероприятий, студенческие гиды и новости сообщества.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+            <a
+              href="https://www.instagram.com/rusya_ogrenciler/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+            >
+              @rusya_ogrenciler
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

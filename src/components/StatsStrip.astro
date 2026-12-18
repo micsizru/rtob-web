@@ -1,6 +1,14 @@
 ---
 import DonutChart from './DonutChart.astro';
 import stats from '../data/stats.json';
+import { trCity, trDegree } from '../i18n/ru-data';
+
+interface Props {
+  lang?: 'tr' | 'ru';
+}
+
+const { lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
 
 const topCities = stats.cities.slice(0, 5);
 const otherCitiesPct = Number(
@@ -12,13 +20,13 @@ const otherCitiesPct = Number(
 
 const cityItems = [
   ...topCities.map((city) => ({
-    name: city.name,
+    name: trCity(city.name, lang),
     percentage: city.percentage,
   })),
   ...(otherCitiesPct > 0
     ? [
         {
-          name: 'Diğer Şehirler',
+          name: isRu ? 'Другие города' : 'Diğer Şehirler',
           percentage: otherCitiesPct,
         },
       ]
@@ -26,7 +34,7 @@ const cityItems = [
 ];
 
 const degreeItems = stats.degrees.map((deg) => ({
-  name: deg.name,
+  name: trDegree(deg.name, lang),
   percentage: deg.percentage,
 }));
 ---
@@ -36,17 +44,19 @@ const degreeItems = stats.degrees.map((deg) => ({
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h2 class="text-[var(--color-navy)]">
-          Sayılarla RTÖB
+          {isRu ? 'RTÖB в цифрах' : 'Sayılarla RTÖB'}
         </h2>
         <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
-          Rusya Federasyonu genelindeki öğrenci topluluğumuzun şehir ve eğitim derecesi dağılımı.
+          {isRu
+            ? 'Распределение нашего студенческого сообщества по городам и уровням образования в Российской Федерации.'
+            : 'Rusya Federasyonu genelindeki öğrenci topluluğumuzun şehir ve eğitim derecesi dağılımı.'}
         </p>
       </div>
       <a
-        href="/veriler"
+        href={isRu ? '/ru/veriler' : '/veriler'}
         class="inline-flex shrink-0 items-center gap-1.5 rounded-[var(--radius-button)] border border-[var(--color-navy)] bg-white px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
       >
-        Tüm İstatistikleri İncele
+        {isRu ? 'Смотреть всю статистику' : 'Tüm İstatistikleri İncele'}
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -54,15 +64,15 @@ const degreeItems = stats.degrees.map((deg) => ({
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       <DonutChart
         id="home-cities-donut"
-        title="Şehir Dağılımı"
-        centerValue="Şehirler"
+        title={isRu ? 'Распределение по городам' : 'Şehir Dağılımı'}
+        centerValue={isRu ? 'Города' : 'Şehirler'}
         centerLabel=""
         items={cityItems}
       />
       <DonutChart
         id="home-degrees-donut"
-        title="Eğitim Derecesi Dağılımı"
-        centerValue="Eğitim Düzeyi"
+        title={isRu ? 'Уровень образования' : 'Eğitim Derecesi Dağılımı'}
+        centerValue={isRu ? 'Уровень' : 'Eğitim Düzeyi'}
         centerLabel=""
         items={degreeItems}
       />

@@ -1,0 +1,414 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const tocItems = [
+  { id: 'telex-kodu', label: '1. Telex kodunu bul ve vize tarihlerini öğren' },
+  { id: 'vize-merkezi-subeleri', label: '2. Türkiye’deki resmî vize merkezi şubeleri' },
+  { id: 'sahsen-veya-kargo', label: '3. Şahsen veya kargoyla başvuru' },
+  { id: 'gerekli-evraklar', label: '4. Hangi evraklar gerekiyor?' },
+  { id: 'ucretler', label: '5. T.C. vatandaşları için öğrenci vizesi ücretleri' },
+  { id: 'teslim-ve-varis', label: '6. Vizeni teslim aldığında ve Rusya’ya vardığında' },
+];
+---
+
+<BaseLayout lang="ru"
+  title="Rusya Öğrenci Vizesi Rehberi — RTÖB"
+  description="Türkiye’den başvuran yeni bursiyerler ve öğrenimine devam eden öğrenciler için adım adım Rusya öğrenci vizesi başvuru rehberi."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href="/" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">Öğrenci Vizesi Rehberi</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">Bursiyerler İçin</span>
+          <span class="text-sm text-[var(--color-text-muted)]">
+            Türkiye’den başvuran yeni bursiyerler ve öğrenimine devam eden öğrenciler için · 12 Aralık 2026
+          </span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          Rusya öğrenci vizesi Türkiye’den nasıl alınır?
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Rusya hükümet bursuyla eğitim alacaksan önce Telex kodunu bul, ardından konsolosluktan
+          vize tarihlerini öğren. Bu rehber, Türkiye’den öğrenci vizesine başvururken hangi belgeleri
+          hazırlayacağını ve başvurunu nasıl yapacağını adım adım anlatıyor.
+        </p>
+        <div class="mt-5 rounded-xl border-l-4 border-[var(--color-navy)] bg-[var(--color-navy-soft)] px-4 py-3 text-sm text-[var(--color-text)]">
+          <strong>Yeşil pasaportun olsa da</strong> Rusya’da uzun süreli eğitim almak için öğrenci vizesi alman gerekiyor.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-12">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">İçindekiler</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label.replace(/^\d+\.\s*/, '')}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- 1. Telex kodu -->
+        <article id="telex-kodu" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">1. Telex kodunu bul ve vize tarihlerini öğren</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Telex kodu, konsolosluğa iletilen vize talimatının numarasıdır.{' '}
+              <a
+                href="https://russia-edu.minobrnauki.gov.ru/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                Rusya Bilim ve Yükseköğretim Bakanlığının öğrenci portalına giriş yap
+              </a>{' '}
+              ve burs başvurunu aç.
+            </p>
+            <p class="leading-relaxed">
+              <strong>Vize Bilgisi</strong> (<span lang="ru">Визовая информация</span>) satırındaki
+              tarihi ve <strong>№</strong> işaretinden sonraki altı haneli numarayı kaydet. Bu
+              tarihten itibaren konsolosluğa Telex kodunla başvurabilirsin. Kodun henüz görünmüyorsa
+              üniversitenin uluslararası öğrenci birimine yaz.
+            </p>
+
+            <figure class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
+              <img
+                src="/images/guides/vize/telex-ornek.png"
+                width="774"
+                height="50"
+                alt="Визовая информация satırında kırmızı çerçeve içinde 23.07.2019, № 301234 yazıyor."
+                class="w-full bg-white p-3"
+                loading="lazy"
+              />
+              <figcaption class="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-text-muted)]">
+                <strong class="text-[var(--color-navy)]">Resim 1.1</strong> · Bu örnekte talimat
+                tarihi <strong>23.07.2019</strong>, Telex kodu <strong>301234</strong>.
+                Başvurunda kendi hesabındaki bilgileri kullan.
+              </figcaption>
+            </figure>
+
+            <h3 class="pt-2 text-lg font-bold text-[var(--color-navy)]">Konsolosluğa ne yazmalısın?</h3>
+            <p class="leading-relaxed">
+              Burs başvurusunda seçtiğin konsolosluğa e-posta gönder. Adını, soyadını, Telex kodunu
+              ve talimat tarihini belirt. İlk öğrenci vizesi en fazla 90 gün geçerlidir.
+              Konsolosluktan davetiye numaranı ve vizenin hangi tarihler arasında geçerli olacağını öğren.
+            </p>
+            <p class="leading-relaxed">
+              Konsolosluğa telefonla ulaşmak zor olabilir. Aşağıda seçtiğin konsolosluğun e-posta
+              adresine tıklayarak hazır bir taslak açabilirsin. Göndermeden önce köşeli parantez
+              içindeki alanları doldur.
+            </p>
+
+            <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm">
+              <dt class="font-bold text-[var(--color-navy)]">Ankara</dt>
+              <dd>
+                <a
+                  href="mailto:consankara@mid.ru?subject=%C3%96%C4%9Frenci%20vizesi%20i%C3%A7in%20davetiye%20numaras%C4%B1%20ve%20vize%20tarihleri&body=Merhaba%2C%0D%0A%0D%0ARusya%20h%C3%BCk%C3%BCmet%20bursuyla%20e%C4%9Fitim%20alaca%C4%9F%C4%B1m.%20%C3%96%C4%9Frenci%20vizesi%20ba%C5%9Fvuru%20formuna%20yazmam%20gereken%20davetiye%20numaras%C4%B1n%C4%B1%20ve%20vize%20ba%C5%9Flang%C4%B1%C3%A7%20ve%20biti%C5%9F%20tarihlerini%20payla%C5%9Fabilir%20misiniz%3F%0D%0A%0D%0AAd%C4%B1m%20ve%20soyad%C4%B1m%3A%20%5B%E2%80%A6%5D%0D%0ATelex%20kodum%3A%20%5B%E2%80%A6%5D%0D%0ATalimat%20tarihi%3A%20%5B%E2%80%A6%5D%0D%0A%0D%0ATe%C5%9Fekk%C3%BCr%20ederim."
+                  class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+                >
+                  consankara@mid.ru
+                </a>
+              </dd>
+              <dt class="font-bold text-[var(--color-navy)]">Antalya</dt>
+              <dd>
+                <a
+                  href="mailto:ruskonsant@yandex.ru?subject=%C3%96%C4%9Frenci%20vizesi%20i%C3%A7in%20davetiye%20numaras%C4%B1%20ve%20vize%20tarihleri&body=Merhaba%2C%0D%0A%0D%0ARusya%20h%C3%BCk%C3%BCmet%20bursuyla%20e%C4%9Fitim%20alaca%C4%9F%C4%B1m.%20%C3%96%C4%9Frenci%20vizesi%20ba%C5%9Fvuru%20formuna%20yazmam%20gereken%20davetiye%20numaras%C4%B1n%C4%B1%20ve%20vize%20ba%C5%9Flang%C4%B1%C3%A7%20ve%20biti%C5%9F%20tarihlerini%20payla%C5%9Fabilir%20misiniz%3F%0D%0A%0D%0AAd%C4%B1m%20ve%20soyad%C4%B1m%3A%20%5B%E2%80%A6%5D%0D%0ATelex%20kodum%3A%20%5B%E2%80%A6%5D%0D%0ATalimat%20tarihi%3A%20%5B%E2%80%A6%5D%0D%0A%0D%0ATe%C5%9Fekk%C3%BCr%20ederim."
+                  class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+                >
+                  ruskonsant@yandex.ru
+                </a>
+              </dd>
+              <dt class="font-bold text-[var(--color-navy)]">Trabzon</dt>
+              <dd>
+                <a
+                  href="mailto:trabzon@yandex.ru?subject=%C3%96%C4%9Frenci%20vizesi%20i%C3%A7in%20davetiye%20numaras%C4%B1%20ve%20vize%20tarihleri&body=Merhaba%2C%0D%0A%0D%0ARusya%20h%C3%BCk%C3%BCmet%20bursuyla%20e%C4%9Fitim%20alaca%C4%9F%C4%B1m.%20%C3%96%C4%9Frenci%20vizesi%20ba%C5%9Fvuru%20formuna%20yazmam%20gereken%20davetiye%20numaras%C4%B1n%C4%B1%20ve%20vize%20ba%C5%9Flang%C4%B1%C3%A7%20ve%20biti%C5%9F%20tarihlerini%20payla%C5%9Fabilir%20misiniz%3F%0D%0A%0D%0AAd%C4%B1m%20ve%20soyad%C4%B1m%3A%20%5B%E2%80%A6%5D%0D%0ATelex%20kodum%3A%20%5B%E2%80%A6%5D%0D%0ATalimat%20tarihi%3A%20%5B%E2%80%A6%5D%0D%0A%0D%0ATe%C5%9Fekk%C3%BCr%20ederim."
+                  class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+                >
+                  trabzon@yandex.ru
+                </a>
+              </dd>
+              <dt class="font-bold text-[var(--color-navy)]">İstanbul</dt>
+              <dd>
+                <a
+                  href="mailto:stambul@mid.ru?subject=%C3%96%C4%9Frenci%20vizesi%20i%C3%A7in%20davetiye%20numaras%C4%B1%20ve%20vize%20tarihleri&body=Merhaba%2C%0D%0A%0D%0ARusya%20h%C3%BCk%C3%BCmet%20bursuyla%20e%C4%9Fitim%20alaca%C4%9F%C4%B1m.%20%C3%96%C4%9Frenci%20vizesi%20ba%C5%9Fvuru%20formuna%20yazmam%20gereken%20davetiye%20numaras%C4%B1n%C4%B1%20ve%20vize%20ba%C5%9Flang%C4%B1%C3%A7%20ve%20biti%C5%9F%20tarihlerini%20payla%C5%9Fabilir%20misiniz%3F%0D%0A%0D%0AAd%C4%B1m%20ve%20soyad%C4%B1m%3A%20%5B%E2%80%A6%5D%0D%0ATelex%20kodum%3A%20%5B%E2%80%A6%5D%0D%0ATalimat%20tarihi%3A%20%5B%E2%80%A6%5D%0D%0A%0D%0ATe%C5%9Fekk%C3%BCr%20ederim."
+                  class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+                >
+                  stambul@mid.ru
+                </a>
+              </dd>
+            </dl>
+
+            <p class="text-sm leading-relaxed text-[var(--color-text-muted)]">
+              Ankara için{' '}
+              <a
+                href="https://www.kdmid.ru/docs/turkey/russian-consular-offices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                Rusya Dışişleri Bakanlığının konsolosluk rehberinde
+              </a>{' '}
+              ayrıca{' '}
+              <a
+                href="mailto:ankarakons@yandex.ru"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                ankarakons@yandex.ru
+              </a>{' '}
+              adresi yer alıyor.
+            </p>
+
+            <h3 class="pt-2 text-lg font-bold text-[var(--color-navy)]">Burssuz veya yeniden başvuru</h3>
+            <p class="leading-relaxed">
+              <strong>Kendi imkânlarınla okuyorsan veya öğrenimine devam etmek için Türkiye’den yeniden vize alacaksan</strong>{' '}
+              üniversitendeki uluslararası öğrenci biriminden bu başvuruda kullanacağın güncel
+              davetiyeyi ya da talimat bilgilerini iste. Belgedeki adını, pasaport numaranı ve
+              başvuru şehrini kontrol et. Rusya’dayken mevcut vizeni uzatacaksan işlemi üniversitenle başlat.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Vize merkezi şubeleri -->
+        <article id="vize-merkezi-subeleri" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">2. Türkiye’deki resmî vize merkezi şubeleri</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              <a
+                href="https://russia-visacenter.com/en/visa/turkey/russia/visa-types/student-visa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                Rusya Vize Merkezi
+              </a>, Rusya Federasyonu’nun Türkiye’de öğrenci vizesi başvurularını almak üzere
+              yetkilendirdiği resmî başvuru merkezidir. Merkez dosyanı ilgili konsolosluğa iletir.
+              Dilersen randevu alarak{' '}
+              <a
+                href="https://www.kdmid.ru/docs/turkey/russian-consular-offices/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                ilgili Rus konsolosluğuna
+              </a>{' '}
+              doğrudan da başvurabilirsin. Vize kararını konsolosluk verir.
+            </p>
+            <p class="leading-relaxed">
+              Davetiyenin veya vize talimatının gönderildiği şehirdeki şubeye ulaş. İstanbul, Ankara
+              ve Antalya’da şahsen başvuru için randevu al. Trabzon için gitmeden önce başvuru
+              saatini telefonla öğren.
+            </p>
+
+            <ul class="list-disc space-y-2.5 pl-5 leading-relaxed">
+              <li>
+                <strong>Ankara</strong> · Kızılırmak Mah., 1443. Cad. No. 25A, 1071 Plaza, Kat 7, Ofis 53, Çukurambar, Çankaya.{' '}
+                <a href="tel:+903125129199" class="font-medium text-[var(--color-navy)] hover:text-[var(--color-crimson)]">0312 512 91 99</a>
+              </li>
+              <li>
+                <strong>İstanbul</strong> · Gümüşsuyu Mah., Mete Cad. No. 12, Kat 3, Daire 7, Beyoğlu.{' '}
+                <a href="tel:+902122496848" class="font-medium text-[var(--color-navy)] hover:text-[var(--color-crimson)]">0212 249 68 48</a>
+              </li>
+              <li>
+                <strong>Antalya</strong> · Yeşilbahçe Mah., Portakal Çiçeği Bulvarı No. 48/A, Muratpaşa.{' '}
+                <a href="tel:+902423118414" class="font-medium text-[var(--color-navy)] hover:text-[var(--color-crimson)]">0242 311 84 14</a>
+              </li>
+              <li>
+                <strong>Trabzon</strong> · Pazarkapı Mah., Sahil Cad. No. 103, Trabzon Ticaret ve Sanayi Odası binası, Kat 7, Ortahisar.{' '}
+                <a href="tel:+904623233610" class="font-medium text-[var(--color-navy)] hover:text-[var(--color-crimson)]">0462 323 36 10</a>
+              </li>
+            </ul>
+
+            <p class="text-sm text-[var(--color-text-muted)]">
+              Tüm şubelerin ortak e-posta adresi{' '}
+              <a
+                href="mailto:info.rutr@russia-visacentre.com"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                info.rutr@russia-visacentre.com
+              </a>.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Şahsen veya kargoyla başvuru -->
+        <article id="sahsen-veya-kargo" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">3. Şahsen veya kargoyla başvuru</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              <strong>Şahsen başvuracaksan</strong> vize başvuru formunu şubede görevlinin
+              yardımıyla doldurabilirsin. Bu hizmeti kullanıyorsan önceden form hazırlaman gerekmez.
+              Form doldurma hizmetinin ücretini randevu alırken sor. Şubede bilgilerini kontrol edip formu imzala.
+            </p>
+            <p class="leading-relaxed">
+              <strong>Kargoyla başvurmak istiyorsan</strong> merkezin{' '}
+              <a
+                href="https://russia-visacenter.com/tr/visa/turkey/russia/3-steps-to-your-visa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                genel başvuru adımlarında
+              </a>{' '}
+              posta seçeneği yer alıyor. Öğrenci vizesi sayfasındaki başvuru düğmesi ise şahsen
+              başvuruya yönlendiriyor. Pasaportunu göndermeden önce ilgili şubeye “Öğrenci vizesi
+              dosyamı kargoyla kabul ediyor musunuz?” diye sor. Şube kabul ediyorsa kullanacağın
+              teslimat adresini, imzalı formu nasıl ileteceğini, ödeme yöntemini ve kargo ücretini öğren.
+            </p>
+            <p class="leading-relaxed">
+              <strong>Pasaportun kargoyla iadesi</strong> ayrı bir hizmettir. Şahsen başvursan da
+              başvuru sırasında pasaportunun işlem sonunda adresine gönderilmesini isteyebilirsin.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Hangi evraklar gerekiyor? -->
+        <article id="gerekli-evraklar" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">4. Hangi evraklar gerekiyor?</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <ul class="list-disc space-y-3 pl-5 leading-relaxed">
+              <li>
+                <strong>Pasaport.</strong> Aslını ve kimlik bilgileri sayfasının fotokopisini
+                hazırla. Vize başlangıç tarihinden itibaren en az <strong>18 ay</strong> geçerli
+                olmalı ve en az <strong>iki boş sayfası</strong> bulunmalı.
+              </li>
+              <li>
+                <strong>Fotoğraf.</strong> Son altı ay içinde çekilmiş, açık fonlu, karşıdan ve
+                renkli <strong>3,5 × 4,5 cm</strong> fotoğrafını götür.
+              </li>
+              <li>
+                <strong>Davetiye veya vize talimatı.</strong> Üniversitenin ilettiği resmî
+                davetiyeyi veya güncel vize talimatının numarasıyla tarihini hazırla. Bursla
+                yerleştiysen aday hesabındaki bakanlık yerleştirme belgesinin çıktısını da yanına al.
+              </li>
+              <li>
+                <strong>HIV testi.</strong> Türkiye’deki öğrenci vizesi başvuru listelerinde,
+                başvurudan önceki üç ay içinde Türkiye’de bir hastaneden alınmış, imzalı ve kaşeli
+                HIV negatif test belgesinin aslı isteniyor. Testi yaptırmadan önce şubenin hangi
+                belge formatını kabul ettiğini öğren.
+              </li>
+            </ul>
+            <p class="leading-relaxed text-[var(--color-text-muted)]">
+              T.C. vatandaşı değilsen Türkiye’den başvuru için istenen ikamet belgesini ve
+              vatandaşlığına özel evrakları şubeden kontrol et.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. Ücretler -->
+        <article id="ucretler" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">5. T.C. vatandaşları için öğrenci vizesi ücretleri</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-sm" aria-labelledby="ucretler">
+                <thead>
+                  <tr class="border-b border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-navy)]">
+                    <th scope="col" class="px-3 py-2.5 font-bold">Giriş sayısı</th>
+                    <th scope="col" class="px-3 py-2.5 font-bold">İşlem süresi</th>
+                    <th scope="col" class="px-3 py-2.5 font-bold">Konsolosluk ücreti</th>
+                    <th scope="col" class="px-3 py-2.5 font-bold">Merkez hizmet bedeli</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--color-border)]">
+                  <tr>
+                    <td class="px-3 py-2.5">Tek giriş</td>
+                    <td class="px-3 py-2.5">7–20 gün</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">80 USD</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">35 USD</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5">Tek giriş</td>
+                    <td class="px-3 py-2.5">1–3 gün</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">160 USD</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">35 USD</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5">Çift giriş</td>
+                    <td class="px-3 py-2.5">7–20 gün</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">128 USD</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">35 USD</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2.5">Çift giriş</td>
+                    <td class="px-3 py-2.5">1–3 gün</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">256 USD</td>
+                    <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">35 USD</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="leading-relaxed">
+              Konsolosluk ücreti <strong>ABD doları</strong> olarak alınır. Merkezin 35 ABD doları
+              tutarındaki hizmet bedelini güncel dolar kuru üzerinden <strong>Türk lirası</strong>
+              olarak da ödeyebilirsin.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. Teslim ve varış -->
+        <article id="teslim-ve-varis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">6. Vizeni teslim aldığında ve Rusya’ya vardığında</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Türkiye’deki merkezin öğrenci vizesi sayfasında tek veya çift girişli ve en fazla 90
+              gün geçerli vizeler yer alıyor. Pasaportunu aldığında adını, pasaport numaranı, giriş
+              sayısını, seyahat amacını ve vizenin başlangıç ve bitiş tarihlerini kontrol et.
+              Seyahatini kendi vizendeki tarihlere göre planla.
+            </p>
+            <p class="leading-relaxed">
+              Rusya’ya girişte göç kartındaki seyahat amacının <strong>«Учёба» (eğitim)</strong>
+              olduğunu kontrol et ve kartı sakla. Varınca üniversitenin uluslararası öğrenci
+              birimine pasaportun, vizen ve göç kartınla başvur. Göç kaydı için gerekenleri ve vize
+              uzatma dosyanı en geç hangi gün teslim etmen gerektiğini öğren.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

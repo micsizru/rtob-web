@@ -1,0 +1,727 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const tocItems = [
+  { id: 'turkiyeden-ayrilmadan-once', label: 'Türkiye’den Ayrılmadan Önce' },
+  { id: 'havalimanina-ilk-gelis', label: 'Havalimanına İlk Geliş' },
+  { id: 'migrasyon-karti', label: 'Migrasyon Kartı' },
+  { id: 'bagajdan-sonra', label: 'Bagajdan Sonra: Beeline ve T-Bank' },
+  { id: 'pulkovodan-sehre-cikis', label: 'Pulkovo’dan Şehre Çıkış' },
+  { id: 'podorozhnik-ve-ilk-bilet', label: 'Podorozhnik ve İlk Bilet' },
+  { id: 'otobusten-metroya-aktarma', label: 'Otobüsten Metroya Aktarma' },
+  { id: 'petersburg-metrosunda-yon-bulma', label: 'Petersburg Metrosunda Yön Bulma' },
+  { id: 'universiteye-vardiginizda', label: 'Üniversiteye Vardığınızda' },
+];
+---
+
+<BaseLayout lang="ru"
+  title="St. Petersburg Rehberi — RTÖB"
+  description="St. Petersburg'a yeni gelecek bursiyerler için Türkiye'den ayrılış, Pulkovo Havalimanı, migrasyon kartı, ulaşım ve ilk hafta rehberi."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href="/" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">St. Petersburg Rehberi</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">St. Petersburg · 2026</span>
+          <span class="text-sm text-[var(--color-text-muted)]">Hazırlayan: Mustafa Türkmen</span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          St. Petersburg'a Yeni Gelecek Bursiyerler İçin Rehber
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Hayatınızın yaklaşık 5 senesini yaşayacağınız şehre hepiniz hoş geldiniz. Bu rehber,
+          Türkiye'den ilk ayrılışınızdan St. Petersburg'a ilk varışınıza kadar yolunuzu aydınlatmak
+          için hazırlandı.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-12">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">İçindekiler</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- 1. Türkiye'den ayrılmadan önce -->
+        <article id="turkiyeden-ayrilmadan-once" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Türkiye'den ayrılmadan önce</h2>
+          </div>
+
+          <ul class="space-y-6 text-[var(--color-text)]">
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>İletişim ve çevrimdışı hazırlık:</strong> Siz ve aileniz, Petersburg'a
+                indiğiniz anda internetinizin çalışmayabileceğini bilmelisiniz. Yurt ve üniversite
+                adresini Rusça olarak kağıda yazdırın; çevrimdışı haritaları, telefon numaralarını
+                ve ilk gün rotasını uçuş öncesinde kaydedin.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Nakit RUBLE bulundurun:</strong> Yanınızda mutlaka nakit RUBLE bulundurun.
+                Yabancı banka kartları Rusya'da çoğu yerde çalışmaz. İlk gün otobüs, ulaşım kartı,
+                yiyecek ve küçük harcamalar için rubleye ihtiyacınız olacaktır; dolar, euro veya
+                Türk lirasına güvenmeyin.
+              </p>
+              <p class="leading-relaxed">
+                Paranızın tamamını 5000 ₽ banknot olarak getirmeyin. Kiosk ve makinelerde sorun
+                yaşamamak için 100 ₽, 500 ₽, 1000 ₽ ve 2000 ₽ banknotlardan da bulundurun.
+              </p>
+              <p class="leading-relaxed">
+                İlk günlerde henüz Rus banka hesabınız veya registratsiya belgeniz olmayabilir. Bu
+                nedenle ilk haftalarınızı bankadan para çekebileceğinizi varsayarak planlamayın.
+              </p>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3">
+                <p class="font-medium text-[var(--color-navy)]">
+                  Başlangıç için elinizde yeterli nakit bulunmasını öneriyoruz. Örnek bir güvenli pay:
+                </p>
+                <ul class="list-disc space-y-1.5 pl-5 text-sm sm:text-base">
+                  <li>Havalimanı, ilk ulaşım ve alışveriş için yaklaşık 5.000-8.000 ₽</li>
+                  <li>Yıllık sağlık sigortası için yaklaşık 8.000-15.000 ₽</li>
+                  <li>Yurdun talep etmesi ihtimaline karşı 3 aylık yurt ücreti için yaklaşık 6.000-15.000 ₽</li>
+                  <li>Çeşitli evrak ve resmî işlemler için yaklaşık 3.000 ₽</li>
+                  <li>Bunlara ek olarak ilk 4 haftalık kişisel harcamalarınız</li>
+                </ul>
+                <p class="pt-1 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+                  <strong class="text-[var(--color-navy)]">Özet:</strong> Petersburg'a geldiğinizde
+                  banka hesabınıza erişememe ihtimalini hesaba katın ve sizi birkaç hafta rahatça
+                  idare edecek miktarda nakit ruble bulundurun.
+                </p>
+              </div>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-3">
+              <p class="leading-relaxed">
+                <strong>Türkiye'den Para Transferi: KoronaPay</strong>
+              </p>
+              <p class="leading-relaxed">
+                KoronaPay (Zolotaya Korona) ile Türkiye'den Rusya'ya gönderim mobil uygulamada
+                sunulmuyor. Korona'nın resmî desteği bu yön için partner şubelerden gönderim
+                yapılmasını belirtiyor.
+              </p>
+              <p class="leading-relaxed">
+                Rusya'daki alıcı, transfer uygunsa parayı uygun bir Rus banka kartına aktarabilir
+                veya partner noktadan nakit alabilir. Rusya'da ödeme yalnızca ruble yapılır; transfer
+                numarası ve pasaport gerekebilir.
+              </p>
+              <p class="leading-relaxed">
+                <strong>Göndermeden önce:</strong> Partner noktada Rusya yönünü, kuru, komisyonu,
+                alıcı adını ve teslim yöntemini kontrol edin. Alıcı bilgileri pasaporttaki Latin
+                yazımıyla birebir aynı olmalıdır. KoronaPay'i ilk gün için tek para kaynağı saymayın;
+                nakit ruble bulundurun.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-3">
+              <p class="leading-relaxed">
+                <strong>Evraklar ve Apostil:</strong> Evraklarınızın tamam olduğuna emin olun. Diploma
+                ve transkript gibi belgelerinizi okulunuzun istediği biçimde ve gerekiyorsa
+                apostilli olarak getirin. Rusya'da çeviri ve noter işlemleri yeniden yapılabilir;
+                ancak eksik apostili orada tamamlamak çoğu durumda mümkün değildir.
+              </p>
+              <p class="leading-relaxed">
+                Üniversitenizin kabul mektubu, davetiye/telex, yurt adresi, sigorta ve vize
+                belgeleri için ayrıca bir basılı dosya hazırlayın. Pasaportunuzdaki ad yazımı ile
+                bütün belgelerdeki yazımın birebir aynı olduğuna dikkat edin.
+              </p>
+              <p class="leading-relaxed">
+                Eksik belge nedeniyle Türkiye'ye dönmeniz gerekirse, vize ve davetiye süreci yeniden
+                başlayabilir. Yolculuktan önce üniversitenizin uluslararası öğrenci biriminden
+                güncel kontrol listesi isteyin.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Telefonunuza gelmeden önce gerekli uygulamaları indirin:</strong>
+              </p>
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                  <p class="font-semibold text-[var(--color-navy)]">Yandex Maps</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    Çevrimdışı haritalardan St. Petersburg haritasını indirin. Şehir dışındaki
+                    kampüs veya yurtlar için Leningrad Oblastı haritasını da ekleyin.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                  <p class="font-semibold text-[var(--color-navy)]">Yandex Metro</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    Şehir olarak St. Petersburg'u seçin ve metro şemasını açın. 2026 itibarıyla kentte
+                    altı metro hattı bulunur; uygulama aktarma ve yolculuk süresini hesaplar.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                  <p class="font-semibold text-[var(--color-navy)]">Yandex Go</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    Taksi çağırmak için kullanın. Pulkovo'dan araç çağırırken yalnızca uygulamadaki
+                    plaka, sürücü ve buluşma noktası bilgilerini izleyin.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                  <p class="font-semibold text-[var(--color-navy)]">Gosuslugi</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    Rusya'nın e-Devlet portalıdır. SIM, SNILS ve biyometri işlemlerinde doğrulanmış
+                    Gosuslugi hesabı gerekebilir.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:col-span-2">
+                  <p class="font-semibold text-[var(--color-navy)]">Yandex Translate / Google Translate</p>
+                  <p class="mt-1 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                    Türkçe-Rusça çevrimdışı sözlükleri indirin ve internet kapalıyken çalıştığını
+                    test edin.
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Sağlık ve ilaçlar:</strong> Sürekli tekrar eden bir rahatsızlığınız varsa,
+                doktor raporunuzu ve düzenli kullandığınız ilaçların etken madde listesini yanınıza
+                alın. Petersburg'da 24 saat açık eczaneler bulunur; yine de muadil ilaçları
+                öğrenene kadar temel ihtiyaçlarınızı Türkiye'den getirmeniz işinizi kolaylaştırır.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Dijital yedekler:</strong> Pasaport, pasaport çevirisi, vize, diploma,
+                transkript, davetiye ve diğer önemli belgelerin taramalarını birden fazla güvenli
+                dijital ortamda saklayın. Telefon kaybolsa bile erişebileceğiniz bir e-posta
+                hesabında kopya bulundurun.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Rota ve durak bilgisi:</strong> Okul ve yurt konumunu harita üzerinde
+                öğrenin. Yandex Maps ve Yandex Metro'da havalimanından geliş rotanızı kaydedin.
+                Varacağınız metro durağının adını, hattın rengini ve özellikle çıkış numarasını
+                not edin.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Yurt Dışı Çıkış Harcı:</strong> Uçuşunuzdan önce 2026 yılı için 1.250 TL
+                olan Yurt Dışı Çıkış Harcı'nı ödeyin. Tutar ve muafiyetler değişebileceği için
+                yolculuk günü Dijital Vergi Dairesi'nden kontrol edin.
+              </p>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3">
+                <p class="leading-relaxed">
+                  <strong class="text-[var(--color-navy)]">İlk gün dosyanız:</strong> Pasaport ve
+                  vize • davetiye/kabul belgesi • yurt adresi (Rusça) • üniversite irtibatı • uçuş
+                  bilgisi • migrasyon birimine teslim edilecek kopyalar • acil durumda aranacak
+                  kişi.
+                </p>
+                <p class="text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+                  Ayrıca kalacağınız yerin adresini Rusça olarak ekran görüntüsü ve basılı kağıt
+                  halinde taşıyın. Taksi sürücüsüne veya ulaşım görevlisine yalnızca Latin harfli
+                  adres göstermek yeterli olmayabilir.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Havalimanına İlk Geliş -->
+        <article id="havalimanina-ilk-gelis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Havalimanına İlk Geliş</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Petersburg'a uluslararası uçuşla geldiğinizde Pulkovo Havalimanı'na (LED) ineceksiniz.
+              Pulkovo tek yolcu terminaliyle çalışır. Uçaktan indikten sonra
+              <strong>Паспортный контроль / Passport Control</strong> tabelalarını izleyin.
+            </p>
+            <p>
+              Pasaport sırasında vize, davetiye ve üniversite kabul belgenizi kolay ulaşılır yerde
+              tutun. Sınır görevlisi seyahat amacınızı sorarsa öğrenci olduğunuzu açıkça belirtin ve
+              belgelerinizi gösterin.
+            </p>
+
+            <div class="rounded-xl border border-[var(--color-crimson)]/30 bg-[var(--color-crimson-soft)] p-5 space-y-3">
+              <p>
+                <strong class="text-[var(--color-crimson)]">!!! УЧЁБА KONTROLÜ:</strong> Öğrenci
+                olarak giriş yapıyorsanız migrasyon kartındaki <em>Цель визита / ziyaret amacı</em>
+                alanında <strong>УЧЁБА / УЧЕБА (uçoba)</strong> yazdığından emin olun. Turizm veya
+                başka bir amaç görünüyorsa kontrol alanından ayrılmadan görevliye bildirin.
+              </p>
+              <p>
+                <strong class="text-[var(--color-crimson)]">!!! ОТЧЕСТВО YAZDIRMAYIN:</strong>
+                Pasaportunuzda ayrı bir baba adı/patronimik yoksa <em>Отчество</em> alanı boş
+                kalmalıdır. İki adınız varsa (örneğin Oğuz Kaan), ikinci adınızı <em>Отчество</em>
+                alanına değil <em>Имя / ad</em> alanına yazdırın.
+              </p>
+            </div>
+
+            <p>
+              Görevli fotoğraf, yüz görüntüsü veya parmak izi işlemi uygulayabilir. Sorulanları
+              sakin biçimde yanıtlayın; anlamadığınız bir durumda çevrimdışı çeviri uygulamanızı
+              göstererek tekrar açıklama isteyin.
+            </p>
+            <p>
+              Pasaport ve migrasyon kartınızı teslim aldıktan sonra turnikeden geçmeden önce
+              ad-soyad, pasaport numarası, giriş tarihi ve ziyaret amacı alanlarını tek tek kontrol
+              edin.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Migrasyon Kartı -->
+        <article id="migrasyon-karti" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Migrasyon Kartı</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Migrasyon kartı Rusya'daki kayıt, yurt ve vize uzatma işlemlerinizin temel
+              belgelerinden biridir. Kartı pasaportunuzla birlikte güvenli biçimde saklayın; ön ve
+              arka yüzünün fotoğrafını aynı gün çekin.
+            </p>
+
+            <ul class="list-disc space-y-2 pl-5">
+              <li><strong>Имя / Given name(s):</strong> Bütün adlarınız doğru alanda olmalı.</li>
+              <li>
+                <strong>!!! Цель визита / Purpose of travel:</strong> УЧЁБА / УЧЕБА (uçoba) seçili
+                olmalı.
+              </li>
+              <li>
+                <strong>!!! Отчество / Patronymic:</strong> Pasaportta yoksa boş kalmalı; ikinci
+                adınız buraya taşınmamalı.
+              </li>
+              <li>Belgenin tarih ve pasaport numarasını da kontrol edin.</li>
+            </ul>
+
+            <figure class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+              <img
+                src="/images/guides/st-petersburg/sayfa-06-01.png"
+                alt="Rusya Migrasyon Kartı örneği: Отчество ve Учёба/Education alanlarını gösteren işaretli belge"
+                class="mx-auto max-w-full rounded-lg border border-[var(--color-border)] bg-white"
+                loading="lazy"
+              />
+              <figcaption class="mt-3 text-center text-sm text-[var(--color-text-muted)]">
+                Örnek Migrasyon Kartı: Отчество (baba adı) ve Цель визита (Учёба/Education)
+                alanlarının kontrolü.
+              </figcaption>
+            </figure>
+
+            <p>
+              <strong>Önemli:</strong> Kartı kaybederseniz veya hata fark ederseniz üniversitenizin
+              migrasyon birimine hemen başvurun. Yurda yerleşince üniversitenin belirttiği süre
+              içinde registratsiya işlemini başlatın; süreyi tahmin etmeyin, yazılı yönlendirmeyi
+              izleyin.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Bagajdan Sonra: Beeline ve T-Bank -->
+        <article id="bagajdan-sonra" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Bagajdan Sonra: Beeline ve T-Bank</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Pasaport kontrolünden sonra bagaj bandına, ardından 1. kattaki gelen yolcu alanına
+              çıkacaksınız. Valizinizi aldıktan sonra Beeline iletişim mağazası ile T-Bank noktasını
+              aynı katta bulabilirsiniz.
+            </p>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <p class="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-wide text-[var(--color-navy)]">
+                  BEELINE
+                </p>
+                <p class="mt-1 font-medium text-[var(--color-text)]">İletişim mağazası</p>
+                <p class="mt-1 text-sm text-[var(--color-text-muted)]">1. kat • Gelen yolcu • Genel alan</p>
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <p class="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-wide text-[var(--color-navy)]">
+                  T-BANK
+                </p>
+                <p class="mt-1 font-medium text-[var(--color-text)]">Banka kartı noktası + ATM</p>
+                <p class="mt-1 text-sm text-[var(--color-text-muted)]">1. kat • Gelen yolcu alanı</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <p>
+                <strong>Beeline:</strong> Beeline mağazası 1. kat gelen yolcu genel alanındadır.
+                SNILS, doğrulanmış Gosuslugi hesabı ve biyometri kaydınız hazırsa burada adınıza Rus
+                SIM kartı alabilirsiniz. Pasaportunuzun noter onaylı Rusça çevirisini ve
+                telefonunuzu yanınızda bulundurun.
+              </p>
+              <p>
+                <strong>T-Bank - Pulkovo noktası:</strong> Yabancı yolcular burada Rusya'nın MİR
+                sisteminde çalışan banka hesabı ve banka kartı açabilir. Başvuru için pasaport ile
+                vize veya migrasyon kartı gerekir; kart yabancı telefon numarasına da açılabilir.
+                Aynı alanda T-Bank ATM'si bulunur.
+              </p>
+              <p>
+                <strong>T-Bank üzerinden SNILS ve biyometri:</strong> T-Bank'ın yabancılara yönelik
+                ayrı randevulu hizmetinde Gosuslugi kaydı, SNILS ve biyometri tek görüşmede
+                tamamlanabilir. Bu hizmet Pulkovo gişesindeki standart kart başvurusundan ayrıdır ve
+                önceden randevu gerektirir.
+              </p>
+              <p>
+                <strong>Pulkovo'dan çıkmadan:</strong> T-Bank noktasında banka hesabı/kartı
+                açabilirsiniz. SIM için gerekli doğrulamalarınız önceden hazırsa aynı kattaki
+                Beeline mağazasından hattınızı alabilirsiniz.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Pulkovo'dan Şehre Çıkış -->
+        <article id="pulkovodan-sehre-cikis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Pulkovo'dan Şehre Çıkış</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Pulkovo terminalinin içinde metro yoktur. Şehre toplu taşımayla gitmek için 1. kattaki
+              gelen yolcu çıkışından otobüse binip metroya aktarma yapacaksınız. Güncel resmî hat
+              bilgileri şöyledir:
+            </p>
+
+            <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead class="bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Hat</th>
+                    <th class="px-4 py-3 font-semibold">Varış</th>
+                    <th class="px-4 py-3 font-semibold">Metro bağlantısı</th>
+                    <th class="px-4 py-3 font-semibold">Aralık</th>
+                    <th class="px-4 py-3 font-semibold">Pulkovo'dan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--color-border)] bg-white text-[var(--color-text)]">
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">39</td>
+                    <td class="px-4 py-3">Moskovskaya</td>
+                    <td class="px-4 py-3">M2 mavi hat</td>
+                    <td class="px-4 py-3">5-7 dk</td>
+                    <td class="px-4 py-3">05:15-01:36</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">39Э (ekspres)</td>
+                    <td class="px-4 py-3">Moskovskaya</td>
+                    <td class="px-4 py-3">M2 mavi hat</td>
+                    <td class="px-4 py-3">13-20 dk</td>
+                    <td class="px-4 py-3">06:00-01:40</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">82Э (ekspres)</td>
+                    <td class="px-4 py-3">Prospekt Veteranov</td>
+                    <td class="px-4 py-3">M1 kırmızı hat</td>
+                    <td class="px-4 py-3">15 dk</td>
+                    <td class="px-4 py-3">06:00-01:40</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="space-y-4">
+              <p>
+                39 numaralı hat ara duraklarla, 39Э ise ekspres olarak Moskovskaya'ya gider. 82Э
+                ekspres, M1 kırmızı hattaki Prospekt Veteranov'a gider. Üniversite veya yurdunuza en
+                uygun metro hattına göre seçim yapın.
+              </p>
+              <p>
+                <strong>Ortak bilgiler:</strong> Üç otobüs de Pulkovo'dan 1. kattan kalkar;
+                havalimanına dönüşte 3. kata gelir. 2026 tek kullanımlık bilet tarifesi 88 ₽'dir.
+                Saat ve aralıklar trafik ile işletme koşullarına göre değişebilir.
+              </p>
+              <p>
+                Terminal çıkışındaki otobüs durağının yanında Podorozhnik satış kiosku bulunur.
+                Çalışma saatleri 08:00-20:00, ara 13:00-14:00'tür. Kiosk kapalıysa tek kullanımlık
+                otobüs biletiyle Moskovskaya'ya gidip kartı metro gişesinden alabilirsiniz.
+              </p>
+              <p>
+                Podorozhnik ile yolculuk 65 ₽'dir. Taksi kullanacaksanız Yandex Go uygulamasından
+                araç çağırın; uygulamadaki plaka, sürücü ve buluşma noktası bilgilerini
+                eşleştirmeden araca binmeyin.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Podorozhnik ve İlk Bilet -->
+        <article id="podorozhnik-ve-ilk-bilet" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Podorozhnik ve İlk Bilet</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Podorozhnik (Подорожник), Petersburg'da metro, otobüs, tramvay ve troleybüste
+              kullanılan doldurulabilir ulaşım kartıdır. Kartı havalimanı kioskundan veya metro
+              istasyonlarındaki gişe ve makinelerden alabilirsiniz.
+            </p>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-navy)] p-5 text-white">
+              <p class="text-xs font-semibold uppercase tracking-wider text-white/80">KARTI OKUT</p>
+              <p class="mt-1 font-[family-name:var(--font-display)] text-xl font-extrabold">ПОДОРОЖНИК</p>
+              <p class="mt-1 text-sm text-white/90">St. Petersburg ulaşım kartı</p>
+              <div class="mt-3 flex flex-wrap gap-3 text-sm">
+                <span class="rounded-full bg-white/15 px-3 py-1 font-medium">Kart bedeli: 90 ₽</span>
+                <span class="rounded-full bg-white/15 px-3 py-1 font-medium">Otobüste ve metroda</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[var(--color-border)]">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead class="bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">2026 tarifesi</th>
+                    <th class="px-4 py-3 font-semibold">Tutar</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--color-border)] bg-white text-[var(--color-text)]">
+                  <tr>
+                    <td class="px-4 py-3">Podorozhnik plastik kart</td>
+                    <td class="px-4 py-3 font-semibold">90 ₽</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">Podorozhnik ile tek yolculuk</td>
+                    <td class="px-4 py-3 font-semibold">65 ₽</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">Tek kullanımlık otobüs bileti</td>
+                    <td class="px-4 py-3 font-semibold">88 ₽</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">Metro jetonu / yabancı banka kartı tarifesi</td>
+                    <td class="px-4 py-3 font-semibold">95 ₽</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">Aylık birleşik abonman</td>
+                    <td class="px-4 py-3 font-semibold">4.938 ₽</td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">Öğrenci aylık birleşik abonman*</td>
+                    <td class="px-4 py-3 font-semibold">1.599 ₽</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-sm leading-relaxed text-[var(--color-text-muted)]">
+              *Öğrenci abonmanı kişiseldir; üniversite kaydı ve uygun öğrenci kartı işlemleri
+              tamamlandıktan sonra alınır. İlk gün kartınıza 500-1.000 ₽ yüklemek genellikle daha
+              pratiktir.
+            </p>
+
+            <p>
+              Otobüse bindiğinizde kartı araç içindeki okuyucuya, metroya girerken turnikedeki
+              okuyucuya bir kez okutun. Yeşil onay görmeden ilerlemeyin. Kart ve bakiye dekontunu
+              saklayın.
+            </p>
+          </div>
+        </article>
+
+        <!-- 7. Otobüsten Metroya Aktarma -->
+        <article id="otobusten-metroya-aktarma" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Otobüsten Metroya Aktarma</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              39 veya 39Э otobüsünden <strong>Московская / Moskovskaya</strong> durağında
+              ineceksiniz. Bu, Petersburg'daki M2 mavi hat istasyonunun adıdır. Otobüsten indikten
+              sonra <strong>Метро</strong> işaretlerini izleyin.
+            </p>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+              <div class="flex flex-wrap items-center gap-2 text-sm font-medium text-[var(--color-navy)]">
+                <span class="rounded-lg border border-[var(--color-border)] bg-white px-3 py-1.5">Pulkovo</span>
+                <span aria-hidden="true">→</span>
+                <span class="rounded-lg border border-[var(--color-border)] bg-white px-3 py-1.5">39 / 39Э</span>
+                <span aria-hidden="true">→</span>
+                <span class="rounded-lg border border-[var(--color-border)] bg-white px-3 py-1.5">Moskovskaya</span>
+                <span aria-hidden="true">→</span>
+                <span class="rounded-lg bg-[var(--color-navy)] px-3 py-1.5 text-white">M2 - mavi hat</span>
+                <span aria-hidden="true">→</span>
+                <span class="rounded-lg border border-[var(--color-border)] bg-white px-3 py-1.5">
+                  Tekhnologicheskiy Institut • Sennaya Ploshchad • Nevskiy Prospekt
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <p>
+                M2 hattında tren yönü, hattın son istasyon adıyla gösterilir. Merkeze doğru giderken
+                Yandex Metro'nun verdiği son istasyon adını tabeladan kontrol edin; yalnızca
+                'merkez' yazısı aramayın.
+              </p>
+              <p>
+                <strong>Örnek:</strong> Moskovskaya'dan Nevskiy Prospekt'e M2 mavi hat üzerinde
+                aktarmasız gidebilirsiniz. Ancak üniversite ve yurt konumunuz farklı olabilir; kendi
+                rotanızı önceden kaydedin.
+              </p>
+            </div>
+
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Metroya binmeden önce Yandex Maps'ten varış istasyonundaki doğru çıkış numarasını kontrol edin.</li>
+              <li>
+                Aktarma istasyonlarında aynı kompleks içindeki istasyonların adları farklı olabilir;
+                uygulamadaki renk ve M-numarasını takip edin.
+              </li>
+              <li>
+                Gece otobüs saatleri dışında varırsanız Yandex Go uygulamasından araç çağırın;
+                terminal içinde metro aramayın.
+              </li>
+            </ul>
+
+            <p>
+              Pulkovo otobüslerinin kalkış yeri 1. kat, havalimanına dönüşte varış yeri 3. kattır.
+              Dönüş yolculuğunda bu kat farkını unutmayın.
+            </p>
+          </div>
+        </article>
+
+        <!-- 8. Petersburg Metrosunda Yön Bulma -->
+        <article id="petersburg-metrosunda-yon-bulma" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Petersburg Metrosunda Yön Bulma</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Petersburg metrosunda hat numarası ve renk birlikte kullanılır. 2026 itibarıyla altı
+              hat vardır:
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M1 Kırmızı
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M2 Mavi
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M3 Yeşil
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M4 Turuncu
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M5 Mor
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--color-text)]">
+                M6 Kahverengi
+              </div>
+            </div>
+
+            <p>
+              M6 kahverengi hat 2025 sonunda açılan Yugo-Zapadnaya ve Putilovskaya istasyonlarıyla
+              hizmet verir; Putilovskaya'dan M1 Kirovskiy Zavod'a aktarma yapılır.
+            </p>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-navy-soft)] p-4 text-sm">
+              <p class="font-semibold text-[var(--color-navy)]">M2 Mavi hatta aktarma →</p>
+              <p class="mt-1 text-[var(--color-text)]"><strong>YÖN:</strong> Son istasyon adını kontrol et</p>
+            </div>
+
+            <ul class="list-disc space-y-2 pl-5">
+              <li>
+                Aktarma sırasında önce gideceğiniz hattın rengine ve numarasına, sonra tren yönünü
+                belirleyen son istasyon adına bakın.
+              </li>
+              <li>
+                Peronda iki tren yönü gösterilir. Yandex Metro'nun verdiği son istasyon adını
+                tabeladaki yönle eşleştirin.
+              </li>
+              <li>
+                Petersburg metrosunda yürüyen merdivenler uzun olabilir. Sağda durun, valizinizi
+                önünüzde sabit tutun ve kapılarda akışı engellemeyin.
+              </li>
+              <li>
+                İstasyondaki geçici kapanış ve giriş kısıtlarını yolculuk günü Yandex Metro veya
+                resmî metro sitesinden kontrol edin.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 9. Üniversiteye Vardığınızda -->
+        <article id="universiteye-vardiginizda" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Üniversiteye Vardığınızda</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Yurda yerleşme, sağlık testleri ve evrak teslimi üniversiteden üniversiteye değişir.
+              Bu noktadan sonra tek yetkili bilgi kaynağınız üniversitenizin uluslararası öğrenci ve
+              migrasyon birimleridir. Size verilen süreleri yazılı olarak not edin.
+            </p>
+
+            <p class="font-semibold text-[var(--color-navy)]">
+              İlk haftalarda, üniversitenizin sırasına göre şu işlemleri tamamlayacaksınız:
+            </p>
+
+            <ul class="list-disc space-y-2 pl-5">
+              <li>Registratsiya (ikamet/migrasyon kayıt belgesi)</li>
+              <li>SNILS (bireysel sigorta hesap numarası)</li>
+              <li>Doğrulanmış Gosuslugi hesabı ve biyometri</li>
+              <li>Adınıza kayıtlı resmî SIM kart ve telefon numarası</li>
+              <li>En az bir Rus banka hesabı/kartı</li>
+              <li>Bir yıllık sağlık sigortası</li>
+            </ul>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+              <p class="leading-relaxed text-[var(--color-text)]">
+                Hepinize Petersburg'a hoş geldiniz. Umarım bu rehber ilk gününüzde yolunuzu
+                aydınlatır ve yeni hayatınızın başlangıcını biraz daha kolaylaştırır. Bir sorunuz
+                olduğunda RTÖB'e yazmaktan çekinmeyin. Yeni eğitim öğretim yılınız hayırlı olsun.
+              </p>
+              <p class="mt-3 font-semibold text-[var(--color-navy)]">
+                Hazırlayan: Mustafa Türkmen
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

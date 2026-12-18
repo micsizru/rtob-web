@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const introNote =
+  'Примечание: этот документ обобщает принципы работы сообщества Союза Турецких Студентов в России (RTÖB), основанные на добровольности, солидарности и культуре взаимного уважения.';
+
+const sections = [
+  {
+    number: '01',
+    title: 'Взаимное уважение и открытость',
+    paragraphs: [
+      'Союз Турецких Студентов в России (RTÖB) — это единая сеть солидарности, объединяющая всех турецких студентов, обучающихся в разных городах и университетах Российской Федерации. В любом общении внутри сообщества обязателен конструктивный, вежливый и инклюзивный тон; различия во взглядах, специальностях или городах не могут использоваться для разделения.',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Солидарность и передача опыта',
+    paragraphs: [
+      'Главная сила RTÖB — реальный практический опыт, которым студенты делятся друг с другом. Опытные студенты и представители оказывают добровольную поддержку вновь прибывшим в адаптации к кампусной жизни, учебным процессам и быту.',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Точная и надёжная информация',
+    paragraphs: [
+      'По таким важным вопросам, как учебный календарь, визово-миграционные процедуры, общежитие и транспорт, публикуется только проверенная и актуальная информация из официальных источников. Недопустимы вводящие в заблуждение советы; особое внимание уделяется защите персональных данных.',
+    ],
+  },
+  {
+    number: '04',
+    title: 'Политический, идеологический и коммерческий нейтралитет',
+    paragraphs: [
+      'RTÖB не является продолжением какой-либо политической партии, идеологического течения или коммерческой структуры. Каналы сообщества не могут использоваться для личной рекламы, посредничества или пропаганды; ко всем студентам сохраняется равное отношение.',
+    ],
+  },
+  {
+    number: '05',
+    title: 'Академическая этика и уважение к местному законодательству',
+    paragraphs: [
+      'Участники сообщества соблюдают правила академической этики своих университетов и действующее законодательство Российской Федерации. RTÖB поощряет ответственную и осознанную культуру сообщества для безопасного и успешного обучения студентов.',
+    ],
+  },
+  {
+    number: '06',
+    title: 'Добровольность и ответственность представительства',
+    paragraphs: [
+      'Все должности в Президиуме, Совете, городских и университетских представительствах выполняются исключительно на добровольной основе. Представители передают запросы студентов своих кампусов и городов в координационные подразделения; официальные заявления делаются только через уполномоченные органы.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  lang="ru"
+  title="Правила — Союз Турецких Студентов в России (RTÖB)"
+  description="Принципы сообщества, правила работы и нормы общения Союза Турецких Студентов в России (RTÖB)."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Принципы и правила сообщества</h1>
+        <p class="mt-4 text-lg leading-relaxed text-[var(--color-text-muted)]">
+          {introNote}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="rtob-container">
+      <div class="grid max-w-4xl grid-cols-1 gap-5">
+        {sections.map((section) => (
+          <article class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-7">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-button)] bg-[var(--color-navy)] font-[family-name:var(--font-display)] text-sm font-bold text-white">
+                {section.number}
+              </span>
+              <h2 class="text-xl">{section.title}</h2>
+            </div>
+
+            <div class="mt-4 max-w-prose space-y-3 text-[var(--color-text)]">
+              {section.paragraphs.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="/ru/biz-kimiz"
+          class="inline-flex items-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+        >
+          О нас
+        </a>
+        <a
+          href="/ru/iletisim"
+          class="inline-flex items-center rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-6 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+        >
+          Вступить в союз
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

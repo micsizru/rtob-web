@@ -1,0 +1,575 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const tocItems = [
+  { id: 'turkiyeden-ayrilmadan-once', label: 'Türkiye’den Ayrılmadan Önce' },
+  { id: 'havalimanina-ilk-gelis', label: 'Havalimanına İlk Geliş' },
+  { id: 'metro-ve-troyka', label: 'Metro ve Troyka Kart' },
+  { id: 'universiteye-varis', label: 'Üniversiteye Varış ve Evraklar' },
+];
+---
+
+<BaseLayout lang="ru"
+  title="Moskova Rehberi — RTÖB"
+  description="Moskova’ya yeni gelecek bursiyerler için Türkiye’den ayrılış, Vnukovo havalimanı, SIM kart, metro ve ilk evrak süreçleri rehberi."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href="/" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">Moskova Rehberi</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">Moskova · 2026</span>
+          <span class="text-sm text-[var(--color-text-muted)]">Hazırlayan: Abdullah Demil</span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          Moskova’ya Yeni Gelecek Bursiyerler İçin Rehber
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Hayatınızın 5 senesini yaşayacağınız şehre hepiniz hoş geldiniz. Bu rehberde sizin
+          Türkiye’den ilk ayrılışınıza ve Moskova’ya ilk varışınıza ışık tutacağız.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-12">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">İçindekiler</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- 1. Türkiye'den ayrılmadan önce -->
+        <article id="turkiyeden-ayrilmadan-once" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Türkiye’den ayrılmadan önce</h2>
+          </div>
+
+          <ul class="space-y-6 text-[var(--color-text)]">
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>İletişim ve SIM kart:</strong> Siz ve aileniz, Moskova’ya ilk indiğiniz anda
+                ne internetinizin ne de SIM kartınızın aktif olmayacağını bilmelisiniz. E-SIM
+                servisleri ve Türk operatörlerin yurt dışı paketleri Rusya’da stabil çalışmıyorlar.
+                Yalnızca aileniz sizi Türk SIM kartı üzerinden arayabilir, bu da iki taraf için de
+                dolgun telefon faturalarıyla sonuçlanır.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Nakit RUBLE bulundurun:</strong> Yanınızda mutlaka nakit RUBLE bulundurun.
+                Başka bir para biriminden rubleye çevirmek ilk günlerde gereksiz bir yük olacaktır.
+                Moskova’ya ilk indiğinizde geçici SIM kart almak, metro kartı satın almak ve metro
+                abonmanı yüklemek gibi birçok işlem için rubleye ihtiyacınız olacak. Bu işlemlerde
+                dolar, euro veya Türk lirası kullanamazsınız.
+              </p>
+              <p class="leading-relaxed">
+                Ayrıca paranızın tamamını 5000₽ banknot olarak getirmeyin. Metro kartı ve abonman
+                işlemlerinde kullanılan metro bankomatları 5000₽ banknot kabul etmiyor. Bu nedenle
+                paranızın bir kısmını 100₽, 500₽, 1000₽ ve 2000₽ gibi daha küçük banknotlar halinde
+                bulundurmanız faydalı olacaktır.
+              </p>
+              <p class="leading-relaxed">
+                İlk geldiğiniz günlerde henüz bir banka hesabınız olmayabilir. Ayrıca registratsiya
+                (ikamet kaydı belgesi) okul veya yurt tarafından henüz verilmemiş olabileceğinden,
+                Ziraat Bankası üzerinden de para çekemeyebilirsiniz. Bu nedenle ilk günlerinizi
+                bankadan para çekebileceğinizi varsayarak planlamayın.
+              </p>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3">
+                <p class="font-medium text-[var(--color-navy)]">
+                  Her ihtimale karşı, başlangıçta elinizde yeterli miktarda nakit bulunmasını
+                  öneriyoruz. Örneğin:
+                </p>
+                <ul class="list-disc space-y-1.5 pl-5 text-sm sm:text-base">
+                  <li>Havalimanı ve ilk ulaşım/alışveriş ihtiyaçları için yaklaşık 8.000₽</li>
+                  <li>Yıllık sağlık sigortası için yaklaşık 8.000–15.000₽</li>
+                  <li>
+                    Yurdun talep etmesi ihtimaline karşı 3 aylık yurt ücreti (okuldan okula ve
+                    yurttan yurda değişmekle birlikte yaklaşık 6.000–15.000₽)
+                  </li>
+                  <li>Çeşitli evrak ve resmi işlemlerin harçları için yaklaşık 3.000₽</li>
+                  <li>
+                    Bunlara ek olarak, ilk 4 haftalık kişisel harcamalarınızı karşılayacak kadar
+                    nakit getirmeniz güvenli olacaktır.
+                  </li>
+                </ul>
+                <p class="pt-1 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+                  <strong class="text-[var(--color-navy)]">Özetle:</strong> İlk günlerde banka
+                  hesabınıza veya kartınıza erişememe ihtimalinizi göz önünde bulundurun ve
+                  Moskova’ya geldiğinizde sizi birkaç hafta rahatça idare edecek miktarda nakit
+                  ruble bulundurun.
+                </p>
+              </div>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-3">
+              <p class="leading-relaxed">
+                <strong>Evraklar ve Apostil:</strong> Evraklarınızın tamam olduğuna emin olun.
+                Diploma, transkript gibi belgelerinizi mutlaka ama mutlaka apostilli olarak Rusya’ya
+                getirin. Rusya’ya geldiğinizde üniversiteniz çeviriyi beğenmeyebilir, noterin Türk
+                noteri olmasını kabul etmeyebilir ve sizden Rusya’daki Rus bir noterde evraklarınızı
+                tekrardan çevirtmenizi isteyebilirler. Gördüğünüz gibi noterin ve çevirinin telafisi
+                Rusya’da da yapılabiliyor.
+              </p>
+              <p class="leading-relaxed">
+                Ancak apostilin telafisi asla yapılamaz, okul da çeviriye ve notere gösterdiği
+                toleransı apostilsizliğe göstermez. Türkiye’ye dönmeniz, eğer Rusya’ya ilk girişini
+                yaptığınız o 90 günlük vizeyi uzattırmadıysanız da tekrardan telex / davetiye
+                beklemeniz gerekir. Rusya’ya gelmeden önce diploma ve transkriptinize apostil
+                yaptırdığınızdan emin olun.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Gerekli uygulamalar:</strong> Telefonunuza gelmeden önce mutlaka gerekli
+                uygulamaları indirin.
+              </p>
+              <ul class="space-y-3 pl-1">
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Yandex Maps:</strong> Yandex Maps’i indirdikten sonra mutlaka çevrimdışı
+                  haritalardan Moskova şehrinin çevrimdışı haritasını indirin. Moskova Oblastı ve
+                  Moskova iki farklı bölgedir, eğer emin olamazsanız iki bölgenin çevrimdışı
+                  haritasını birlikte indirebilirsiniz.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Метро Москвы:</strong> Bu uygulama doğrudan Moskova Belediyesi’ne aittir.
+                  Metro ile yapacağınız her ulaşımda bir duraktan öbür durağa nasıl gideceğinizi bu
+                  uygulama aracılığıyla kontrol edeceksiniz.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>VK:</strong> Moskova’ya ilk geldiğinizde hemen bir Sanal Özel Ağ
+                  edinmeniz veya satın almanız mümkün olmayabilir. Bu süreçte, sizi merak eden
+                  ailenizle iletişiminizin kopmaması için hem siz hem de aileniz birer VK hesabı
+                  açabilir ve Sanal Özel Ağ gerektirmeyen VK Messenger’ı kullanabilirsiniz.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Yandex GO:</strong> Yandex GO, çok işlevli bir süper uygulamadır. Taksi
+                  çağırmak, yemek sipariş etmek, scooter kiralamak ve kargo için kurye çağırmak,
+                  uygulamanın sunduğu özelliklerden yalnızca birkaçıdır. Şehir içinde taksi
+                  çağırmak istediğinizde, her zaman bu uygulamayı kullanacaksınız.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Госуслуги:</strong> Bu uygulama Rusya’daki e-Devlet’tir. Rusya’ya
+                  geldiğinizde yapacağınız çeşitli resmî işlemlerde Госуслуги’ye ihtiyacınız
+                  olabilir. Bu nedenle daha yolunuz düşmeden, eliniz boşken uygulamayı indirip
+                  telefonunuzda hazır bulundurmanız iyi olacaktır. Uygulamayı indirdikten sonra
+                  hemen giriş yapmanıza gerek yok; ihtiyaç duyduğunuzda kullanabilirsiniz.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Yandex Translate ve Google Translate:</strong> İlk geldiğiniz anlarda
+                  internetiniz olmayabilir. Pasaport memuru ile iletişim kurmanız gerekebilir.
+                  Karşınızdaki kişi İngilizce bilmiyor olabilir. Bu gibi durumlarda tek dayanağınız
+                  indirmiş olduğunuz çevrimdışı çeviridir. Bu iki çeviri uygulamasını da yükledikten
+                  sonra, ek olarak çevrimdışı sözlüklerini de indirdiğinizden ve uygulamanın
+                  çevrimdışıyken de çalıştığından emin olun.
+                </li>
+                <li class="rounded-xl bg-[var(--color-surface)] p-4 leading-relaxed">
+                  <strong>Sanal Özel Ağ uygulamaları:</strong> Telefonunuzun uygulama mağazasına
+                  girin, bulabildiğiniz kadarını indirin. 5-10 tane, telefondaki boş depolama ne
+                  kadar izin veriyorsa hepsini deneyin. Rusya’ya geldiğinizde çevrenizden görerek
+                  özellikle Rusya için hazırlanmış Sanal Özel Ağ’lardan abonelik satın
+                  alabilirsiniz, ancak ilk günlerinizi konforlu geçirmek adına olabildiğince farklı
+                  ücretsiz uygulama indirin, çünkü bazıları çalışmayabilir.
+                </li>
+              </ul>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Sağlık ve ilaçlar:</strong> Eğer sürekli tekrar eden bir rahatsızlığınız
+                varsa, bu duruma dair ıslak imzalı bir belgeyi Türkiye’de çevirtip Rusya’da yanınızda
+                bulundurmanızda fayda var. Rusya’da eczaneler çok gelişmiştir ve hemen hepsi 24 saat
+                açıktır. Yine de kendi kullandığınız ilaçların muadillerini keşfedene kadar; ağrı
+                kesici, krem ve merhemlerinizi Türkiye’den getirmeniz işinizi kolaylaştırır. Nitekim
+                yurt dışında yaşayan her Türk’ün odasında gizli bir ilaç zulası mutlaka olur.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Dijital yedekleme:</strong> Pasaportunuz, pasaport çeviriniz, vizeniz,
+                diplomanız, transkriptiniz ve bunların çevirileri ve diğer bütün envai çeşit önemli
+                evrakların taramasını, dijital ortamlarda mutlaka muhafaza edin. WhatsApp üzerinden
+                bir chate gönderin, Telegram’da kayıtlı mesajlar chatine gönderin ve kendinize
+                e-posta eki olarak Gmail üzerinden gönderin. Tek bir dijital depoda tüm
+                evraklarınızı muhafaza etmek yerine birden fazla platform aracılığıyla kendinizi
+                garanti altına alın.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Okul güzergahı:</strong> Okulunuzun lokasyonunu harita üzerinde iyice
+                öğrenin. İndirdiğiniz Yandex Maps ve Метро Москвы uygulamalarından geliş yolunuzu
+                öğrenin, ezberleyin. En azından varmak istediğiniz metro durağının adını ve en
+                önemlisi kaçıncı çıkıştan çıkmanız gerektiğini öğrenin. Çoğu zaman sorun olmaz ama,
+                bazı metrolarda 15’ten fazla metro çıkışı olabilir ve bu çıkışlar sizi çok farklı
+                yerlerden çıkartıp yönünüzü şaşırtabilir.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Yurt Dışı Çıkış Harcı:</strong> Uçuşunuzdan önce, Yurt Dışı Çıkış
+                Harcı’nı (1250 TL) ödemeyi unutmayın.
+              </p>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Havalimanına İlk Geliş -->
+        <article id="havalimanina-ilk-gelis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Havalimanına İlk Geliş</h2>
+          </div>
+
+          <div class="space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Muhtemelen Vnukovo Havalimanı’na iniş yapacaksınız. Diğer havalimanları Türk
+              firmalarınca çok popüler olmadığı için, buradan itibaren VKO odaklı bir rehber
+              okuyacaksınız. Uçaktan inmenizden metroya binmenize kadar bütün süreci simüle
+              edeceğiz.
+            </p>
+            <p>
+              Uçaktan ilk indiğinizde uzun bir koridora çıkacaksınız. Bu uzun koridor pasaport
+              kontrolüne gidiyor. Acele etmenizi ve hızlı yürüyerek diğer insanları geçmeye
+              çalışmanızı tavsiye ederim. Çünkü pasaport sırası kimi zaman çok dolu olabiliyor ve
+              uzun süre sıra bekleyebiliyorsunuz.
+            </p>
+            <p>
+              Sınır memuru pasaportunuzu istediğinde pasaportu verirken öğrenci olduğunuzu
+              belirtmeyi unutmayın. Eğer Rusçanız yoksa, basitçe “Ya novıy student” diyebilirsiniz.
+              Ayrıca, eğer iki isme sahipseniz (Oğuz Kaan gibi, Kürşat Alparslan gibi), memur
+              pasaportunuza göz atarken mutlaka “U minya dva imeni. Otçestva nyet.“ deyin. Ardından
+              sizden yüz taraması ve parmak izi alacaklar.
+            </p>
+
+            <div class="rounded-2xl border-l-4 border-[var(--color-crimson)] bg-[var(--color-crimson-soft)]/50 p-5 space-y-3">
+              <p class="font-semibold text-[var(--color-crimson)]">Dikkat: Migrasyon Kartı Kontrolü</p>
+              <p>
+                Ardından pasaportunuzun arasına küçük bir kağıt sıkıştırıp geri verip sizi içeriye
+                buyur edecekler. Burada bekleyin, hemen geçmeyin. Pasaportun içerisine konan kağıt
+                Migrasyon Kartı (миграционная карта)’dır. Bu kart üzerinde “Учёба / Education” yani
+                eğitimin işaretlendiğinden, altının çizildiğinden emin olun. Turizm veya eğitimden
+                başka bir seçenek işaretlenmişse, turnikeyi geçmeden önce itiraz edin ve bu yanlışın
+                düzeltilmesini isteyin. Rusçanız yoksa “Nyet, nipravilna. Ya student. Uçyoba.”
+                diyebilirsiniz. Bu kısmın hatalı olması durumunda, ne yurda yerleşebilirsiniz, ne de
+                okula kaydınızı yaptırabilirsiniz. Şansınız varsa geri havalimanına dönüp sınır
+                polislerini bulup düzelttirebilirsiniz, ya da şansı olmayan çoğunluğa dahilseniz
+                İçişleri Bakanlığı’nda sürünerek veya ülkeden gir çık yaparak migrasyon kartınızı
+                yenileyebilirsiniz.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border-l-4 border-[var(--color-crimson)] bg-[var(--color-crimson-soft)]/50 p-5 space-y-2">
+              <p class="font-semibold text-[var(--color-crimson)]">Dikkat: İki İsimli Öğrenciler</p>
+              <p>
+                Migrasyon Kartı alınırken karşılaşılan bir başka önemli hata, iki isimli kişilerin
+                ikinci isimlerinin Отчество yani baba adı kısmına yazılmasıdır. Bu ilerleyen zamanda
+                bütün evrak süreçlerinizi alt üst eder, sonradan değiştirilmesi de en az hatalı
+                ziyaret sebebi işaretlenmesi kadar zordur.
+              </p>
+            </div>
+
+            <p>
+              Migrasyon kartı, Rusya’da alacağınız en önemli belgedir. Asla ama asla kaybedilmemesi
+              gerekir. Pasaportunuzun sayfaları arasında katlayarak muhafaza edebilirsiniz. Ülkeden
+              çıkarken bu migrasyon kartını pasaport kontrolünde teslim edeceksiniz. Eğer teslim
+              edemezseniz cezai yaptırımla karşılaşırsınız.
+            </p>
+            <p>
+              Aşağıda bir migrasyon kartı örneği var. Gözlerinizin kart üzerinde araması gereken
+              yerleri kırmızı ok ile belirttim.
+            </p>
+
+            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:p-4">
+              <img
+                src="/images/guides/moskova/sayfa-06-01.png"
+                alt="Migrasyon kartı örneği ve kontrol edilmesi gereken alanlar"
+                class="mx-auto max-h-[540px] w-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+            </figure>
+
+            <p>
+              Migrasyon kartınızı ve pasaportunuzu geri alıp, turnikeye buyur edildikten sonra bagaj
+              teslim alma yerine geleceksiniz. Burada bagajlar sırayla bant üzerinde dönmeye başlar,
+              bagajlar sürekli olarak dönüş halinde oldukları için, kendi bagajınızı kaçırsanız bile
+              tekrardan önünüze tur atıp gelecek. Bagajlarınızın gelmesi uzun sürebilir, bu noktada
+              sabretmek ve telaş etmemek gerekir.
+            </p>
+            <p>
+              Valizlerinizi aldıktan sonra kısa bir koridordan geçerek gelen yolcu katına
+              ulaşacaksınız. Çıkışta birden fazla koridor görürseniz kafa karışıklığı yaşamayın;
+              zaman zaman biri kapalı olsa da ikisi de aynı yere çıkar. Küçük ama önemli bir detay:
+              Rusya’da kat düzeni Türkiye’deki gibi 0’dan değil 1’den başlar. Dolayısıyla adım
+              attığınız bu gelen yolcu katı 1. kat olacaktır.
+            </p>
+            <p>
+              Koridordan çıktığınızda karşınızda kırmızı, yeşil ve sarı renkli tabelalarıyla yan
+              yana dizilmiş 4-5 tane stant göreceksiniz. Üzerlerinde “Билайн, МТС, Мегафон”
+              markaları ve “SIM-карта СНИЛС ГОСУСЛУГИ” ibaresi yer alır. Burada genelde Türkçe bilen
+              Kazak bir görevli durur. Ancak stant boşsa ya da görevli yerinde değilse sakın
+              havalimanını terk etmeyin. Gerekirse 2 saat, gerekirse 5 saat bekleyin ama en azından
+              geçici bir SIM kart almadan oradan ayrılmayın. SNILS ve Gosuslugi gibi işlemleri daha
+              sonra Moskova merkezinde de rahatça halledebilirsiniz. Fakat resmi/kalıcı hat
+              çıkartmak ek belgeler gerektirdiği için ilk günden hemen olmuyor; şehre indiğinizde
+              internetsiz kalmamak adına bu geçici SIM kartı havalimanında almak zorundasınız.
+            </p>
+            <p>
+              Bulunduğunuz kat üzerinde ufak tefek alışverişlerinizi yapabileceğiniz bir Magnit
+              (Магнит) market yer alıyor. Bir üst katta ise Vkusno i Tochka (Вкусно — и точка)
+              başta olmak üzere karnınızı doyurabileceğiniz çeşitli restoranlar bulabilirsiniz
+              (fiyatlar havalimanı tarifesi olduğu için ortalama 1000 Ruble civarı tutar).
+              Telefonunuzu veya bilgisayarınızı şarj etmeniz gerekirse Kroşka Kartoşka (Крошка
+              Картошка) restoranında priz bulabileceğinizi de aklınızda tutun.
+            </p>
+            <p>
+              SIM kartın ücreti Temmuz 2026’da 3000 rubleydi. Zamlanmış olma ihtimalini göz önünde
+              bulundurarak nakit getirin. Görevli size SIM kartını çıkartıp verir, telefonunuza da
+              takar. Hiç bekleme olmadan internet çalışmaya başlar. Ancak unutmayın, bu internetle
+              WhatsApp, Instagram, Telegram gibi Rusya’da yasaklanmış uygulamaları kullanamazsınız.
+              Önceden indirdiğiniz Sanal Özel Ağları telefonunuzda aktif edip çalışan bir tanesini
+              denk getirmeyi denemelisiniz. Ancak en azından Yandex Metro, VK gibi hayati
+              uygulamalar SÖA olmadan çalışacak.
+            </p>
+
+            <div class="rounded-2xl border-l-4 border-[var(--color-crimson)] bg-[var(--color-crimson-soft)]/50 p-5 space-y-3">
+              <p class="font-semibold text-[var(--color-crimson)]">Geçici SIM Kart ve SNILS / Gosuslugi Uyarıları</p>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  Bu aldığınız SIM kart geçicidir. Aboneliği uzatılamaz. Okula ve yurda kayıt
+                  olduktan sonra, en acil işlerinizden biri gerçek bir SIM kart olacaktır.
+                </li>
+                <li>Bu SIM kartın numarası ile hiçbir yere kaydolmayın.</li>
+                <li>
+                  Stantta aynı şekilde SNILS ve Gosuslugi de veriyorlar. SNILS sizin vergi
+                  numaranızdır ve banka hesabı açmak, gerçek bir SIM kart çıkartmak gibi süreçlerde
+                  olmazsa olmaz bir evraktır. Gosuslugi ise Rusya’da kullanacağınız e-Devlet
+                  portalıdır. Böyle önemli iki evrakı seyyar bir satıcıdan almayın. Moskova
+                  merkezde tüm bunları yapabilirsiniz.
+                </li>
+              </ul>
+            </div>
+
+            <p>
+              O stantta işiniz bittikten sonra artık havalimanından ayrılma vakti gelmiştir.
+              Ayrılmadan önce Магнит marketten yiyecek içecek bir şeyler alabilirsiniz, metroya inip
+              üniversiteye vardıktan sonra yemek yemek için uzun bir süre vaktiniz olmayabilir.
+            </p>
+            <p>
+              Metroya alternatif olarak, 1. katın çıkışında bekleyen taksileri kullanabilirsiniz. Bu
+              taksiler size olması gerekenden yüksek fiyat verir. Yandex GO üzerinden taksi
+              çağıramazsanız, size dokunmayacak bir miktarda ücrete anlaşıp bu taksileri de
+              kullanabilirsiniz. Şoförlerin bazıları Türkçe bildikleri için, pazarlık yapma
+              şansınız olacaktır. Bu rehberde metro kullanımını tavsiye ediyor ve yönlendiriyoruz.
+            </p>
+            <p>
+              Metroya inmek için, havalimanından çıkmanıza gerek yok. Havalimanının -1. katı,
+              metroya giden bir aktarmadır. Yürüyen merdivenler veya asansör vasıtasıyla -1. kata
+              inip yegane olan kapıdan çıkıp tabelaları takip ederek metroya ulaşabilirsiniz.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Metro ve Troyka Kart -->
+        <article id="metro-ve-troyka" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Metro ve Troyka Kart</h2>
+          </div>
+
+          <div class="space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Metro turnikelerinden önce metro bankomatları ile karşılaşacaksınız. Neye
+              benzediklerini görsele ekliyorum.
+            </p>
+
+            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:p-4">
+              <img
+                src="/images/guides/moskova/sayfa-09-01.png"
+                alt="Moskova metro bilet bankomatı görünümü"
+                class="mx-auto max-h-[420px] w-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+            </figure>
+
+            <p>
+              Önünüzdeki ekranda, <strong>30 Дней</strong> yazan butona tıklayın. Çıkan ekranda
+              sizden kartınızı bankomata takmanızı isteyecek. Hiç beklemeden kırmızı buton üstünde
+              yazan <strong>“Получить Карту -Тройка-”</strong> butonuna basın.
+            </p>
+            <p>
+              Karşınıza bir ödeme ekranı çıkacak. 30 günlük abonmanın ve 1 adet Troyka kartın
+              (Moskova toplu taşıma kartı) ücretini beraber isteyecek. 2026 Temmuz itibariyle
+              yaklaşık 3600~ ruble bir ücreti var. Sağdaki para girişinden paralarınızı teker teker
+              bankomata vereceksiniz, her banknot verişinizde 1-2 saniyeliğine “Bekleyiniz…”
+              uyarısı çıkacak ve yüklediğiniz para miktarını “Kalan” kısmından düşecek. Fazla para
+              vermekten çekinmeyin, bankomat size para üstünü iade ediyor. 4 tane 1000 rublelik
+              banknot yüklerseniz size 300-400 ruble kadar para üstünü iade edecek.
+            </p>
+
+            <div class="rounded-2xl border-l-4 border-[var(--color-crimson)] bg-[var(--color-crimson-soft)]/50 p-5">
+              <p>
+                <strong>Unutmayın:</strong> Metro bankomatları 5000 rublelik banknot kabul etmiyor.
+                Türkiye’den bozdurup gelemediyseniz, havalimanında bulunan market ve restoranları
+                kullanarak paranızı bozmayı deneyin.
+              </p>
+            </div>
+
+            <p>
+              Paranızı yükleyip işlemi tamamladığınızda, bankomat size kartı verir ve alttaki
+              haznesine para üstünü gönderir.
+            </p>
+            <p>
+              Bu noktadan sonra metroya binebilirsiniz. Telefonunuza indirdiğiniz metro uygulaması
+              üzerinden rotanızı kontrol edebilir, metro içerisinde aktarma yapabilirsiniz. Ancak,
+              varacağınız durağa gelmeden önce, Yandex Haritalar üzerinden metronun hangi çıkışından
+              çıkmanız gerektiğini mutlaka kontrol edin. Kimi metronun tek çıkışı varken kimi
+              metronun 16 farklı çıkışı olabilir.
+            </p>
+
+            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:p-4">
+              <img
+                src="/images/guides/moskova/sayfa-10-01.png"
+                alt="Yandex Haritalar üzerinde metro çıkış numaralarının gösterimi"
+                class="mx-auto max-h-[500px] w-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+            </figure>
+
+            <p>
+              Metro içerisinde hatlar arasında aktarma yaparken, yolunuzu tabelalar sayesinde
+              bulacaksınız. Moskova’da her hattın bir numarası ve kendine ait bir rengi vardır. Bu
+              renk ve numara asla değişmez, temsili değildir; doğrudan hattın kimliğidir.
+            </p>
+
+            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:p-4">
+              <img
+                src="/images/guides/moskova/sayfa-11-01.jpg"
+                alt="Moskova metro hat numaraları ve yönlendirme tabelaları"
+                class="mx-auto max-h-[540px] w-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+            </figure>
+
+            <p>
+              Metro uygulamasının gösterdiği aktarmaları yaparken, gözünüz hep gideceğiniz hattın
+              tabelalarında olsun. Son durağa geldiğinizde, yeryüzüne çıkarken de hangi çıkışa
+              nereden ulaşılacağını bu tabelalar gösterecek size.
+            </p>
+
+            <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 sm:p-4">
+              <img
+                src="/images/guides/moskova/sayfa-11-02.png"
+                alt="Metro istasyonu içi çıkış yönlendirme tabelası"
+                class="mx-auto max-h-[380px] w-auto rounded-xl object-contain"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </article>
+
+        <!-- 4. Üniversiteye Varış ve Evraklar -->
+        <article id="universiteye-varis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Üniversiteye Varış ve Evraklar</h2>
+          </div>
+
+          <div class="space-y-5 leading-relaxed text-[var(--color-text)]">
+            <p>
+              Üniversiteye vardığınızda, yapmanız gerekenleri üniversitenin yönlendirmesiyle
+              yapacaksınız. Hemen yurda yerleştirip sonradan sağlık testi yapmanızı isteyebilir veya
+              yurda yerleştirmeden önce bir gün içerisinde size sağlık testi yaptırıp öyle yurda
+              kabul edebilir ya da bambaşka prosedürler uygulayabilirler. Bu noktada tek bilgi
+              kaynağınız üniversitenizin yönlendirmeleri.
+            </p>
+
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 space-y-3">
+              <p class="font-semibold text-[var(--color-navy)]">
+                Tüm bu evrak işleriniz bittiğinde elde etmiş olacağınız belgeler:
+              </p>
+              <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>SNILS</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>Registratsiya (ikamet kaydı kağıdı)</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>SIM kart ve telefon numarası</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>En az bir banka hesabı</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>Bir yıllık sağlık sigortası</span>
+                </li>
+                <li class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-medium">
+                  <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]"></span>
+                  <span>Migrasyon kartı</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-3">
+              <p>
+                Hepinize Moskova’ya hoş geldiniz diyorum. Umarım bu rehber ilk gününüzde yolunuzu
+                aydınlatır, bir şeyleri sizin için daha kolay kılar. Bir sorunuz olduğunda RTÖB’e
+                yazmaktan çekinmeyin. Hepinize yeni eğitim öğretim yılınız ve yeni hayatınız
+                hayırlı olsun.
+              </p>
+              <p class="text-sm font-semibold text-[var(--color-navy)]">
+                Hazırlayan: Abdullah Demil
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Alt navigasyon -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-6">
+          <a
+            href="/rehberler"
+            class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+          >
+            ← Tüm Rehberlere Dön
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

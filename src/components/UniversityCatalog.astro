@@ -1,4 +1,6 @@
 ---
+import { trCity } from '../i18n/ru-data';
+
 export interface University {
   name: string;
   shortCode: string;
@@ -12,16 +14,18 @@ export interface University {
 
 interface Props {
   universities: University[];
+  lang?: 'tr' | 'ru';
 }
 
-const { universities } = Astro.props;
+const { universities, lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
 
 const PRIMARY_CITIES = [
-  { slug: 'moskova', label: 'Moskova' },
-  { slug: 'st-petersburg', label: 'St. Petersburg' },
-  { slug: 'kazan', label: 'Kazan' },
-  { slug: 'yekaterinburg', label: 'Yekaterinburg' },
-  { slug: 'nijniy-novgorod', label: 'Nijniy Novgorod' },
+  { slug: 'moskova', label: isRu ? 'Москва' : 'Moskova' },
+  { slug: 'st-petersburg', label: isRu ? 'Санкт-Петербург' : 'St. Petersburg' },
+  { slug: 'kazan', label: isRu ? 'Казань' : 'Kazan' },
+  { slug: 'yekaterinburg', label: isRu ? 'Екатеринбург' : 'Yekaterinburg' },
+  { slug: 'nijniy-novgorod', label: isRu ? 'Нижний Новгород' : 'Nijniy Novgorod' },
 ];
 
 const primarySlugs = new Set(PRIMARY_CITIES.map((c) => c.slug));
@@ -40,10 +44,12 @@ const totalCount = universities.length;
     <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <h2 class="font-display text-2xl font-extrabold text-[var(--color-navy)] md:text-3xl">
-          Üniversitelerimiz
+          {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
         </h2>
         <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
-          Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.
+          {isRu
+            ? '+50 университетов по всей Российской Федерации, в которых обучаются наши студенты.'
+            : 'Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.'}
         </p>
       </div>
 
@@ -53,7 +59,11 @@ const totalCount = universities.length;
       >
         <span class="h-2 w-2 rounded-sm bg-[var(--color-crimson)]" aria-hidden="true"></span>
         <span>
-          <strong data-visible-count>{totalCount}</strong> / {totalCount} üniversite gösteriliyor
+          {isRu ? (
+            <>Показано <strong data-visible-count>{totalCount}</strong> из {totalCount} вузов</>
+          ) : (
+            <><strong data-visible-count>{totalCount}</strong> / {totalCount} üniversite gösteriliyor</>
+          )}
         </span>
       </div>
     </div>
@@ -82,7 +92,11 @@ const totalCount = universities.length;
           id="uni-search-input"
           type="search"
           data-uni-search
-          placeholder="Üniversite adı veya kısaltma ara... (ör. RUDN, HSE, MGTU)"
+          placeholder={
+            isRu
+              ? 'Поиск по названию или аббревиатуре... (напр., RUDN, HSE, MGTU)'
+              : 'Üniversite adı veya kısaltma ara... (ör. RUDN, HSE, MGTU)'
+          }
           autocomplete="off"
           class="w-full rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] py-3 pr-4 pl-12 text-base text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-navy)] focus:outline-none"
         />
@@ -99,7 +113,7 @@ const totalCount = universities.length;
           aria-pressed="true"
           class="uni-filter-pill is-active rounded-[10px] border px-4 py-2 font-display text-xs font-bold tracking-wide transition-colors"
         >
-          Tümü ({totalCount})
+          {isRu ? 'Все' : 'Tümü'} ({totalCount})
         </button>
 
         {cityCounts.map((city) => (
@@ -119,7 +133,7 @@ const totalCount = universities.length;
           aria-pressed="false"
           class="uni-filter-pill rounded-[10px] border px-4 py-2 font-display text-xs font-bold tracking-wide transition-colors"
         >
-          Diğer Şehirler ({otherCount})
+          {isRu ? 'Другие города' : 'Diğer Şehirler'} ({otherCount})
         </button>
       </div>
     </div>
@@ -136,7 +150,7 @@ const totalCount = universities.length;
             data-uni-card
             data-name={uni.name}
             data-code={uni.shortCode}
-            data-city={uni.city}
+            data-city={trCity(uni.city, lang)}
             data-city-bucket={filterBucket}
           >
             <div class="flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-[var(--color-surface)] p-3.5">

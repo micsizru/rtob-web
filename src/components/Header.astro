@@ -1,49 +1,64 @@
 ---
 import tr from '../i18n/tr.json';
+import ru from '../i18n/ru.json';
 
 interface Props {
   currentPath?: string;
+  lang?: 'tr' | 'ru';
 }
 
-const { currentPath = Astro.url.pathname } = Astro.props;
+const { currentPath = Astro.url.pathname, lang = 'tr' } = Astro.props;
+const dict = lang === 'ru' ? ru : tr;
+const prefix = lang === 'ru' ? '/ru' : '';
+const homeHref = lang === 'ru' ? '/ru' : '/';
 
 const rtobDropdownLinks = [
-  { href: '/biz-kimiz', label: tr.nav.whoWeAre },
-  { href: '/kurallar', label: tr.nav.rules },
-  { href: '/yonetim', label: tr.nav.team },
-  { href: '/iletisim', label: tr.nav.join },
+  { href: `${prefix}/biz-kimiz`, label: dict.nav.whoWeAre },
+  { href: `${prefix}/kurallar`, label: dict.nav.rules },
+  { href: `${prefix}/yonetim`, label: dict.nav.team },
+  { href: `${prefix}/iletisim`, label: dict.nav.join },
 ];
 
 const guidesDropdownLinks = [
-  { href: '/rehberler', label: tr.nav.allGuides, exact: true },
-  { href: '/rehberler/moskova', label: tr.nav.guideMoskova, exact: false },
-  { href: '/rehberler/st-petersburg', label: tr.nav.guideStPetersburg, exact: false },
-  { href: '/rehberler/nijniy-novgorod', label: tr.nav.guideNijniyNovgorod, exact: false },
-  { href: '/rehberler/vize', label: tr.nav.guideVize, exact: false },
+  { href: `${prefix}/rehberler`, label: dict.nav.allGuides, exact: true },
+  { href: `${prefix}/rehberler/moskova`, label: dict.nav.guideMoskova, exact: false },
+  { href: `${prefix}/rehberler/st-petersburg`, label: dict.nav.guideStPetersburg, exact: false },
+  { href: `${prefix}/rehberler/nijniy-novgorod`, label: dict.nav.guideNijniyNovgorod, exact: false },
+  { href: `${prefix}/rehberler/vize`, label: dict.nav.guideVize, exact: false },
 ];
 
+const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : '/';
+const trSwitchHref = normalizedPath.startsWith('/ru')
+  ? normalizedPath.replace(/^\/ru/, '') || '/'
+  : normalizedPath;
+const ruSwitchHref = normalizedPath.startsWith('/ru')
+  ? normalizedPath
+  : normalizedPath === '/'
+    ? '/ru'
+    : `/ru${normalizedPath}`;
+
 const isActive = (href: string, exact = false) => {
-  if (href === '/' || exact) {
+  if (href === '/' || href === '/ru' || exact) {
     return currentPath === href || currentPath === `${href}/`;
   }
   return currentPath.startsWith(href);
 };
 
 const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
-const isGuidesActive = isActive('/rehberler');
+const isGuidesActive = isActive(`${prefix}/rehberler`);
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-sm">
   <div class="rtob-container flex h-20 items-center justify-between gap-6">
     <!-- Clean Logo Mark: clear space around mark, zero shadow/glow/border, NO text beside or underneath -->
     <a
-      href="/"
-      aria-label={`${tr.brand.name} — ${tr.nav.home}`}
+      href={homeHref}
+      aria-label={`${dict.brand.name} — ${dict.nav.home}`}
       class="inline-flex shrink-0 items-center justify-center p-2 transition-opacity hover:opacity-85"
     >
       <img
         src="/rtob-logo-seffaf.png"
-        alt={tr.brand.shortName}
+        alt={dict.brand.shortName}
         width="52"
         height="52"
         class="rtob-logo-mark h-[52px] w-[52px]"
@@ -51,18 +66,18 @@ const isGuidesActive = isActive('/rehberler');
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Ana menü" class="hidden items-center gap-2 lg:ml-auto lg:flex">
+    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-2 lg:ml-auto lg:flex">
       <a
-        href="/"
-        aria-current={isActive('/') ? 'page' : undefined}
+        href={homeHref}
+        aria-current={isActive(homeHref, true) ? 'page' : undefined}
         class:list={[
           'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
-          isActive('/')
+          isActive(homeHref, true)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
         ]}
       >
-        {tr.nav.home}
+        {dict.nav.home}
       </a>
 
       <!-- RTÖB Dropdown (Hover + Click) -->
@@ -80,7 +95,7 @@ const isGuidesActive = isActive('/rehberler');
               : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
           ]}
         >
-          <span>{tr.nav.rtob}</span>
+          <span>{dict.nav.rtob}</span>
           <svg
             class="h-4 w-4 transition-transform duration-150 group-hover:rotate-180"
             viewBox="0 0 20 20"
@@ -131,11 +146,11 @@ const isGuidesActive = isActive('/rehberler');
           ]}
         >
           <a
-            href="/rehberler"
-            aria-current={isActive('/rehberler', true) ? 'page' : undefined}
+            href={`${prefix}/rehberler`}
+            aria-current={isActive(`${prefix}/rehberler`, true) ? 'page' : undefined}
             class="py-2 pl-4 pr-1"
           >
-            {tr.nav.guides}
+            {dict.nav.guides}
           </a>
           <button
             type="button"
@@ -143,7 +158,7 @@ const isGuidesActive = isActive('/rehberler');
             aria-expanded="false"
             aria-haspopup="true"
             aria-controls="guides-dropdown-menu"
-            aria-label={`${tr.nav.guides} alt menüsü`}
+            aria-label={`${dict.nav.guides} alt menüsü`}
             class="inline-flex items-center py-2 pl-0.5 pr-3"
           >
             <svg
@@ -187,26 +202,26 @@ const isGuidesActive = isActive('/rehberler');
       </div>
 
       <a
-        href="/veriler"
-        aria-current={isActive('/veriler') ? 'page' : undefined}
+        href={`${prefix}/veriler`}
+        aria-current={isActive(`${prefix}/veriler`) ? 'page' : undefined}
         class:list={[
           'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
-          isActive('/veriler')
+          isActive(`${prefix}/veriler`)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
         ]}
       >
-        {tr.nav.stats}
+        {dict.nav.stats}
       </a>
     </nav>
 
     <!-- Desktop Primary Red CTA + Mobile Hamburger -->
     <div class="flex items-center gap-3">
       <a
-        href="/iletisim"
+        href={`${prefix}/iletisim`}
         class="hidden rounded-xl bg-[var(--color-crimson)] px-5 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center"
       >
-        {tr.nav.join}
+        {dict.nav.join}
       </a>
 
       <button
@@ -214,7 +229,7 @@ const isGuidesActive = isActive('/rehberler');
         id="rtob-menu-toggle"
         aria-expanded="false"
         aria-controls="rtob-mobile-drawer"
-        aria-label={tr.nav.menuOpen}
+        aria-label={dict.nav.menuOpen}
         class="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)] lg:hidden"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -226,29 +241,96 @@ const isGuidesActive = isActive('/rehberler');
     </div>
   </div>
 
+  <!-- Language Switcher Dropdown: Positioned outside rtob-container to the right of CTA without shifting navbar -->
+  <div
+    id="lang-nav-dropdown"
+    class="group hidden lg:block lg:absolute lg:right-3 lg:top-1/2 lg:-translate-y-1/2 min-[1350px]:right-auto min-[1350px]:left-[calc(50%+596px)]"
+  >
+    <button
+      type="button"
+      id="lang-dropdown-trigger"
+      aria-expanded="false"
+      aria-haspopup="true"
+      aria-controls="lang-dropdown-menu"
+      aria-label={lang === 'ru' ? 'Выбор языка' : 'Dil seçimi'}
+      class="inline-flex items-center gap-1 rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white px-2.5 py-2 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
+    >
+      <span>{lang === 'ru' ? 'RU' : 'TR'}</span>
+      <svg
+        class="h-3.5 w-3.5 transition-transform duration-150 group-hover:rotate-180"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </button>
+
+    <div
+      id="lang-dropdown-menu"
+      role="menu"
+      class="invisible absolute right-0 top-full z-50 w-36 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+    >
+      <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
+        <a
+          href={trSwitchHref}
+          role="menuitem"
+          hreflang="tr"
+          class:list={[
+            'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+            lang === 'tr'
+              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+          ]}
+        >
+          <span>Türkçe</span>
+          <span class="opacity-70">TR</span>
+        </a>
+        <a
+          href={ruSwitchHref}
+          role="menuitem"
+          hreflang="ru"
+          class:list={[
+            'flex items-center justify-between px-3.5 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+            lang === 'ru'
+              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+          ]}
+        >
+          <span>Русский</span>
+          <span class="opacity-70">RU</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Responsive Drawer -->
   <div
     id="rtob-mobile-drawer"
     hidden
     class="border-t border-[var(--color-border)] bg-white lg:hidden"
   >
-    <nav aria-label="Mobil menü" class="rtob-container flex flex-col gap-1.5 py-4">
+    <nav aria-label={lang === 'ru' ? 'Мобильное меню' : 'Mobil menü'} class="rtob-container flex flex-col gap-1.5 py-4">
       <a
-        href="/"
-        aria-current={isActive('/') ? 'page' : undefined}
+        href={homeHref}
+        aria-current={isActive(homeHref, true) ? 'page' : undefined}
         class:list={[
           'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
-          isActive('/')
+          isActive(homeHref, true)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
         ]}
       >
-        {tr.nav.home}
+        {dict.nav.home}
       </a>
 
       <div class="my-1 border-y border-[var(--color-border)] py-2">
         <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          {tr.nav.rtob}
+          {dict.nav.rtob}
         </p>
         {rtobDropdownLinks.slice(0, 3).map((link) => (
           <a
@@ -268,7 +350,7 @@ const isGuidesActive = isActive('/rehberler');
 
       <div class="mb-1 border-b border-[var(--color-border)] pb-2">
         <p class="px-4 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          {tr.nav.guides}
+          {dict.nav.guides}
         </p>
         {guidesDropdownLinks.map((link) => (
           <a
@@ -287,23 +369,50 @@ const isGuidesActive = isActive('/rehberler');
       </div>
 
       <a
-        href="/veriler"
-        aria-current={isActive('/veriler') ? 'page' : undefined}
+        href={`${prefix}/veriler`}
+        aria-current={isActive(`${prefix}/veriler`) ? 'page' : undefined}
         class:list={[
           'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
-          isActive('/veriler')
+          isActive(`${prefix}/veriler`)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
         ]}
       >
-        {tr.nav.stats}
+        {dict.nav.stats}
       </a>
 
+      <div class="mt-1 flex items-center gap-2 border-t border-[var(--color-border)] pt-3">
+        <a
+          href={trSwitchHref}
+          hreflang="tr"
+          class:list={[
+            'flex-1 rounded-[var(--radius-button)] border px-3 py-2 text-center font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+            lang === 'tr'
+              ? 'border-[var(--color-navy)] bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface)]',
+          ]}
+        >
+          TR · Türkçe
+        </a>
+        <a
+          href={ruSwitchHref}
+          hreflang="ru"
+          class:list={[
+            'flex-1 rounded-[var(--radius-button)] border px-3 py-2 text-center font-[family-name:var(--font-display)] text-xs font-bold transition-colors',
+            lang === 'ru'
+              ? 'border-[var(--color-navy)] bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+              : 'border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface)]',
+          ]}
+        >
+          RU · Русский
+        </a>
+      </div>
+
       <a
-        href="/iletisim"
+        href={`${prefix}/iletisim`}
         class="mt-2 inline-flex items-center justify-center rounded-xl bg-[var(--color-crimson)] px-5 py-3 font-[family-name:var(--font-display)] text-[15px] font-bold text-white transition-colors hover:bg-[#a60d26]"
       >
-        {tr.nav.join}
+        {dict.nav.join}
       </a>
     </nav>
   </div>
@@ -356,5 +465,6 @@ const isGuidesActive = isActive('/rehberler');
 
     setupDropdown('rtob-nav-dropdown', 'rtob-dropdown-trigger', 'rtob-dropdown-menu');
     setupDropdown('guides-nav-dropdown', 'guides-dropdown-trigger', 'guides-dropdown-menu');
+    setupDropdown('lang-nav-dropdown', 'lang-dropdown-trigger', 'lang-dropdown-menu');
   })();
 </script>

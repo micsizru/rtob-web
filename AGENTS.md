@@ -53,7 +53,7 @@ Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalı
 └── src/
     ├── i18n/
     │   ├── tr.json                  # Aktif Türkçe marka, menü ve meta metinleri
-    │   └── ru.json                  # Rusça (/ru) sürümü için hazır şema taslağı
+    │   └── ru.json                  # Aktif Rusça (/ru) marka, menü ve meta metinleri
     ├── styles/
     │   ├── tokens.css               # KKK renk, boşluk, radius, tipografi tokenları
     │   └── global.css               # @theme tanımları, font importları, temel stiller (.rtob-container vb.)
@@ -80,7 +80,8 @@ Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalı
         ├── yonetim.astro            # /yonetim
         ├── veriler.astro            # /veriler
         ├── iletisim.astro           # /iletisim
-        └── rehberler/
+        ├── ru/                      # Rusça sayfalar (/ru, /ru/biz-kimiz, /ru/kurallar, /ru/yonetim, /ru/veriler, /ru/iletisim)
+        └── rehberler/               # Yalnızca Türkçe (i18n gerekmez)
             ├── index.astro          # /rehberler — Tüm rehberler grid sayfası
             ├── moskova.astro        # /rehberler/moskova
             ├── st-petersburg.astro  # /rehberler/st-petersburg

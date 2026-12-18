@@ -1,0 +1,701 @@
+﻿---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const tocItems = [
+  { id: 'turkiyeden-ayrilmadan-once', label: 'Türkiye’den Ayrılmadan Önce' },
+  { id: 'havalimanina-ilk-gelis', label: 'Havalimanına İlk Geliş' },
+  { id: 'sehir-cografyasi-ve-ulasim', label: 'Şehir Coğrafyası ve Toplu Taşıma' },
+  { id: 'moskovadan-trenle-gelis', label: 'Alternatif Geliş: Moskova’dan Trenle' },
+  { id: 'universite-lokasyon-ve-krokiler', label: 'Üniversitelerin Lokasyon ve Kroki Bilgileri' },
+  { id: 'universiteye-varis', label: 'Üniversiteye Varış ve İlk İşlemler' },
+];
+---
+
+<BaseLayout lang="ru"
+  title="Nijniy Novgorod Rehberi — RTÖB"
+  description="Nijniy Novgorod’a yeni gelecek bursiyerler için Türkiye’den ayrılış, Strigino havalimanı, migrasyon kartı, şehir içi ulaşım ve üniversite kayıt rehberi."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href="/" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href="/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">Nijniy Novgorod Rehberi</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">Nijniy Novgorod · 2026</span>
+          <span class="text-sm text-[var(--color-text-muted)]">Hazırlayan: Abdullah Demil ve Oğuzhan Er</span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          Nijniy Novgorod’a Yeni Gelecek Bursiyerler İçin Rehber
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Eğitim hayatınızı yaşayacağınız şehre hepiniz hoş geldiniz. Bu rehberde sizin
+          Türkiye’den ilk ayrılışınıza ve Nijniy Novgorod’a ilk varışınıza ışık tutacağız.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-12">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">İçindekiler</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- 1. Türkiye'den ayrılmadan önce -->
+        <article id="turkiyeden-ayrilmadan-once" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Türkiye’den ayrılmadan önce</h2>
+          </div>
+
+          <ul class="space-y-6 text-[var(--color-text)]">
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>İletişim ve SIM kart:</strong> Siz ve aileniz, Nijniy Novgorod’a ilk indiğiniz anda
+                ne internetinizin ne de SIM kartınızın aktif olmayacağını bilmelisiniz. E-SIM
+                servisleri ve Türk operatörlerin yurt dışı paketleri Rusya’da stabil çalışmıyorlar.
+                Yalnızca aileniz sizi Türk SIM kartı üzerinden arayabilir, bu da iki taraf için de
+                dolgun telefon faturalarıyla sonuçlanır.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Nakit RUBLE bulundurun:</strong> Yanınızda mutlaka nakit RUBLE bulundurun.
+                Başka bir para biriminden rubleye çevirmek ilk günlerde gereksiz bir yük olacaktır.
+                Nijniy Novgorod’a ilk indiğinizde SIM kart almak, banka kartı işlemleri ve abonman
+                yüklemek gibi birçok işlem için rubleye ihtiyacınız olacak. Bu işlemlerde dolar,
+                euro veya Türk lirası kullanamazsınız.
+              </p>
+              <p class="leading-relaxed">
+                Ayrıca paranızın tamamını 5000₽ banknot olarak getirmeyin. Metro kartı ve abonman
+                işlemlerinde kullanılan metro bankomatları 5000₽ banknot kabul etmiyor. Bu nedenle
+                paranızın bir kısmını 100₽, 500₽, 1000₽ ve 2000₽ gibi daha küçük banknotlar halinde
+                bulundurmanız faydalı olacaktır.
+              </p>
+              <p class="leading-relaxed">
+                İlk geldiğiniz günlerde henüz bir banka hesabınız olmayabilir. Ayrıca registratsiya
+                (ikamet kaydı belgesi) okul veya yurt tarafından henüz verilmemiş olabileceğinden,
+                Ziraat Bankası üzerinden de para çekemeyebilirsiniz. Bu nedenle ilk günlerinizi
+                bankadan para çekebileceğinizi varsayarak planlamayın.
+              </p>
+              <p class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm text-[var(--color-text-muted)]">
+                (Temiz, yırtık ve leke olmayan dolar/euro getirerek şehir içerisindeki ofislerden
+                dolar/ruble değişimi yapmanız da mümkündür. Ancak banknotlar güncel, temiz ve
+                lekesiz olmalıdır. Dikkat ediniz.)
+              </p>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3">
+                <p class="font-medium text-[var(--color-navy)]">
+                  Aşağıdaki ücretler 2026 yılı için yaklaşık değerlerdir ve kurum, dönem ve hizmet
+                  sağlayıcısına göre değişebilir. Her ihtimale karşı, başlangıçta elinizde yeterli
+                  miktarda nakit bulunmasını öneriyoruz. Örneğin:
+                </p>
+                <ul class="list-disc space-y-1.5 pl-5 text-sm sm:text-base">
+                  <li>Havalimanı ve ilk ulaşım/alışveriş ihtiyaçları için yaklaşık 8.000₽</li>
+                  <li>Yıllık sağlık sigortası için yaklaşık 5.000–12.000₽</li>
+                  <li>
+                    Yurdun talep etmesi ihtimaline karşı 12 aylık yurt ücreti (okuldan okula ve
+                    yurttan yurda değişmekle birlikte yaklaşık 12.000–55.000₽)
+                  </li>
+                  <li>Çeşitli evrak ve resmî işlemlerin harçları için yaklaşık 8.000₽</li>
+                  <li>
+                    Bunlara ek olarak, ilk 4 haftalık kişisel harcamalarınızı karşılayacak kadar
+                    nakit getirmeniz güvenli olacaktır.
+                  </li>
+                </ul>
+                <p class="font-medium text-[var(--color-navy)]">
+                  Özetle: İlk günlerde banka hesabınıza veya kartınıza erişememe ihtimalinizi göz
+                  önünde bulundurun ve Rusya’ya geldiğinizde sizi birkaç hafta rahatça idare edecek
+                  miktarda nakit ruble bulundurun.
+                </p>
+              </div>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Evraklar ve apostil:</strong> Evraklarınızın tamam olduğuna emin olun.
+                Diploma, transkript gibi belgelerinizi mutlaka ama mutlaka apostilli olarak
+                Rusya’ya getirin. Rusya’ya geldiğinizde üniversiteniz çeviriyi beğenmeyebilir,
+                noterin Türk noteri olmasını kabul etmeyebilir ve sizden Rusya’daki Rus bir noterde
+                evraklarınızı tekrardan çevirtmenizi isteyebilirler. Gördüğünüz gibi noterin ve
+                çevirinin telafisi Rusya’da da yapılabiliyor.
+              </p>
+              <p class="leading-relaxed">
+                Ancak apostilin telafisi asla yapılamaz, okul da çeviriye ve notere gösterdiği
+                toleransı apostilsizliğe göstermez. Türkiye’ye dönmeniz, eğer Rusya’ya ilk girişini
+                yaptığınız o 90 günlük vizeyi uzattırmadıysanız da tekrardan telex / davetiye
+                beklemeniz gerekir. Rusya’ya gelmeden önce diploma ve transkriptinize apostil
+                yaptırdığınızdan emin olun.
+              </p>
+              <p class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm text-[var(--color-text-muted)]">
+                <strong>NOT:</strong> Türkiye’den ayrılmadan önce aile bireyleriniz ya da
+                güvendiğiniz bir kişiye noter aracılığı ile vekalet bırakabilirsiniz. Bu, sizin
+                Rusya’dayken olası evrak (banka, büyükelçilik, üniversite vs.) sorunlarında
+                Türkiye’ye dönmenize gerek kalmadan sorunun önüne geçmenizi sağlayabilir.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+              <p class="leading-relaxed">
+                <strong>Telefonunuza gelmeden önce mutlaka gerekli uygulamaları indirin:</strong>
+              </p>
+              <ul class="space-y-3 text-sm sm:text-base">
+                <li>
+                  <strong>Yandex Maps:</strong> Yandex Maps’i indirdikten sonra mutlaka çevrimdışı
+                  haritalardan Nijniy Novgorod şehrinin çevrimdışı haritasını indirin. Novgorod
+                  Oblastı ve diğer Oblastlar farklı bölgelerdedir, eğer emin olamazsanız tüm
+                  bölgelerin çevrimdışı haritasını birlikte indirebilirsiniz.
+                </li>
+                <li>
+                  <strong>VK:</strong> Rusya’ya ilk geldiğinizde hemen bir Sanal Özel Ağ edinmeniz
+                  veya satın almanız mümkün olmayabilir. Bu süreçte, sizi merak eden ailenizle
+                  iletişiminizin kopmaması için hem siz hem de aileniz birer VK hesabı açabilir ve
+                  Sanal Özel Ağ gerektirmeyen VK Messenger’ı kullanabilirsiniz.
+                </li>
+                <li>
+                  <strong>Yandex GO:</strong> Yandex GO, çok işlevli bir süper uygulamadır. Taksi
+                  çağırmak, yemek sipariş etmek, scooter kiralamak ve kargo için kurye çağırmak,
+                  uygulamanın sunduğu özelliklerden yalnızca birkaçıdır. Şehir içinde taksi çağırmak
+                  istediğinizde, her zaman bu uygulamayı kullanacaksınız.
+                </li>
+                <li>
+                  <strong>Госуслуги (Gosuslugi):</strong> Bu uygulama Rusya’daki e-Devlet’tir.
+                  Rusya’ya geldiğinizde yapacağınız çeşitli resmî işlemlerde Госуслуги’ye
+                  ihtiyacınız olabilir. Bu nedenle daha yolunuz düşmeden, eliniz boşken uygulamayı
+                  indirip telefonunuzda hazır bulundurmanız iyi olacaktır. Uygulamayı indirdikten
+                  sonra hemen giriş yapmanıza gerek yok; ihtiyaç duyduğunuzda kullanabilirsiniz.
+                </li>
+                <li>
+                  <strong>Yandex Translate ve Google Translate:</strong> İlk geldiğiniz anlarda
+                  internetiniz olmayabilir. Pasaport memuru ile iletişim kurmanız gerekebilir.
+                  Karşınızdaki kişi İngilizce bilmiyor olabilir. Bu gibi durumlarda tek dayanağınız
+                  indirmiş olduğunuz çevrimdışı çeviridir. Bu iki çeviri uygulamasını da yükledikten
+                  sonra, ek olarak çevrimdışı sözlüklerini de indirdiğinizden ve uygulamanın
+                  çevrimdışıyken de çalıştığından emin olun.
+                </li>
+                <li>
+                  <strong>Sanal Özel Ağ (VPN) uygulamaları:</strong> Telefonunuzun uygulama
+                  mağazasına girin, bulabildiğiniz kadarını indirin. 5–10 tane, telefondaki boş
+                  depolama ne kadar izin veriyorsa hepsini deneyin. Rusya’ya geldiğinizde çevrenizden
+                  görerek özellikle Rusya için hazırlanmış Sanal Özel Ağ’lardan abonelik satın
+                  alabilirsiniz, ancak ilk günlerinizi konforlu geçirmek adına olabildiğince farklı
+                  ücretsiz uygulama indirin, çünkü bazıları çalışmayabilir.
+                </li>
+              </ul>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Sağlık ve ilaçlar:</strong> Eğer sürekli tekrar eden bir rahatsızlığınız
+                varsa, bu duruma dair ıslak imzalı bir belgeyi Türkiye’de çevirtip Rusya’da yanınızda
+                bulundurmanızda fayda var. Rusya’da eczaneler çok gelişmiştir ve hemen hepsi 24 saat
+                açıktır. Yine de kendi kullandığınız ilaçların muadillerini keşfedene kadar; ağrı
+                kesici, krem ve merhemlerinizi Türkiye’den getirmeniz işinizi kolaylaştırır. Nitekim
+                yurt dışında yaşayan her Türk’ün odasında gizli bir ilaç zulası mutlaka olur.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Dijital evrak yedeği:</strong> Pasaportunuz, pasaport çeviriniz, vizeniz,
+                diplomanız, transkriptiniz ve bunların çevirileri ve diğer bütün envaı çeşit önemli
+                evrakların taramasını, dijital ortamlarda mutlaka muhafaza edin. WhatsApp üzerinden
+                bir sohbete gönderin, Telegram’da kayıtlı mesajlar sohbetine gönderin ve kendinize
+                e-posta eki olarak Gmail üzerinden gönderin. Tek bir dijital depoda tüm
+                evraklarınızı muhafaza etmek yerine birden fazla platform aracılığıyla kendinizi
+                garanti altına alın.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Okul lokasyonu ve çıkışlar:</strong> Okulunuzun lokasyonunu harita üzerinde
+                iyice öğrenin. İndirdiğiniz Yandex Maps ve benzeri uygulamalarından geliş yolunuzu
+                öğrenin, ezberleyin. En azından varmak istediğiniz metro durağının adını ve en
+                önemlisi kaçıncı çıkıştan çıkmanız gerektiğini öğrenin. Çoğu zaman sorun olmaz ama
+                artık yabancı bir ülkedesiniz ve bu çıkışlar sizi çok farklı yerlerden çıkartıp
+                yönünüzü şaşırtabilir.
+              </p>
+            </li>
+
+            <li class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+              <p class="leading-relaxed">
+                <strong>Yurt Dışı Çıkış Harcı:</strong> Uçuşunuzdan önce, Yurt Dışı Çıkış Harcı’nı
+                (1250 TL) ödemeyi unutmayın.
+              </p>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Havalimanına İlk Geliş -->
+        <article id="havalimanina-ilk-gelis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Havalimanına İlk Geliş</h2>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-05-01.jpg"
+              alt="Nijniy Novgorod V. P. Çkalov (Strigino) Uluslararası Havalimanı terminal binası"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              <strong>В. П. Чкалов (Strigino Uluslararası Havalimanı) / GOJ</strong>’a iniş
+              yapacaksınız. Uçaktan inmeniz sonrasını bütün süreci simüle edeceğiz.
+            </p>
+            <p class="leading-relaxed">
+              Uçaktan ilk indiğinizde bir koridora çıkacaksınız. Bu uzun koridor pasaport
+              kontrolüne gidiyor. Acele etmemenizi ve hızlı yürüyerek diğer insanları geçmeye
+              çalışmamanızı tavsiye ederim. Çünkü Havalimanı küçük olduğundan pasaport sırasında
+              büyük kalabalıklar çoğu zaman olmayacaktır. Sınır memuru pasaportunuzu istediğinde
+              pasaportu verirken öğrenci olduğunuzu belirtmeyi unutmayın. Eğer Rusçanız yoksa,
+              basitçe <strong>“Ya novıy student”</strong> diyebilirsiniz. Ayrıca, eğer iki isme
+              sahipseniz (Oğuz Kaan gibi, Kürşat Alparslan gibi), memur pasaportunuza göz atarken
+              mutlaka <strong>“U minya dva imeni. Otçestva nyet.”</strong> deyin. Ardından sizden
+              yüz taraması ve parmak izi alacaklar.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border-l-4 border-[var(--color-crimson)] bg-[var(--color-crimson-soft)] p-6 space-y-4">
+            <p class="font-semibold text-[var(--color-crimson)]">
+              !!! Dikkat: Migrasyon Kartı Kontrolü
+            </p>
+            <p class="leading-relaxed text-[var(--color-text)]">
+              Ardından pasaportunuzun arasına küçük bir kâğıt sıkıştırıp geri verip sizi içeriye
+              buyur edecekler. Burada bekleyin, hemen geçmeyin. Pasaportun içerisine konan kâğıt
+              <strong>Migrasyon Kartı (миграционная карта)</strong>’dır. Bu kart üzerinde
+              <strong>“Учёба / Education”</strong> yani eğitimin işaretlendiğinden, altının
+              çizildiğinden emin olun. Turizm veya eğitimden başka bir seçenek işaretlenmişse,
+              turnikeyi geçmeden önce itiraz edin ve bu yanlışın düzeltilmesini isteyin. Rusçanız
+              yoksa <strong>“Nyet, nipravilna. Ya student. Uçyoba.”</strong> diyebilirsiniz. Bu
+              kısmın hatalı olması durumunda kayıt, ikamet kaydı, vize uzatma ve diğer göç
+              işlemlerinde ciddi sorunlara yol açacaktır.
+            </p>
+            <p class="leading-relaxed text-[var(--color-text)]">
+              Migrasyon Kartı alınırken karşılaşılan bir başka önemli hata, iki isimli kişilerin
+              ikinci isimlerinin <strong>Отчество</strong> yani baba adı kısmına yazılmasıdır. Bu
+              ilerleyen zamanda bütün evrak süreçlerinizi alt üst eder, sonradan değiştirilmesi de
+              en az hatalı ziyaret sebebi işaretlenmesi kadar zordur.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Migrasyon kartı, Rusya’da alacağınız en önemli belgedir. Asla ama asla kaybedilmemesi
+              gerekir. Pasaportunuzun sayfaları arasında katlayarak muhafaza edebilirsiniz. Ülkeden
+              çıkarken bu migrasyon kartını pasaport kontrolünde teslim edeceksiniz. Eğer teslim
+              edemezseniz cezai yaptırımla karşılaşırsınız.
+            </p>
+            <p class="leading-relaxed">
+              Aşağıda bir migrasyon kartı örneği var. Gözlerinizin kart üzerinde araması gereken
+              yerleri kırmızı ok ile belirttim.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-07-01.jpg"
+              alt="Migrasyon kartı örneği; baba adı (Отчество) ve eğitim amacı (Учёба/Education) alanları kırmızı okla işaretli"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Migrasyon kartınızı ve pasaportunuzu geri alıp, turnikeye buyur edildikten sonra
+              bagaj teslim alma yerine geleceksiniz. Burada bagajlar sırayla bant üzerinde dönmeye
+              başlar; bagajlar sürekli olarak dönüş halinde oldukları için, kendi bagajınızı
+              kaçırsanız bile tekrardan önünüze tur atıp gelecek. Bagajlarınızın gelmesi uzun
+              sürebilir, bu noktada sabretmek ve telaş etmemek gerekir.
+            </p>
+            <p class="leading-relaxed">
+              Valizlerinizi aldıktan sonra kısa bir koridordan geçerek gelen yolcu katına
+              ulaşacaksınız. Çıkışta birden fazla koridor görürseniz kafa karışıklığı yaşamayın;
+              zaman zaman biri kapalı olsa da ikisi de aynı yere çıkar. Küçük ama önemli bir detay:
+              Rusya’da kat düzeni Türkiye’deki gibi 0’dan değil 1’den başlar. Dolayısıyla adım
+              attığınız bu gelen yolcu katı 1. kat olacaktır.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-08-01.jpg"
+              alt="Strigino Havalimanı gelen yolcu salonu ve yönlendirme tabelaları"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Telefon hattınız olmadığından Türkiye’de kullandığınız SIM kart muhtemelen burada
+              çalışmayacaktır. Dolayısıyla burada yasaklanmış uygulamaları kullanamazsınız. Önceden
+              indirdiğiniz Sanal Özel Ağları telefonunuzda aktif edip çalışan bir tanesini denk
+              getirmeyi denemelisiniz. Ancak en azından Yandex Metro, VK gibi hayati uygulamalar
+              SÖA olmadan çalışacak.
+            </p>
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-2">
+              <p class="font-semibold text-[var(--color-crimson)]">
+                !!! Okula ve yurda kaydolduktan sonra, en acil işlerinizden biri SIM kart olacaktır.
+              </p>
+              <p class="leading-relaxed">
+                <strong>SNILS sizin için oldukça önemlidir.</strong> Banka hesabı açmak, gerçek bir
+                SIM kart çıkartmak gibi süreçlerde gerekebilecek bir evraktır. SNILS, Rusya’daki
+                bireysel sigorta hesabı numaranızdır. INN (ИНН) ise vergi kimlik numarasıdır. SNILS;
+                çeşitli resmî işlemlerde, dijital hizmetlerde ve yabancılara yönelik güncel SIM kart
+                işlemlerinde ihtiyaç duyulabilen temel belgelerden biridir. Gosuslugi ise Rusya’da
+                kullanacağınız e-Devlet portalıdır. Unutmayın.
+              </p>
+            </div>
+            <p class="leading-relaxed">
+              Havalimanı çıkışında bekleyen taksileri kullanabilirsiniz. Bu taksiler size olması
+              gerekenden yüksek fiyat verir. Yandex GO üzerinden taksi çağıramazsanız, size
+              dokunmayacak bir miktarda ücrete anlaşıp bu taksileri de kullanabilirsiniz.
+              Şoförlerin bazıları Türkçe bildikleri için, pazarlık yapma şansınız olacaktır.
+            </p>
+            <p class="leading-relaxed">
+              İdeal taksi ücreti havalimanından şehir merkezi ve üniversitenize maksimum
+              <strong>1500–2000 ruble</strong> olacaktır. Fazla fiyat veren olursa kibarca
+              reddedip başka bir taksi bulmanızı tavsiye ederiz. (Taksi kullanımında saat, hava
+              durumu ve şehir yoğunluğu baz alınarak ücret maksimum şekilde yazılmıştır. Değişiklik
+              gösterebilir.)
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-10-01.jpg"
+              alt="Nijniy Novgorod haritasında GOJ havalimanı ve üniversitelerin konumları"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-10-02.jpg"
+              alt="Havalimanı ile Ploşçad Minina arasında çalışan A-50 numaralı otobüs"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <!-- 3. Şehir Coğrafyası ve Toplu Taşıma -->
+        <article id="sehir-cografyasi-ve-ulasim" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Şehir Coğrafyası ve Toplu Taşıma</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+            <p class="leading-relaxed">
+              Nijniy Novgorod, genel olarak iki yakadan oluşan ve bu yakaların köprülerle birbirine
+              bağlandığı bir şehirdir. Lobaçevski Üniversitesi ve Devlet Dil Bilimleri Üniversitesi
+              başta olmak üzere birçok üniversite, havalimanından geliş yönüne göre şehrin “yukarı
+              yaka” olarak ifade edebileceğimiz bölümünde bulunmaktadır. Şehrin coğrafyasını
+              anlamanızı kolaylaştıracak en önemli detaylardan biri ise Oka ve Volga nehirleridir.
+              Bu iki büyük nehir Nijniy Novgorod’da birleşmektedir. Şehir içi ulaşımda otobüs,
+              tramvay, metro ve banliyö trenleri yaygın olarak kullanılmaktadır.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-11-01.jpg"
+              alt="Nijniy Novgorod metro istasyonları ve şehir içi ulaşım ağı haritası"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Metro kullanacaksanız <strong>Парк Культуры (Park Kultury Metro)</strong> istasyonuna
+              gitmeniz gerekecektir. Söz konusu otobüs 50 numaralı otobüstür. Şemaların gösterdiği
+              aktarmaları yaparken, gözünüz hep gideceğiniz hattın tabelalarında olsun. Son durağa
+              geldiğinizde, yeryüzüne çıkarken de hangi çıkışa nereden ulaşılacağını size bu
+              tabelalar gösterecek. Ancak yine de belirtmekte fayda var: İlk kez geldiğiniz bir
+              şehir için bu karışıklıklarla uğraşmamak adına taksi sizin için çok daha konforlu ve
+              basit olacaktır.
+            </p>
+            <p class="leading-relaxed">
+              Ayrıca Nijniy Novgorod’a Moskova üzerinden aktarma ile de ulaşabilirsiniz. Bu durumda
+              ise genellikle tren yolculuğu tercih edilmektedir. Moskova’dan Nijniy Novgorod’a
+              trenle gelmeniz sonrasında ise izleyeceğiniz lokasyon bilgileri aşağıdaki gibidir:
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Alternatif Geliş: Moskova'dan Trenle -->
+        <article id="moskovadan-trenle-gelis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Alternatif Geliş: Moskova’dan Trenle Nijniy Novgorod’a</h2>
+            <p class="mt-1 text-sm font-medium text-[var(--color-text-muted)]">
+              Ulaşım: Moskova’dan Trenle Nijniy Novgorod’a İlk Geliş
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Moskova’dan Nijniy Novgorod’a trenle geliyorsanız yolculuğunuz büyük ihtimalle
+              <strong>Nijniy Novgorod-Moskovskiy Tren Garı’nda (Нижний Новгород-Московский)</strong>
+              sona erecektir. Gar, şehrin önemli ulaşım merkezlerinden biridir ve metro, otobüs ve
+              diğer toplu taşıma araçlarına kolayca ulaşabileceğiniz bir noktada bulunmaktadır.
+            </p>
+            <p class="leading-relaxed">
+              Moskova’dan trenle geldiğinizde en büyük avantaj, Nijniy Novgorod-Moskovskiy Garı’nın
+              doğrudan şehir içi ulaşım ağının içinde olması. Garın resmî adresi
+              <strong>Ploshchad Revolyutsii 2</strong> ve hemen yanında
+              <strong>Московская (Moskovskaya)</strong> metro istasyonu bulunuyor.
+            </p>
+            <p class="leading-relaxed">
+              Trenden indikten sonra <strong>“Выход в город” (Şehre Çıkış)</strong> tabelalarını
+              takip ederek perondan gar binasına ve ardından dışarı çıkabilirsiniz. Çok fazla
+              valiziniz varsa acele etmemenizi tavsiye ederiz. Gar içerisinde bekleme alanları,
+              kafeler, ATM’ler ve bagaj muhafaza hizmeti bulunmaktadır.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-13-01.jpg"
+              alt="Nijniy Novgorod-Moskovskiy Tren Garı dış görünümü"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Gar binasından dışarı çıktığınızda Revolyutsii Meydanı (Площадь Революции) tarafında
+              olacaksınız. Buradaki en önemli nokta Московская (Moskovskaya) metro istasyonudur. Bu
+              nedenle ilk kez gelen bir öğrencinin aklında tutması gereken en önemli iki Rusça kelime:
+            </p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <p class="font-bold text-[var(--color-navy)]">Московский вокзал</p>
+                <p class="text-sm text-[var(--color-text-muted)]">Moskovskiy Tren Garı</p>
+              </div>
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+                <p class="font-bold text-[var(--color-navy)]">Московская</p>
+                <p class="text-sm text-[var(--color-text-muted)]">Moskovskaya Metro İstasyonu</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <h3 class="text-xl font-bold text-[var(--color-navy)]">1- Lobaçevski Üniversitesi’ne Gidiş</h3>
+            <p class="leading-relaxed">
+              Burada özellikle yeni gelen öğrencilere şunu tavsiye ediyoruz: Elinizde büyük
+              valizler varsa ilk gün bu aktarmalarla uğraşmak yerine tren garından doğrudan taksi
+              kullanmanız çok daha rahat olacaktır. Lobaçevski ana kampüsü gara konum olarak çok
+              uzak değildir; ana kampüs <strong>Prospekt Gagarina 23</strong>’tedir.
+            </p>
+            <p class="text-sm font-medium text-[var(--color-text-muted)]">
+              Gar’dan Üniversiteye gidiş aşağıda tarif edilmiştir:
+            </p>
+
+            <div class="flex flex-col items-center gap-2 rounded-xl bg-[var(--color-surface)] p-5 text-center text-sm font-semibold text-[var(--color-navy)]">
+              <span>MOSKOVSKİY GAR</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>MOSKOVSKAYA</span>
+              <span class="text-xs font-normal text-[var(--color-text-muted)]">Metro</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>GORKOVSKAYA</span>
+              <span class="text-xs font-normal text-[var(--color-text-muted)]">Otobüs / toplu taşıma</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>PROSPEKT GAGARINA</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>УНИВЕРСИТЕТ</span>
+              <span class="text-xs font-normal text-[var(--color-text-muted)]">Yürüme</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span class="text-[var(--color-crimson)]">LOBAÇEVSKİ ÜNİVERSİTESİ — GAGARINA 23</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <h3 class="text-xl font-bold text-[var(--color-navy)]">2- Dil Bilimleri Üniversitesi’ne Gidiş</h3>
+            <p class="leading-relaxed">
+              Dil Bilimleri Üniversitesi, Lobaçevski ana kampüsüne kıyasla şehrin tarihî merkezine
+              daha yakın konumdadır.
+            </p>
+
+            <div class="flex flex-col items-center gap-2 rounded-xl bg-[var(--color-surface)] p-5 text-center text-sm font-semibold text-[var(--color-navy)]">
+              <span>MOSKOVSKİY TREN GARI</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>MOSKOVSKAYA METRO DURAĞI</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>GORKOVSKAYA DURAĞI</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span>ТЕХНИЧЕСКИЙ УНИВЕРСИТЕТ OTOBÜS DURAĞI</span>
+              <span class="text-xs font-normal text-[var(--color-text-muted)]">yaklaşık 2–5 dk.</span>
+              <span aria-hidden="true" class="text-[var(--color-crimson)]">↓</span>
+              <span class="text-[var(--color-crimson)]">DEVLET DİL BİLİMLERİ ÜNİVERSİTESİ — Minina 31A</span>
+            </div>
+
+            <p class="leading-relaxed">
+              Minina 31A için <strong>Технический университет (Teknik Üniversite)</strong> durağına
+              yaklaşık yürüme mesafesindedir. Elinizde büyük valizler varsa ilk gün bu aktarmalarla
+              uğraşmak yerine tren garından doğrudan taksi kullanmanız çok daha rahat olacaktır.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-16-01.jpg"
+              alt="Nijniy Novgorod metro hatları (M1 ve M2) ile NTsD1 banliyö hattı şeması"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <!-- 5. Üniversitelerin Lokasyon ve Kroki Bilgileri -->
+        <article id="universite-lokasyon-ve-krokiler" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Üniversitelerin Lokasyon ve Kroki Bilgileri</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+            <p class="leading-relaxed">
+              Üniversitelerin lokasyon ve kroki bilgileri aşağıda paylaşılmıştır. Kontrol
+              edebilirsiniz.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <h3 class="text-xl font-bold text-[var(--color-navy)]">1- LOBAÇEVSKİ ÜNİVERSİTESİ</h3>
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm space-y-1">
+              <p><strong>Adres:</strong> Prospekt Gagarina 23</p>
+              <p><strong>Otobüs Durağı:</strong> Университет им. Лобачевского</p>
+            </div>
+            <p class="leading-relaxed">
+              Yeni gelen yabancı öğrenci açısından <strong>2. bina</strong> özellikle önemli:
+              Uluslararası Öğrenci Destek Birimi 2. bina, <strong>oda 303</strong>; vize ve göç
+              işlemleri <strong>oda 305</strong>; yabancı öğrenci kabul/akademik destek ise
+              <strong>oda 306</strong>’da bulunuyor.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-17-01.jpg"
+              alt="Lobaçevski Üniversitesi (NNGU) Prospekt Gagarina kampüs krokisi ve bina numaraları"
+              class="w-full h-auto object-contain"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <h3 class="text-xl font-bold text-[var(--color-navy)]">2- DEVLET DİL BİLİM ÜNİVERSİTESİ</h3>
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-sm space-y-1">
+              <p><strong>Adres:</strong> Minina Caddesi 31A</p>
+              <p><strong>En yakın durak:</strong> Технический университет</p>
+            </div>
+            <p class="leading-relaxed">
+              LUNN, şehrin yukarı yakasında, Kremlin–Minin Meydanı tarafından Sennaya yönüne uzanan
+              Minina Caddesi üzerinde bulunuyor.
+            </p>
+            <p class="leading-relaxed">
+              Resmî üniversite bilgilerinden özellikle <strong>3. binanın (корпус 3)</strong> yabancı
+              öğrenciler için önemli olduğunu biliyoruz. Üniversite, uluslararası öğrencilerin
+              geldikten sonra 3. bina, <strong>3113–3114</strong> numaralı ofislere başvurmasını
+              söylüyor. Uluslararası öğrenci ofisi 31A’da bulunmaktadır. Eğer öğrenciler direkt
+              oraya gelirse ilgili ofisleri bulmaları daha kolay olacaktır.
+            </p>
+            <p class="leading-relaxed">
+              Resmî kayıtlara göre üç temel eğitim binası var: 1. bina Minina 31A, 2. bina Bolshaya
+              Pecherskaya 34A, 3. bina Minina 33A. Ancak ana konum <strong>Minina Caddesi 31A</strong>.
+            </p>
+          </div>
+
+          <figure class="overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white">
+            <img
+              src="/images/guides/nijniy-novgorod/sayfa-18-01.jpg"
+              alt="Nijniy Novgorod Devlet Dil Bilimleri Üniversitesi (LUNN) giriş binası"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </figure>
+        </article>
+
+        <!-- 6. Üniversiteye Varış ve İlk İşlemler -->
+        <article id="universiteye-varis" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Üniversiteye Varış ve İlk İşlemler</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Üniversiteye vardığınızda, yapmanız gerekenleri üniversitenin yönlendirmesiyle
+              yapacaksınız. Hemen yurda yerleştirip sonradan sağlık testi yapmanızı isteyebilir veya
+              yurda yerleştirmeden önce bir gün içerisinde size sağlık testi yaptırıp öyle yurda
+              kabul edebilir veya bambaşka prosedürler uygulayabilirler. Bu noktada tek bilgi
+              kaynağınız üniversitenizin yönlendirmeleri.
+            </p>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-3">
+              <p class="font-semibold text-[var(--color-navy)]">
+                Tüm bu evrak işleriniz bittiğinde elde etmiş olacağınız temel belgeler:
+              </p>
+              <ul class="list-disc space-y-1.5 pl-5">
+                <li>SNILS</li>
+                <li>Registratsiya (ikamet kaydı kâğıdı)</li>
+                <li>SIM kart ve telefon numarası</li>
+                <li>En az bir banka hesabı</li>
+                <li>Bir yıllık sağlık sigortası</li>
+                <li>Migrasyon kartı</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6 space-y-4">
+            <p class="leading-relaxed">
+              Hepinize başta Nijniy Novgorod’a ve Rusya’ya hoş geldiniz diyorum. Umarım bu rehber
+              ilk gününüzde yolunuzu aydınlatır, bir şeyleri sizin için daha kolay kılar. Bir
+              sorunuz olduğunda RTÖB’e, okul temsilcinize ve şehir temsilcinize yazmaktan çekinmeyin.
+            </p>
+            <p class="font-semibold text-[var(--color-navy)]">
+              Hepinize yeni eğitim öğretim yılınız ve yeni hayatınız hayırlı olsun.
+            </p>
+            <p class="text-sm text-[var(--color-text-muted)]">
+              Hazırlayan: Abdullah Demil ve Oğuzhan Er
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
