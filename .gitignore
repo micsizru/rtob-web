@@ -19,6 +19,9 @@ dist/
 *.xls
 data-raw/
 
+# Team profile photos (local only, not published)
+public/images/team/
+
 # Logs
 *.log
 npm-debug.log*
