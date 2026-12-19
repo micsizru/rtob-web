@@ -10,8 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
     <div class="rtob-container">
       <div class="max-w-3xl">
-        <span class="rtob-pill rtob-pill-crimson">Topluluk Ağına Katıl</span>
-        <h1 class="mt-4">Aramıza Katıl ve İletişime Geç</h1>
+        <h1>Aramıza Katıl ve İletişime Geç</h1>
         <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
           <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong> topluluk ağına katılmak veya şehir ve
           üniversite temsilciliklerimizle iletişime geçmek için aşağıdaki 2 adımlı katılım akışını
@@ -57,8 +56,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               href="https://chat.whatsapp.com/JKiUGmKT7xi7QhEgZzqqHD"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex w-full items-center justify-center rounded-full bg-[var(--color-navy)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)] sm:w-auto"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-navy)] px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)] sm:w-auto"
             >
+              <svg
+                class="h-5 w-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.78 14.01c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.37Z" />
+              </svg>
               WhatsApp Grubuna Katıl
             </a>
           </div>
@@ -113,18 +120,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
         <!-- LinkedIn -->
-        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6 sm:p-8">
           <div>
-            <span class="rtob-pill rtob-pill-navy">Profesyonel Ağ</span>
-            <h3 class="mt-4 text-xl">LinkedIn</h3>
-            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+            <h3 class="flex items-center gap-3 text-2xl">
+              <svg
+                class="h-6 w-6 shrink-0 text-[var(--color-navy)]"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+              LinkedIn
+            </h3>
+            <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
               Akademik duyurular, mezun ağı, staj ve kariyer paylaşımları için resmi sayfamız.
             </p>
           </div>
-          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
             <a
               href="https://www.linkedin.com/company/rusya-turk-ogrenci-birligi" target="_blank" rel="noopener noreferrer"
-              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+              class="font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] hover:underline"
             >
               Rusya Türk Öğrenci Birliği
             </a>
@@ -132,20 +148,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </article>
 
         <!-- Instagram -->
-        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6">
+        <article class="flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-white p-6 sm:p-8">
           <div>
-            <span class="rtob-pill rtob-pill-crimson">Sosyal Medya</span>
-            <h3 class="mt-4 text-xl">Instagram</h3>
-            <p class="mt-2 text-sm text-[var(--color-text-muted)]">
+            <h3 class="flex items-center gap-3 text-2xl">
+              <svg
+                class="h-6 w-6 shrink-0 text-[var(--color-crimson)]"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+              </svg>
+              Instagram
+            </h3>
+            <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
               Etkinlik duyuruları, öğrenci rehberleri ve topluluk paylaşımları.
             </p>
           </div>
-          <div class="mt-5 border-t border-[var(--color-border)] pt-4">
+          <div class="mt-6 border-t border-[var(--color-border)] pt-5">
             <a
               href="https://www.instagram.com/rusya_ogrenciler/"
               target="_blank"
               rel="noopener noreferrer"
-              class="font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] hover:underline"
+              class="font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] hover:underline"
             >
               @rusya_ogrenciler
             </a>
