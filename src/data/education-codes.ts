@@ -98,12 +98,12 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Yer Bilimleri',
     summary: 'Jeoloji, coğrafya, CBS (kartografya), meteoroloji ve çevre-ekoloji yönetimi programları.',
     programs: [
-      { code: '05.03.01', ru: 'Геология', tr: 'Jeoloji', level: 'Lisans (03)', note: 'TR: Jeoloji Mühendisliği' },
-      { code: '05.03.02', ru: 'География', tr: 'Coğrafya', level: 'Lisans (03)' },
-      { code: '05.03.03', ru: 'Картография и геоинформатика', tr: 'Kartografya ve Coğrafi Bilgi Sistemleri', level: 'Lisans (03)' },
-      { code: '05.03.04', ru: 'Гидрометеорология', tr: 'Hidrometeoroloji', level: 'Lisans (03)' },
-      { code: '05.03.05', ru: 'Прикладная гидрометеорология', tr: 'Uygulamalı Hidrometeoroloji', level: 'Lisans (03)' },
-      { code: '05.03.06', ru: 'Экология и природопользование', tr: 'Ekoloji ve Doğal Kaynak Yönetimi', level: 'Lisans (03)', note: 'TR: Çevre Bilimleri' },
+      { code: '05.03.01', ru: 'Геология', tr: 'Jeoloji', level: 'Lisans (03)', note: 'Yer kabuğunun yapısı, mineraller, yeraltı suları ve maden/petrol yataklarının araştırılmasını kapsar. Türkiye’deki Jeoloji Mühendisliğine denk düşer; saha çalışmaları ve laboratuvar analizi yoğunluktadır.' },
+      { code: '05.03.02', ru: 'География', tr: 'Coğrafya', level: 'Lisans (03)', note: 'Fiziki ve beşerî coğrafya, jeomorfoloji, iklim bilimi ve bölgesel planlama konularını inceler. Türkiye’deki Coğrafya bölümlerinin karşılığıdır; haritalama ve saha analizi eğitimi içerir.' },
+      { code: '05.03.03', ru: 'Картография и геоинформатика', tr: 'Kartografya ve Coğrafi Bilgi Sistemleri', level: 'Lisans (03)', note: 'Uydu görüntüleri, dron verileri ve CBS (GIS) yazılımlarıyla dijital harita ve mekânsal veri tabanı üretimini öğretir. Uzaktan algılama, web haritacılığı ve bilişim becerilerini birleştirir.' },
+      { code: '05.03.04', ru: 'Гидрометеорология', tr: 'Hidrometeoroloji', level: 'Lisans (03)', note: 'Atmosfer olayları, iklim değişimi, nehir/göl hidrolojisi ve okyanus bilimi üzerine temel eğitim verir. Hava tahmini, su kaynakları analizi ve afet izleme merkezlerinde çalışma imkânı sunar.' },
+      { code: '05.03.05', ru: 'Прикладная гидрометеорология', tr: 'Uygulamalı Hidrometeoroloji', level: 'Lisans (03)', note: 'Meteorolojik ve hidrolojik verilerin havacılık, tarım, enerji ve şehircilikte pratik kullanımına odaklanır. Ölçüm istasyonları, sayısal modelleme ve kısa/uzun vadeli tahmin sistemleri öne çıkar.' },
+      { code: '05.03.06', ru: 'Экология и природопользование', tr: 'Ekoloji ve Doğal Kaynak Yönetimi', level: 'Lisans (03)', note: 'Çevre kirliliğinin izlenmesi, biyoçeşitlilik, doğal kaynak planlaması ve çevresel etki değerlendirmesi (ÇED) konularını kapsar. Türkiye’deki Çevre Bilimleri ve sürdürülebilirlik alanlarına yakındır.' },
     ],
   },
   {
@@ -113,8 +113,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Biyoloji Bilimleri',
     summary: 'Genel biyoloji, genetik/biyokimya profilleri ve toprak bilimi.',
     programs: [
-      { code: '06.03.01', ru: 'Биология', tr: 'Biyoloji', level: 'Lisans (03)', note: 'TR: Biyoloji / Moleküler Biyoloji' },
-      { code: '06.03.02', ru: 'Почвоведение', tr: 'Toprak Bilimi', level: 'Lisans (03)' },
+      { code: '06.03.01', ru: 'Биология', tr: 'Biyoloji', level: 'Lisans (03)', note: 'Canlıların hücresel, moleküler ve ekolojik yapılarını laboratuvar ağırlıklı olarak inceler. Seçilen profile göre Türkiye’deki Biyoloji veya Moleküler Biyoloji ve Genetik bölümlerine denk düşer.' },
+      { code: '06.03.02', ru: 'Почвоведение', tr: 'Toprak Bilimi', level: 'Lisans (03)', note: 'Toprağın oluşumu, kimyasal/biyolojik yapısı, verimlilik analizi ve arazi bozulmasıyla mücadeleyi öğretir. Tarım, ekoloji, çevre danışmanlığı ve arazi değerlendirme laboratuvarlarında karşılık bulur.' },
     ],
   },
   {
@@ -186,11 +186,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Fotonik, Cihaz Mühendisliği ve Biyomedikal Sistemler',
     summary: 'Hassas ölçüm cihazları, optik/lazer sistemleri ve biyomedikal mühendislik.',
     programs: [
-      { code: '12.03.01', ru: 'Приборостроение', tr: 'Cihaz ve Enstrümantasyon Mühendisliği', level: 'Lisans (03)' },
-      { code: '12.03.02', ru: 'Оптотехника', tr: 'Optoteknik', level: 'Lisans (03)' },
-      { code: '12.03.03', ru: 'Фотоника и оптоинформатика', tr: 'Fotonik ve Optobilişim', level: 'Lisans (03)' },
-      { code: '12.03.04', ru: 'Биотехнические системы и технологии', tr: 'Biyoteknik Sistemler ve Teknolojiler', level: 'Lisans (03)', note: 'TR: Biyomedikal Mühendisliği' },
-      { code: '12.03.05', ru: 'Лазерная техника и лазерные технологии', tr: 'Lazer Tekniği ve Lazer Teknolojileri', level: 'Lisans (03)' },
+      { code: '12.03.01', ru: 'Приборостроение', tr: 'Cihaz ve Enstrümantasyon Mühendisliği', level: 'Lisans (03)', note: 'Endüstriyel sensörler, hassas ölçüm aletleri ve mikroişlemcili kontrol cihazlarının tasarımını kapsar. Sanayi, otomasyon, havacılık ve enerji sektörlerinde ölçüm-kontrol sistemleri geliştirir.' },
+      { code: '12.03.02', ru: 'Оптотехника', tr: 'Optoteknik', level: 'Lisans (03)', note: 'Lens, ayna, kızılötesi görüntüleme ve klasik optik-elektronik cihazların tasarımına odaklanır. Kamera/objektif sistemleri, gece görüş cihazları ve tıbbi endoskop üretiminde uzmanlaştırır.' },
+      { code: '12.03.03', ru: 'Фотоника и оптоинформатика', tr: 'Fotonik ve Optobilişim', level: 'Lisans (03)', note: 'Bilginin elektron yerine ışık (foton) ile iletilmesi ve işlenmesi, fiber optik ve kuantum iletişimi konularını işler. Telekomünikasyon, yüksek hızlı ağlar ve nanofotonik Ar-Ge alanlarına hitap eder.' },
+      { code: '12.03.04', ru: 'Биотехнические системы и технологии', tr: 'Biyoteknik Sistemler ve Teknolojiler', level: 'Lisans (03)', note: 'Tıbbi tanı, görüntüleme ve hasta izleme cihazlarının mühendisliği ile biyolojik sinyal işlemeyi birleştirir. Türkiye’deki Biyomedikal Mühendisliğinin Rusya’daki doğrudan karşılığıdır.' },
+      { code: '12.03.05', ru: 'Лазерная техника и лазерные технологии', tr: 'Lazer Tekniği ve Lazer Teknolojileri', level: 'Lisans (03)', note: 'Lazer sistemlerinin çalışma ilkelerini ve lazerle kesme, kaynak, yüzey işleme gibi endüstriyel uygulamaları öğretir. Üretim sanayii, mikroelektronik ve tıbbi lazer teknolojilerinde kullanılır.' },
     ],
   },
   {
@@ -239,9 +239,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Fizik-Teknik Bilimler ve Teknolojiler',
     summary: 'Teknik fizik, kriyojenik/soğutma sistemleri ve plazma teknolojileri.',
     programs: [
-      { code: '16.03.01', ru: 'Техническая физика', tr: 'Teknik Fizik', level: 'Lisans (03)' },
-      { code: '16.03.02', ru: 'Высокотехнологические плазменные и энергетические установки', tr: 'Yüksek Teknolojili Plazma ve Enerji Sistemleri', level: 'Lisans (03)' },
-      { code: '16.03.03', ru: 'Холодильная, криогенная техника и системы жизнеобеспечения', tr: 'Soğutma, Kriyojenik Teknik ve Yaşam Destek Sistemleri', level: 'Lisans (03)' },
+      { code: '16.03.01', ru: 'Техническая физика', tr: 'Teknik Fizik', level: 'Lisans (03)', note: 'Termodinamik, akışkanlar mekaniği, plazma ve malzeme fiziğini doğrudan mühendislik problemlerine uygular. Türkiye’deki Fizik Mühendisliği çizgisine yakın, ileri teknoloji Ar-Ge odaklı bir programdır.' },
+      { code: '16.03.02', ru: 'Высокотехнологические плазменные и энергетические установки', tr: 'Yüksek Teknolojili Plazma ve Enerji Sistemleri', level: 'Lisans (03)', note: 'Plazma fiziği, kontrollü nükleer füzyon, manyetohidrodinamik ve güçlü darbeli enerji sistemlerini inceler. Nükleer araştırma merkezleri ve yüksek teknolojili enerji-lazer tesislerinde görev alan mühendisler yetiştirir.' },
+      { code: '16.03.03', ru: 'Холодильная, криогенная техника и системы жизнеобеспечения', tr: 'Soğutma, Kriyojenik Teknik ve Yaşam Destek Sistemleri', level: 'Lisans (03)', note: 'Endüstriyel soğutma, aşırı düşük sıcaklık (kriyojenik) tesisleri ve kapalı ortam yaşam destek sistemlerini kapsar. Doğalgaz sıvılaştırma (LNG), iklimlendirme, gıda soğuk zinciri ve uzay teknolojilerinde çalışılır.' },
     ],
   },
   {
@@ -251,7 +251,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Silah ve Savunma Sistemleri',
     summary: 'Savunma sanayii ve gemi silah sistemleri (çoğunlukla özel izin/kısıtlamaya tabi olabilir).',
     programs: [
-      { code: '17.03.01', ru: 'Корабельное вооружение', tr: 'Gemi Silah Sistemleri', level: 'Lisans (03)' },
+      { code: '17.03.01', ru: 'Корабельное вооружение', tr: 'Gemi Silah Sistemleri', level: 'Lisans (03)', note: 'Deniz platformları için savunma, sensör ve güdüm sistemlerinin tasarımı ve işletimine yönelik savunma mühendisliği alanıdır. Stratejik niteliği nedeniyle yabancı öğrenci kabulünde güvenlik kısıtlamaları uygulanabilir.' },
     ],
   },
   {
@@ -261,8 +261,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Kimya Mühendisliği ve Teknolojileri',
     summary: 'Kimya mühendisliği, petrokimya ve enerji-kaynak tasarruflu prosesler.',
     programs: [
-      { code: '18.03.01', ru: 'Химическая технология', tr: 'Kimya Teknolojisi (Kimya Mühendisliği)', level: 'Lisans (03)', note: 'TR: Kimya Mühendisliği' },
-      { code: '18.03.02', ru: 'Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии', tr: 'Kimya, Petrokimya ve Biyoteknolojide Enerji-Kaynak Tasarruflu Süreçler', level: 'Lisans (03)' },
+      { code: '18.03.01', ru: 'Химическая технология', tr: 'Kimya Teknolojisi (Kimya Mühendisliği)', level: 'Lisans (03)', note: 'Kimyasal reaktör tasarımı, kütle/ısı transferi, polimer ve petrokimya üretim süreçlerini öğretir. Türkiye’deki Kimya Mühendisliği bölümlerinin Rusya’daki doğrudan karşılığıdır.' },
+      { code: '18.03.02', ru: 'Энерго- и ресурсосберегающие процессы в химической технологии, нефтехимии и биотехнологии', tr: 'Kimya, Petrokimya ve Biyoteknolojide Enerji-Kaynak Tasarruflu Süreçler', level: 'Lisans (03)', note: 'Kimya ve petrokimya tesislerinde enerji verimliliği, atık azaltımı ve yeşil üretim teknolojilerine odaklanır. Sürdürülebilir süreç mühendisliği ve çevre uyumlu sanayi dönüşümü alanlarında karşılık bulur.' },
     ],
   },
   {
@@ -272,10 +272,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Endüstriyel Ekoloji ve Biyoteknoloji',
     summary: 'Biyoteknoloji ve gıda mühendisliği alanlarını içerir.',
     programs: [
-      { code: '19.03.01', ru: 'Биотехнология', tr: 'Biyoteknoloji', level: 'Lisans (03)', note: 'TR: Biyomühendislik / Biyoteknoloji' },
-      { code: '19.03.02', ru: 'Продукты питания из растительного сырья', tr: 'Bitkisel Kökenli Gıda Ürünleri', level: 'Lisans (03)', note: 'TR: Gıda Mühendisliği (Bitkisel)' },
-      { code: '19.03.03', ru: 'Продукты питания животного происхождения', tr: 'Hayvansal Kökenli Gıda Ürünleri', level: 'Lisans (03)', note: 'TR: Gıda Mühendisliği (Hayvansal)' },
-      { code: '19.03.04', ru: 'Технология продукции и организация общественного питания', tr: 'Gıda Üretim Teknolojisi ve Toplu Beslenme Organizasyonu', level: 'Lisans (03)', note: 'TR: Gastronomi / Gıda İşletmeciliği kesişimi' },
+      { code: '19.03.01', ru: 'Биотехнология', tr: 'Biyoteknoloji', level: 'Lisans (03)', note: 'Biyolojik organizmaları ve enzimleri ilaç, gıda, tarım ve endüstriyel üretimde kullanmayı öğretir. Türkiye’deki Biyomühendislik veya Moleküler Biyoteknoloji bölümlerine karşılık gelir.' },
+      { code: '19.03.02', ru: 'Продукты питания из растительного сырья', tr: 'Bitkisel Kökenli Gıda Ürünleri', level: 'Lisans (03)', note: 'Tahıl, unlu mamuller, şekerleme, içecek ve bitkisel yağların üretim teknolojisi ile kalite kontrolünü kapsar. Türkiye’deki Gıda Mühendisliğinin bitkisel üretim kanadıdır.' },
+      { code: '19.03.03', ru: 'Продукты питания животного происхождения', tr: 'Hayvansal Kökenli Gıda Ürünleri', level: 'Lisans (03)', note: 'Et, süt, balık ve yumurta ürünlerinin işlenmesi, muhafazası ve hijyen standartlarına odaklanır. Türkiye’deki Gıda Mühendisliğinin hayvansal ürünler uzmanlığına denk düşer.' },
+      { code: '19.03.04', ru: 'Технология продукции и организация общественного питания', tr: 'Gıda Üretim Teknolojisi ve Toplu Beslenme Organizasyonu', level: 'Lisans (03)', note: 'Restoran, otel ve catering mutfaklarında menü planlama, gıda güvenliği ve mutfak operasyonu yönetimini birleştirir. Türkiye’deki Gastronomi ve Mutfak Sanatları ile Gıda İşletmeciliğinin kesişimindedir.' },
     ],
   },
   {
@@ -285,8 +285,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Teknosfer Güvenliği ve Çevre Düzenleme',
     summary: 'İş sağlığı ve güvenliği, endüstriyel çevre mühendisliği ve su kaynakları yönetimi.',
     programs: [
-      { code: '20.03.01', ru: 'Техносферная безопасность', tr: 'Teknosfer Güvenliği', level: 'Lisans (03)', note: 'TR: İş Sağlığı ve Güvenliği / Çevre Mühendisliği' },
-      { code: '20.03.02', ru: 'Природообустройство и водопользование', tr: 'Doğal Çevre Düzenleme ve Su Kullanımı', level: 'Lisans (03)' },
+      { code: '20.03.01', ru: 'Техносферная безопасность', tr: 'Teknosfer Güvenliği', level: 'Lisans (03)', note: 'Sanayi tesislerinde iş sağlığı ve güvenliği, yangın güvenliği, afet yönetimi ve endüstriyel çevre korumasını kapsar. Türkiye’deki İş Sağlığı ve Güvenliği ile Çevre Mühendisliği alanlarına denk gelir.' },
+      { code: '20.03.02', ru: 'Природообустройство и водопользование', tr: 'Doğal Çevre Düzenleme ve Su Kullanımı', level: 'Lisans (03)', note: 'Su kaynaklarının yönetimi, sulama/drenaj yapıları, arazi ıslahı ve taşkın koruma projelerine odaklanır. Su mühendisliği, hidroloji ve çevre planlama disiplinlerini bir arada sunar.' },
     ],
   },
   {
@@ -296,9 +296,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Uygulamalı Jeoloji, Madencilik, Petrol-Doğalgaz ve Harita',
     summary: 'Petrol-doğalgaz mühendisliği, harita/geomatik ve madencilik uzmanlıkları.',
     programs: [
-      { code: '21.03.01', ru: 'Нефтегазовое дело', tr: 'Petrol ve Doğalgaz Mühendisliği', level: 'Lisans (03)', note: 'TR: Petrol ve Doğalgaz Mühendisliği' },
-      { code: '21.03.02', ru: 'Землеустройство и кадастры', tr: 'Arazi Düzenleme ve Kadastro', level: 'Lisans (03)' },
-      { code: '21.03.03', ru: 'Геодезия и дистанционное зондирование', tr: 'Jeodezi ve Uzaktan Algılama', level: 'Lisans (03)', note: 'TR: Harita / Geomatik Mühendisliği' },
+      { code: '21.03.01', ru: 'Нефтегазовое дело', tr: 'Petrol ve Doğalgaz Mühendisliği', level: 'Lisans (03)', note: 'Petrol ve doğalgaz rezervlerinin aranması, sondaj, üretim ve boru hattı taşımacılığını kapsar. Türkiye’deki Petrol ve Doğalgaz Mühendisliğinin birebir karşılığıdır ve Rusya’da çok köklü bir alandır.' },
+      { code: '21.03.02', ru: 'Землеустройство и кадастры', tr: 'Arazi Düzenleme ve Kadastro', level: 'Lisans (03)', note: 'Taşınmaz değerleme, tapu-kadastro kayıt sistemleri, arazi planlama ve imar hukukunu işler. CBS ve jeodezi ölçümlerini kullanarak emlak ve şehir yönetimi alanlarında uzman yetiştirir.' },
+      { code: '21.03.03', ru: 'Геодезия и дистанционное зондирование', tr: 'Jeodezi ve Uzaktan Algılama', level: 'Lisans (03)', note: 'Uydu konumlandırma (GNSS), fotogrametri, lazer tarama ve hassas yeryüzü ölçümlerini öğretir. Türkiye’deki Harita / Geomatik Mühendisliği bölümlerinin karşılığıdır.' },
     ],
   },
   {
@@ -308,8 +308,8 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Malzeme Teknolojileri ve Metalurji',
     summary: 'Metalurji ve malzeme bilimi mühendisliği.',
     programs: [
-      { code: '22.03.01', ru: 'Материаловедение и технологии материалов', tr: 'Malzeme Bilimi ve Teknolojileri', level: 'Lisans (03)', note: 'TR: Malzeme Bilimi ve Mühendisliği' },
-      { code: '22.03.02', ru: 'Металлургия', tr: 'Metalurji', level: 'Lisans (03)', note: 'TR: Metalurji ve Malzeme Mühendisliği' },
+      { code: '22.03.01', ru: 'Материаловедение и технологии материалов', tr: 'Malzeme Bilimi ve Teknolojileri', level: 'Lisans (03)', note: 'Metal, seramik, polimer ve kompozit malzemelerin iç yapısı, dayanımı ve üretim yöntemlerini inceler. Türkiye’deki Malzeme Bilimi ve Mühendisliğinin doğrudan karşılığıdır.' },
+      { code: '22.03.02', ru: 'Металлургия', tr: 'Metalurji', level: 'Lisans (03)', note: 'Cevherden demir-çelik ve demir dışı metal üretimi, döküm, haddeleme ve alaşım teknolojilerine odaklanır. Türkiye’deki Metalurji ve Malzeme Mühendisliğinin üretim ağırlıklı karşılığıdır.' },
     ],
   },
   {
@@ -319,9 +319,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Kara Ulaşım Araçları ve Teknolojileri',
     summary: 'Otomotiv, raylı sistemler ve ulaşım lojistiği mühendisliği.',
     programs: [
-      { code: '23.03.01', ru: 'Технология транспортных процессов', tr: 'Ulaşım Süreçleri Teknolojisi', level: 'Lisans (03)', note: 'TR: Ulaştırma ve Lojistik Mühendisliği' },
-      { code: '23.03.02', ru: 'Наземные транспортно-технологические комплексы', tr: 'Kara Ulaşım ve Teknoloji Sistemleri', level: 'Lisans (03)' },
-      { code: '23.03.03', ru: 'Эксплуатация транспортно-технологических машин и комплексов', tr: 'Ulaşım Makineleri İşletimi ve Bakımı', level: 'Lisans (03)', note: 'TR: Otomotiv / Ulaşım Teknolojileri' },
+      { code: '23.03.01', ru: 'Технология транспортных процессов', tr: 'Ulaşım Süreçleri Teknolojisi', level: 'Lisans (03)', note: 'Trafik yönetimi, yük/yolcu taşımacılığı planlaması, akıllı ulaşım sistemleri ve lojistik optimizasyonu öğretir. Türkiye’deki Ulaştırma ve Lojistik Mühendisliği alanıyla örtüşür.' },
+      { code: '23.03.02', ru: 'Наземные транспортно-технологические комплексы', tr: 'Kara Ulaşım ve Teknoloji Sistemleri', level: 'Lisans (03)', note: 'İnşaat makineleri, vinçler, yol yapım araçları, tarım ve ağır hizmet taşıtlarının tasarımına odaklanır. Mukavemet, hidrolik/pnömatik sistemler ve makine konstrüksiyonu ağırlıklı bir mühendisliktir.' },
+      { code: '23.03.03', ru: 'Эксплуатация транспортно-технологических машин и комплексов', tr: 'Ulaşım Makineleri İşletimi ve Bakımı', level: 'Lisans (03)', note: 'Otomobil ve özel ulaşım filolarının teknik bakımı, arıza teşhisi, servis yönetimi ve işletme güvenliğini kapsar. Türkiye’deki Otomotiv ve Ulaşım Teknolojileri bölümlerine yakındır.' },
     ],
   },
   {
@@ -331,11 +331,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Havacılık ve Uzay Mühendisliği',
     summary: 'Uçak, roket, itki motorları ve uçuş kontrol sistemleri tasarımı.',
     programs: [
-      { code: '24.03.01', ru: 'Ракетные комплексы и космонавтика', tr: 'Roket Sistemleri ve Kozmonotik', level: 'Lisans (03)', note: 'TR: Uzay Mühendisliği' },
-      { code: '24.03.02', ru: 'Системы управления движением и навигация', tr: 'Hareket Kontrol Sistemleri ve Navigasyon', level: 'Lisans (03)' },
-      { code: '24.03.03', ru: 'Баллистика и гидроаэродинамика', tr: 'Balistik ve Hidro-Aerodinamik', level: 'Lisans (03)' },
-      { code: '24.03.04', ru: 'Авиастроение', tr: 'Uçak Mühendisliği (Uçak Yapımı)', level: 'Lisans (03)', note: 'TR: Uçak Mühendisliği' },
-      { code: '24.03.05', ru: 'Двигатели летательных аппаратов', tr: 'Hava Araçları Motorları', level: 'Lisans (03)' },
+      { code: '24.03.01', ru: 'Ракетные комплексы и космонавтика', tr: 'Roket Sistemleri ve Kozmonotik', level: 'Lisans (03)', note: 'Fırlatma araçları, uydular, yörünge mekaniği ve uzay aracı yapılarının tasarımını kapsar. Türkiye’deki Uzay Mühendisliğinin Rusya’daki ana karşılığıdır.' },
+      { code: '24.03.02', ru: 'Системы управления движением и навигация', tr: 'Hareket Kontrol Sistemleri ve Navigasyon', level: 'Lisans (03)', note: 'Uçak, roket, gemi ve otonom araçlar için otopilot, jiroskop ve uydu navigasyon (GNSS/GLONASS) sistemlerini öğretir. Otomatik kontrol teorisi, gömülü yazılım ve sensör elektroniği ağırlıklıdır.' },
+      { code: '24.03.03', ru: 'Баллистика и гидроаэродинамика', tr: 'Balistik ve Hidro-Aerodinamik', level: 'Lisans (03)', note: 'Hava, su ve uzay ortamında hareket eden araçların yörünge hesapları, akışkan dinamiği ve aerodinamik simülasyonlarına odaklanır. İleri matematik ve hesaplamalı akışkanlar dinamiği (CFD) yoğunluktadır.' },
+      { code: '24.03.04', ru: 'Авиастроение', tr: 'Uçak Mühendisliği (Uçak Yapımı)', level: 'Lisans (03)', note: 'Uçak ve helikopter gövde tasarımı, aerodinamik, yapısal mukavemet ve imalat teknolojilerini kapsar. Türkiye’deki Uçak Mühendisliği bölümleriyle doğrudan örtüşür.' },
+      { code: '24.03.05', ru: 'Двигатели летательных аппаратов', tr: 'Hava Araçları Motorları', level: 'Lisans (03)', note: 'Jet (turbofan), turboprop ve roket itki motorlarının termodinamiği, tasarımı ve test süreçlerini öğretir. Havacılık ve savunma sanayiinde motor mühendisliği kariyerine hazırlar.' },
     ],
   },
   {
@@ -345,10 +345,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Hava Seyrüsefer ve Havacılık İşletmesi',
     summary: 'Uçak bakım, aviyonik ve havalimanı/hava trafik işletmesi.',
     programs: [
-      { code: '25.03.01', ru: 'Техническая эксплуатация летательных аппаратов и двигателей', tr: 'Hava Araçları ve Motorlarının Teknik İşletimi', level: 'Lisans (03)', note: 'TR: Uçak Gövde-Motor Bakım' },
-      { code: '25.03.02', ru: 'Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов', tr: 'Havacılık Elektrik ve Seyrüsefer Sistemleri Bakımı', level: 'Lisans (03)', note: 'TR: Havacılık Elektrik ve Elektroniği' },
-      { code: '25.03.03', ru: 'Аэронавигация', tr: 'Hava Seyrüsefer (Aeronavigasyon)', level: 'Lisans (03)' },
-      { code: '25.03.04', ru: 'Эксплуатация аэропортов и обеспечение полетов воздушных судов', tr: 'Havalimanı İşletimi ve Uçuş Operasyonu', level: 'Lisans (03)' },
+      { code: '25.03.01', ru: 'Техническая эксплуатация летательных аппаратов и двигателей', tr: 'Hava Araçları ve Motorlarının Teknik İşletimi', level: 'Lisans (03)', note: 'Uçak gövde ve motorlarının periyodik bakımı, arıza giderimi ve uçuşa elverişlilik denetimini öğretir. Türkiye’deki Uçak Gövde ve Motor Bakımı bölümlerinin doğrudan karşılığıdır.' },
+      { code: '25.03.02', ru: 'Техническая эксплуатация авиационных электросистем и пилотажно-навигационных комплексов', tr: 'Havacılık Elektrik ve Seyrüsefer Sistemleri Bakımı', level: 'Lisans (03)', note: 'Aviyonik, uçak elektrik ağları, radar ve uçuş-seyrüsefer cihazlarının bakım ve test süreçlerini kapsar. Türkiye’deki Havacılık Elektrik ve Elektroniği bölümlerine denk düşer.' },
+      { code: '25.03.03', ru: 'Аэронавигация', tr: 'Hava Seyrüsefer (Aeronavigasyon)', level: 'Lisans (03)', note: 'Hava trafik kontrolü, uçuş güvenliği, hava sahası organizasyonu ve seyrüsefer sistemleri yönetimini öğretir. Mezunlar havalimanı kontrol kuleleri ve sivil havacılık otoritelerinde görev alır.' },
+      { code: '25.03.04', ru: 'Эксплуатация аэропортов и обеспечение полетов воздушных судов', tr: 'Havalimanı İşletimi ve Uçuş Operasyonu', level: 'Lisans (03)', note: 'Yer hizmetleri, pist ve terminal operasyonu, uçuş planlama ve havacılık lojistiği üzerine uzmanlaştırır. Türkiye’deki Havacılık Yönetimi ve Uçuş Harekat alanlarıyla kesişir.' },
     ],
   },
   {
@@ -358,10 +358,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Gemi İnşaatı ve Deniz Ulaştırma Teknolojileri',
     summary: 'Gemi inşaatı, deniz mühendisliği, liman yapıları ve denizcilik işletmesi.',
     programs: [
-      { code: '26.03.01', ru: 'Управление водным транспортом и гидрографическое обеспечение судоходства', tr: 'Su Taşımacılığı Yönetimi ve Hidrografi', level: 'Lisans (03)' },
-      { code: '26.03.02', ru: 'Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры', tr: 'Gemi İnşaatı ve Deniz Mühendisliği', level: 'Lisans (03)', note: 'TR: Gemi İnşaatı ve Gemi Makineleri' },
-      { code: '26.03.03', ru: 'Водные пути, порты и гидротехнические сооружения', tr: 'Su Yolları, Limanlar ve Hidroteknik Yapılar', level: 'Lisans (03)' },
-      { code: '26.03.04', ru: 'Инженерно-экономическое обеспечение технологий и бизнес-процессов водного транспорта', tr: 'Deniz Taşımacılığı Mühendislik ve İşletme Yönetimi', level: 'Lisans (03)' },
+      { code: '26.03.01', ru: 'Управление водным транспортом и гидрографическое обеспечение судоходства', tr: 'Su Taşımacılığı Yönetimi ve Hidrografi', level: 'Lisans (03)', note: 'Deniz ve nehir taşımacılığı lojistiği, filo-liman operasyonu ve güvenli seyir için hidrografik haritalamayı öğretir. CBS tabanlı su yolu izleme ve denizcilik işletmeciliğini birleştirir.' },
+      { code: '26.03.02', ru: 'Кораблестроение, океанотехника и системотехника объектов морской инфраструктуры', tr: 'Gemi İnşaatı ve Deniz Mühendisliği', level: 'Lisans (03)', note: 'Gemi gövdesi, denizaltı araçları ve açık deniz platformlarının tasarımı ile hidrostatik analizlerini kapsar. Türkiye’deki Gemi İnşaatı ve Gemi Makineleri Mühendisliğine karşılık gelir.' },
+      { code: '26.03.03', ru: 'Водные пути, порты и гидротехнические сооружения', tr: 'Su Yolları, Limanlar ve Hidroteknik Yapılar', level: 'Lisans (03)', note: 'Liman rıhtımları, dalgakıranlar, kanallar ve kıyı koruma yapılarının mühendislik tasarımını ve bakımını öğretir. İnşaat mühendisliğinin deniz ve su yapıları uzmanlaşmış dalıdır.' },
+      { code: '26.03.04', ru: 'Инженерно-экономическое обеспечение технологий и бизнес-процессов водного транспорта', tr: 'Deniz Taşımacılığı Mühendislik ve İşletme Yönetimi', level: 'Lisans (03)', note: 'Liman ve armatörlük firmalarında yatırım analizi, maliyet hesabı ve operasyonel iş süreçlerini birleştirir. Denizcilik mühendisliği ile işletme/finans arasında köprü kuran bir programdır.' },
     ],
   },
   {
@@ -371,11 +371,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Teknik Sistemlerde Yönetim ve Kalite',
     summary: 'Sistem analizi, endüstri/sistem mühendisliği yaklaşımları, kalite yönetimi ve inovasyon.',
     programs: [
-      { code: '27.03.01', ru: 'Стандартизация и метрология', tr: 'Standardizasyon ve Metroloji', level: 'Lisans (03)' },
-      { code: '27.03.02', ru: 'Управление качеством', tr: 'Kalite Yönetimi', level: 'Lisans (03)' },
-      { code: '27.03.03', ru: 'Системный анализ и управление', tr: 'Sistem Analizi ve Yönetimi', level: 'Lisans (03)', note: 'TR: Sistem / Endüstri Mühendisliği yaklaşımı' },
-      { code: '27.03.04', ru: 'Управление в технических системах', tr: 'Teknik Sistemlerde Kontrol ve Yönetim', level: 'Lisans (03)', note: 'TR: Kontrol ve Otomasyon Mühendisliği' },
-      { code: '27.03.05', ru: 'Инноватика', tr: 'İnovasyon Yönetimi', level: 'Lisans (03)' },
+      { code: '27.03.01', ru: 'Стандартизация и метрология', tr: 'Standardizasyon ve Metroloji', level: 'Lisans (03)', note: 'Endüstriyel ölçüm doğruluğu, kalibrasyon, teknik standartlar ve ürün belgelendirme (sertifikasyon) süreçlerini kapsar. Üretim tesisleri ve test laboratuvarlarında kalite ve uyumluluk uzmanı yetiştirir.' },
+      { code: '27.03.02', ru: 'Управление качеством', tr: 'Kalite Yönetimi', level: 'Lisans (03)', note: 'ISO kalite sistemleri, istatistiksel süreç kontrolü, yalın üretim ve sürekli iyileştirme yöntemlerini öğretir. Hem sanayi fabrikalarında hem hizmet şirketlerinde kalite güvence rollerine hazırlar.' },
+      { code: '27.03.03', ru: 'Системный анализ и управление', tr: 'Sistem Analizi ve Yönetimi', level: 'Lisans (03)', note: 'Karmaşık teknik ve kurumsal süreçlerin matematiksel modellemesi, optimizasyonu ve karar destek sistemlerine odaklanır. Türkiye’deki Sistem veya Endüstri Mühendisliği yaklaşımına oldukça yakındır.' },
+      { code: '27.03.04', ru: 'Управление в технических системах', tr: 'Teknik Sistemlerde Kontrol ve Yönetim', level: 'Lisans (03)', note: 'Otomatik kontrol teorisi, geri beslemeli sistemler, robotik ve endüstriyel otomasyon yazılımlarını kapsar. Türkiye’deki Kontrol ve Otomasyon Mühendisliğine karşılık gelir.' },
+      { code: '27.03.05', ru: 'Инноватика', tr: 'İnovasyon Yönetimi', level: 'Lisans (03)', note: 'Yeni bir teknoloji veya fikrin Ar-Ge aşamasından ticarileşmesine kadar tüm ürün yaşam döngüsünü yönetmeyi öğretir. Teknoloji girişimciliği, proje yönetimi, patent ve dijital dönüşüm odaklıdır.' },
     ],
   },
   {
@@ -385,9 +385,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Nanoteknoloji ve Nanomalzemeler',
     summary: 'Mikrosistem tekniği, nanomühendislik ve ileri nanomalzeme geliştirme.',
     programs: [
-      { code: '28.03.01', ru: 'Нанотехнологии и микросистемная техника', tr: 'Nanoteknoloji ve Mikrosistem Tekniği', level: 'Lisans (03)' },
-      { code: '28.03.02', ru: 'Наноинженерия', tr: 'Nanomühendislik', level: 'Lisans (03)' },
-      { code: '28.03.03', ru: 'Наноматериалы', tr: 'Nanomalzemeler', level: 'Lisans (03)' },
+      { code: '28.03.01', ru: 'Нанотехнологии и микросистемная техника', tr: 'Nanoteknoloji ve Mikrosistem Tekniği', level: 'Lisans (03)', note: 'Mikroçipler, MEMS sensörler ve nano ölçekli elektronik/mekanik sistemlerin tasarım ve üretimini kapsar. Kuantum fiziği, temiz oda teknolojileri ve malzeme analiz cihazları ağırlıktadır.' },
+      { code: '28.03.02', ru: 'Наноинженерия', tr: 'Nanomühendislik', level: 'Lisans (03)', note: 'Atomik ve moleküler düzeyde kontrollü yapıların üretimi, karakterizasyonu ve endüstriyel cihazlara entegrasyonuna odaklanır. Elektronik, tıp, enerji depolama ve savunma Ar-Ge merkezlerinde karşılık bulur.' },
+      { code: '28.03.03', ru: 'Наноматериалы', tr: 'Nanomalzemeler', level: 'Lisans (03)', note: 'Karbon nanotüpler, nanokompozitler ve özel kaplama malzemelerinin sentezi ile fizikokimyasal özelliklerini inceler. Klasik malzeme bilimine göre nanoyapı tasarımı ve laboratuvar araştırması daha yoğundur.' },
     ],
   },
   {
@@ -397,11 +397,11 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Hafif Sanayi ve Tekstil Teknolojileri',
     summary: 'Tekstil mühendisliği, moda/konfeksiyon üretimi ve ambalaj-matbaa teknolojileri.',
     programs: [
-      { code: '29.03.01', ru: 'Технология изделий легкой промышленности', tr: 'Hafif Sanayi Ürünleri Teknolojisi', level: 'Lisans (03)' },
-      { code: '29.03.02', ru: 'Технологии и проектирование текстильных изделий', tr: 'Tekstil Ürünleri Teknolojisi ve Tasarımı', level: 'Lisans (03)', note: 'TR: Tekstil Mühendisliği' },
-      { code: '29.03.03', ru: 'Технология полиграфического и упаковочного производства', tr: 'Basım ve Ambalaj Üretim Teknolojisi', level: 'Lisans (03)' },
-      { code: '29.03.04', ru: 'Технология художественной обработки материалов', tr: 'Malzemelerin Sanatsal İşleme Teknolojisi', level: 'Lisans (03)' },
-      { code: '29.03.05', ru: 'Конструирование изделий легкой промышленности', tr: 'Hafif Sanayi Ürünleri Konstrüksiyonu', level: 'Lisans (03)' },
+      { code: '29.03.01', ru: 'Технология изделий легкой промышленности', tr: 'Hafif Sanayi Ürünleri Teknolojisi', level: 'Lisans (03)', note: 'Hazır giyim, ayakkabı, deri ve saraciye ürünlerinin seri üretim süreçlerini, malzeme seçimini ve kalite kontrolünü öğretir. Konfeksiyon ve moda üretim tesislerinde üretim teknolojisi uzmanı yetiştirir.' },
+      { code: '29.03.02', ru: 'Технологии и проектирование текстильных изделий', tr: 'Tekstil Ürünleri Teknolojisi ve Tasarımı', level: 'Lisans (03)', note: 'İplik, dokuma, örme, boyama ve teknik tekstil üretim hatları ile kumaş tasarımını kapsar. Türkiye’deki Tekstil Mühendisliği bölümlerinin doğrudan karşılığıdır.' },
+      { code: '29.03.03', ru: 'Технология полиграфического и упаковочного производства', tr: 'Basım ve Ambalaj Üretim Teknolojisi', level: 'Lisans (03)', note: 'Matbaa baskı teknikleri, endüstriyel ambalaj tasarımı, kâğıt-polimer malzemeler ve renk yönetimi konularına odaklanır. Yayıncılık, gıda ve hızlı tüketim sektörlerindeki ambalaj üretiminde çalışılır.' },
+      { code: '29.03.04', ru: 'Технология художественной обработки материалов', tr: 'Malzemelerin Sanatsal İşleme Teknolojisi', level: 'Lisans (03)', note: 'Metal, taş, ahşap, cam ve seramik gibi malzemelerin mühendislik teknolojileriyle estetik/mücevherat amaçlı işlenmesini öğretir. Mühendislik ve sanat/tasarım kesişiminde disiplinlerarası bir bölümdür.' },
+      { code: '29.03.05', ru: 'Конструирование изделий легкой промышленности', tr: 'Hafif Sanayi Ürünleri Konstrüksiyonu', level: 'Lisans (03)', note: 'Giyim, ayakkabı ve aksesuarların kalıp çıkarımı, dijital CAD modellemesi ve ergonomik tasarımına odaklanır. Moda evleri ve üretim fabrikalarında modelist/konstrüktör mühendis yetiştirir.' },
     ],
   },
   {
@@ -465,17 +465,17 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Tarım, Ormancılık ve Su Ürünleri',
     summary: 'Ziraat, bahçe bitkileri, orman mühendisliği, peyzaj mimarlığı ve su ürünleri.',
     programs: [
-      { code: '35.03.01', ru: 'Лесное дело', tr: 'Ormancılık (Orman Mühendisliği)', level: 'Lisans (03)' },
-      { code: '35.03.02', ru: 'Технология лесозаготовительных и деревоперерабатывающих производств', tr: 'Orman Endüstri ve Ağaç İşleme Teknolojisi', level: 'Lisans (03)' },
-      { code: '35.03.03', ru: 'Агрохимия и агропочвоведение', tr: 'Tarım Kimyası ve Toprak Bilimi', level: 'Lisans (03)' },
-      { code: '35.03.04', ru: 'Агрономия', tr: 'Agronomi (Tarla Bitkileri)', level: 'Lisans (03)', note: 'TR: Ziraat Mühendisliği' },
-      { code: '35.03.05', ru: 'Садоводство', tr: 'Bahçe Bitkileri', level: 'Lisans (03)' },
-      { code: '35.03.06', ru: 'Агроинженерия', tr: 'Tarım Mühendisliği (Tarım Makineleri)', level: 'Lisans (03)' },
-      { code: '35.03.07', ru: 'Технология производства и переработки сельскохозяйственной продукции', tr: 'Tarım Ürünleri Üretim ve İşleme Teknolojisi', level: 'Lisans (03)' },
-      { code: '35.03.08', ru: 'Водные биоресурсы и аквакультура', tr: 'Su Biyolojik Kaynakları ve Su Ürünleri Yetiştiriciliği', level: 'Lisans (03)' },
-      { code: '35.03.09', ru: 'Промышленное рыболовство', tr: 'Endüstriyel Balıkçılık', level: 'Lisans (03)' },
-      { code: '35.03.10', ru: 'Ландшафтная архитектура', tr: 'Peyzaj Mimarlığı', level: 'Lisans (03)', note: 'TR: Peyzaj Mimarlığı' },
-      { code: '35.03.11', ru: 'Гидромелиорация', tr: 'Hidromeliorasyon (Tarımsal Sulama ve Islah)', level: 'Lisans (03)' },
+      { code: '35.03.01', ru: 'Лесное дело', tr: 'Ormancılık (Orman Mühendisliği)', level: 'Lisans (03)', note: 'Orman ekosistemlerinin korunması, ağaçlandırma, yangın yönetimi ve sürdürülebilir orman işletmeciliğini kapsar. Türkiye’deki Orman Mühendisliği bölümlerinin karşılığıdır.' },
+      { code: '35.03.02', ru: 'Технология лесозаготовительных и деревоперерабатывающих производств', tr: 'Orman Endüstri ve Ağaç İşleme Teknolojisi', level: 'Lisans (03)', note: 'Kereste, mobilya, kontraplak ve selüloz/kâğıt üretimi ile ahşap işleme makinelerini öğretir. Türkiye’deki Orman Endüstri Mühendisliği alanına denk düşer.' },
+      { code: '35.03.03', ru: 'Агрохимия и агропочвоведение', tr: 'Tarım Kimyası ve Toprak Bilimi', level: 'Lisans (03)', note: 'Bitki besleme, gübreleme teknolojileri, toprak verimliliği ve zirai kimyasal analizlere odaklanır. Tarımsal laboratuvarlar ve verimlilik danışmanlığı için uzman yetiştirir.' },
+      { code: '35.03.04', ru: 'Агрономия', tr: 'Agronomi (Tarla Bitkileri)', level: 'Lisans (03)', note: 'Tahıl, yem ve endüstriyel bitkilerin yetiştirilmesi, ıslahı, ekim nöbeti ve bitki koruma yöntemlerini kapsar. Türkiye’deki Ziraat Mühendisliği (Tarla Bitkileri) karşılığıdır.' },
+      { code: '35.03.05', ru: 'Садоводство', tr: 'Bahçe Bitkileri', level: 'Lisans (03)', note: 'Meyvecilik, sebzecilik, bağcılık ve süs bitkileri yetiştiriciliği ile sera teknolojilerine odaklanır. Türkiye’deki Ziraat Mühendisliği Bahçe Bitkileri programıyla örtüşür.' },
+      { code: '35.03.06', ru: 'Агроинженерия', tr: 'Tarım Mühendisliği (Tarım Makineleri)', level: 'Lisans (03)', note: 'Traktör, biçerdöver, otomatik sulama ve modern tarım ekipmanlarının tasarımı, bakımı ve elektrifikasyonunu öğretir. Türkiye’deki Tarım Makineleri ve Teknolojileri Mühendisliğine karşılık gelir.' },
+      { code: '35.03.07', ru: 'Технология производства и переработки сельскохозяйственной продукции', tr: 'Tarım Ürünleri Üretim ve İşleme Teknolojisi', level: 'Lisans (03)', note: 'Hasat sonrası depolama, ürün işleme, standartlaştırma ve tarımsal hammadde kalitesini kapsar. Çiftlik üretimi ile gıda sanayii arasındaki köprü süreçlere odaklanır.' },
+      { code: '35.03.08', ru: 'Водные биоресурсы и аквакультура', tr: 'Su Biyolojik Kaynakları ve Su Ürünleri Yetiştiriciliği', level: 'Lisans (03)', note: 'Balık çiftlikleri, su canlılarının yetiştirilmesi, biyolojik kaynakların korunması ve su kalitesi yönetimini öğretir. Türkiye’deki Su Ürünleri Mühendisliği alanına denk düşer.' },
+      { code: '35.03.09', ru: 'Промышленное рыболовство', tr: 'Endüstriyel Balıkçılık', level: 'Lisans (03)', note: 'Açık deniz ve iç sularda ticari avlanma teknikleri, av araçları tasarımı ve balıkçılık filosu operasyonunu kapsar. Denizcilik teknolojileri ile su ürünleri ekonomisini birleştirir.' },
+      { code: '35.03.10', ru: 'Ландшафтная архитектура', tr: 'Peyzaj Mimarlığı', level: 'Lisans (03)', note: 'Park, bahçe, kampüs ve kentsel yeşil alanların ekolojik ve estetik tasarımını, bitkilendirme ve sulama planlarını öğretir. Türkiye’deki Peyzaj Mimarlığı bölümlerinin birebir karşılığıdır.' },
+      { code: '35.03.11', ru: 'Гидромелиорация', tr: 'Hidromeliorasyon (Tarımsal Sulama ve Islah)', level: 'Lisans (03)', note: 'Tarım arazilerinin sulanması, drenajı, kanal/pompa istasyonları ve toprak erozyonuyla mücadele mühendisliğini kapsar. Hidrolik, jeodezi ve tarım bilimleri arasında uygulamalı bir alandır.' },
     ],
   },
   {
@@ -485,9 +485,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Veterinerlik ve Zootekni',
     summary: 'Veteriner hekimliği (36.05.01) Uzmanlık düzeyinde 5 yıl, zootekni ise 4 yıllık lisans düzeyindedir.',
     programs: [
-      { code: '36.03.01', ru: 'Ветеринарно-санитарная экспертиза', tr: 'Veteriner-Sağlık Denetimi ve Gıda Hijyeni', level: 'Lisans (03)' },
-      { code: '36.03.02', ru: 'Зоотехния', tr: 'Zootekni', level: 'Lisans (03)', note: 'TR: Zootekni' },
-      { code: '36.05.01', ru: 'Ветеринария', tr: 'Veteriner Hekimliği', level: 'Uzmanlık (05)', note: 'TR: Veteriner Fakültesi (5 yıl)' },
+      { code: '36.03.01', ru: 'Ветеринарно-санитарная экспертиза', tr: 'Veteriner-Sağlık Denetimi ve Gıda Hijyeni', level: 'Lisans (03)', note: 'Et, süt, balık ve yumurta gibi hayvansal gıdaların laboratuvar analizi, hijyen denetimi ve halk sağlığı güvenliğine odaklanır. Mezunlar klinik hekimlikten ziyade gıda tesisleri, gümrük ve denetim kurumlarında görev alır.' },
+      { code: '36.03.02', ru: 'Зоотехния', tr: 'Zootekni', level: 'Lisans (03)', note: 'Hayvan besleme, genetik ıslah, çiftlik yönetimi ve et-süt üretim verimliliği üzerine 4 yıllık lisans eğitimidir. Türkiye’deki Ziraat Fakültesi Zootekni bölümünün doğrudan karşılığıdır.' },
+      { code: '36.05.01', ru: 'Ветеринария', tr: 'Veteriner Hekimliği', level: 'Uzmanlık (05)', note: 'Hayvan hastalıklarının tanı, tedavi ve cerrahisini kapsayan 5 yıllık bütünleşik uzmanlık eğitimidir. Türkiye’deki Veteriner Fakültesinin doğrudan karşılığıdır ve doğrudan doktoraya geçiş hakkı verir.' },
     ],
   },
   {
@@ -617,10 +617,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Tarih, Arkeoloji ve Antropoloji',
     summary: 'Tarih, arşivcilik, antropoloji ve arkeoloji.',
     programs: [
-      { code: '46.03.01', ru: 'История', tr: 'Tarih', level: 'Lisans (03)', note: 'TR: Tarih' },
-      { code: '46.03.02', ru: 'Документоведение и архивоведение', tr: 'Belge Yönetimi ve Arşivcilik', level: 'Lisans (03)', note: 'TR: Bilgi ve Belge Yönetimi' },
-      { code: '46.03.03', ru: 'Антропология и этнология', tr: 'Antropoloji ve Etnoloji', level: 'Lisans (03)' },
-      { code: '46.03.04', ru: 'Археология', tr: 'Arkeoloji', level: 'Lisans (03)', note: 'TR: Arkeoloji' },
+      { code: '46.03.01', ru: 'История', tr: 'Tarih', level: 'Lisans (03)', note: 'Rusya ve dünya tarihi, kaynak tenkidi, tarih yazımı ve arşiv araştırması ağırlıklı temel sosyal bilim eğitimidir. Türkiye’deki Tarih bölümlerinin karşılığıdır; akademi, müze ve eğitim alanlarında çalışılır.' },
+      { code: '46.03.02', ru: 'Документоведение и архивоведение', tr: 'Belge Yönetimi ve Arşivcilik', level: 'Lisans (03)', note: 'Resmî evrak yönetimi, dijital arşivleme, kurumsal belge düzeni ve tarihsel arşiv koruması konularını kapsar. Türkiye’deki Bilgi ve Belge Yönetimi bölümleriyle büyük ölçüde örtüşür.' },
+      { code: '46.03.03', ru: 'Антропология и этнология', tr: 'Antropoloji ve Etnoloji', level: 'Lisans (03)', note: 'İnsan topluluklarının kültürel, dilsel ve tarihsel çeşitliliğini saha araştırmalarıyla inceler. Halk bilimleri, göç çalışmaları, kültür analizi ve akademik araştırma odaklıdır.' },
+      { code: '46.03.04', ru: 'Археология', tr: 'Arkeoloji', level: 'Lisans (03)', note: 'Kazı metodolojisi, tarihî buluntuların belgelenmesi, tarihleme yöntemleri ve kültürel miras korumasını öğretir. Türkiye’deki Arkeoloji bölümlerinin doğrudan karşılığıdır; saha kazı stajları zorunludur.' },
     ],
   },
   {
@@ -630,9 +630,9 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Felsefe, Etik ve Din Bilimleri',
     summary: 'Felsefe, uygulamalı etik ve akademik dinler tarihi/din bilimleri.',
     programs: [
-      { code: '47.03.01', ru: 'Философия', tr: 'Felsefe', level: 'Lisans (03)', note: 'TR: Felsefe' },
-      { code: '47.03.02', ru: 'Прикладная этика', tr: 'Uygulamalı Etik', level: 'Lisans (03)' },
-      { code: '47.03.03', ru: 'Религиоведение', tr: 'Din Bilimleri', level: 'Lisans (03)' },
+      { code: '47.03.01', ru: 'Философия', tr: 'Felsefe', level: 'Lisans (03)', note: 'Felsefe tarihi, mantık, bilgi kuramı, siyaset felsefesi ve eleştirel düşünme üzerine temel eğitim verir. Türkiye’deki Felsefe bölümlerinin karşılığıdır; akademi, medya ve danışmanlık alanlarına açılır.' },
+      { code: '47.03.02', ru: 'Прикладная этика', tr: 'Uygulamalı Etik', level: 'Lisans (03)', note: 'Biyoetik, iş etiği, çevre etiği ve yapay zekâ/teknoloji etiği gibi güncel toplumsal ikilemlerin analizine odaklanır. Kurumsal etik kurulları, sosyal sorumluluk (KSS) ve danışmanlık alanlarında uzman yetiştirir.' },
+      { code: '47.03.03', ru: 'Религиоведение', tr: 'Din Bilimleri', level: 'Lisans (03)', note: 'Dünya dinlerini tarih, sosyoloji, felsefe ve psikoloji yöntemleriyle seküler ve akademik açıdan inceler. Teolojiden (48.03.01) farklı olarak belirli bir inanç geleneği değil karşılaştırmalı din araştırmaları esas alınır.' },
     ],
   },
   {
@@ -642,7 +642,7 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'İlahiyat (Teoloji)',
     summary: 'İslami ilimler, Hristiyan veya Yahudi teolojisi profillerini içerebilen akademik teoloji.',
     programs: [
-      { code: '48.03.01', ru: 'Теология', tr: 'Teoloji (İlahiyat)', level: 'Lisans (03)', note: 'TR: İlahiyat / Din Bilimleri' },
+      { code: '48.03.01', ru: 'Теология', tr: 'Teoloji (İlahiyat)', level: 'Lisans (03)', note: 'Seçilen inanç geleneğinin (İslam, Hristiyanlık veya Yahudilik) kutsal metinlerini, tarihini, hukukunu ve teolojik yorumunu akademik düzeyde inceler. Türkiye’deki İlahiyat ve Din Bilimleri alanlarıyla ilişkilidir.' },
     ],
   },
   {
@@ -652,10 +652,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Spor Bilimleri ve Beden Eğitimi',
     summary: 'Antrenörlük, spor yöneticiliği ve adaptif beden eğitimi (OKSO’da 7. alana bağlıdır).',
     programs: [
-      { code: '49.03.01', ru: 'Физическая культура', tr: 'Beden Eğitimi ve Spor', level: 'Lisans (03)' },
-      { code: '49.03.02', ru: 'Физическая культура для лиц с отклонениями в состоянии здоровья (адаптивная физическая культура)', tr: 'Engelliler İçin Adaptif Beden Eğitimi ve Spor', level: 'Lisans (03)' },
-      { code: '49.03.03', ru: 'Рекреация и спортивно-оздоровительный туризм', tr: 'Rekreasyon ve Spor Turizmi', level: 'Lisans (03)' },
-      { code: '49.03.04', ru: 'Спорт', tr: 'Spor Bilimleri ve Antrenörlük', level: 'Lisans (03)', note: 'TR: Antrenörlük Eğitimi' },
+      { code: '49.03.01', ru: 'Физическая культура', tr: 'Beden Eğitimi ve Spor', level: 'Lisans (03)', note: 'Spor fizyolojisi, anatomi, egzersiz metodolojisi ve spor yöneticiliği temellerini kapsar. Spor okulları, fitness merkezleri ve eğitim kurumlarında eğitmen veya yönetici yetiştirir.' },
+      { code: '49.03.02', ru: 'Физическая культура для лиц с отклонениями в состоянии здоровья (адаптивная физическая культура)', tr: 'Engelliler İçin Adaptif Beden Eğitimi ve Spor', level: 'Lisans (03)', note: 'Engelli veya özel gereksinimli bireyler için tıbbi-pedagojik rehabilitasyon, egzersiz terapisi ve paralimpik spor eğitimine odaklanır. Hastane rehabilitasyon klinikleri ve özel spor merkezlerinde çalışılır.' },
+      { code: '49.03.03', ru: 'Рекреация и спортивно-оздоровительный туризм', tr: 'Rekreasyon ve Spor Turizmi', level: 'Lisans (03)', note: 'Açık hava sporları, doğa yürüyüşü/kamp organizasyonu, sağlıklı yaşam programları ve aktif turizm işletmeciliğini birleştirir. Türkiye’deki Rekreasyon bölümleriyle örtüşür.' },
+      { code: '49.03.04', ru: 'Спорт', tr: 'Spor Bilimleri ve Antrenörlük', level: 'Lisans (03)', note: 'Branşa özel yüksek performans antrenman bilimi, spor psikolojisi ve müsabaka hazırlığına odaklanır. Türkiye’deki Antrenörlük Eğitimi bölümünün doğrudan karşılığıdır.' },
     ],
   },
   {
@@ -665,10 +665,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Sanat Tarihi ve Kuramı',
     summary: 'Sanat tarihi, sanat kuramı ve güzel sanatlar.',
     programs: [
-      { code: '50.03.01', ru: 'Искусства и гуманитарные науки', tr: 'Sanatlar ve Beşerî Bilimler (Liberal Arts)', level: 'Lisans (03)' },
-      { code: '50.03.02', ru: 'Изящные искусства', tr: 'Güzel Sanatlar', level: 'Lisans (03)' },
-      { code: '50.03.03', ru: 'История искусств', tr: 'Sanat Tarihi', level: 'Lisans (03)', note: 'TR: Sanat Tarihi' },
-      { code: '50.03.04', ru: 'Теория и история искусств', tr: 'Sanat Kuramı ve Tarihi', level: 'Lisans (03)' },
+      { code: '50.03.01', ru: 'Искусства и гуманитарные науки', tr: 'Sanatlar ve Beşerî Bilimler (Liberal Arts)', level: 'Lisans (03)', note: 'Felsefe, edebiyat, sinema, medya ve kültürel çalışmaları esnek ve disiplinlerarası bir müfredatta (Liberal Arts) birleştirir. Çoğu programda güçlü yabancı dil ve proje/eleştiri eğitimi bulunur.' },
+      { code: '50.03.02', ru: 'Изящные искусства', tr: 'Güzel Sanatlar', level: 'Lisans (03)', note: 'Resim, grafik, heykel ve çağdaş görsel pratiklere odaklanan uygulamalı sanat programıdır. Klasik sanat kuramı yerine atölye üretimi ve yaratıcı proje geliştirme ağırlıktadır.' },
+      { code: '50.03.03', ru: 'История искусств', tr: 'Sanat Tarihi', level: 'Lisans (03)', note: 'Antik dönemden günümüze mimari, resim ve heykel eserlerinin tarihsel gelişimini ve üslup analizini inceler. Türkiye’deki Sanat Tarihi bölümünün doğrudan karşılığıdır.' },
+      { code: '50.03.04', ru: 'Теория и история искусств', tr: 'Sanat Kuramı ve Tarihi', level: 'Lisans (03)', note: 'Sanat tarihi bilgisini estetik kuram, sanat eleştirisi, eser ekspertizi (atribüsyon) ve kataloglamayla birleştirir. Müze küratörlüğü, galeri yönetimi ve sanat piyasası uzmanlığına hazırlar.' },
     ],
   },
   {
@@ -678,12 +678,12 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Kültüroloji, Müzecilik ve Kültür Yönetimi',
     summary: 'Kültür bilimleri, müzecilik, etkinlik/festival yönetmenliği ve kütüphanecilik.',
     programs: [
-      { code: '51.03.01', ru: 'Культурология', tr: 'Kültür Bilimleri (Kültüroloji)', level: 'Lisans (03)' },
-      { code: '51.03.02', ru: 'Народная художественная культура', tr: 'Halk Sanatları Kültürü', level: 'Lisans (03)' },
-      { code: '51.03.03', ru: 'Социально-культурная деятельность', tr: 'Sosyo-Kültürel Faaliyetler ve Kültür Yönetimi', level: 'Lisans (03)' },
-      { code: '51.03.04', ru: 'Музеология и охрана объектов культурного и природного наследия', tr: 'Müzecilik ve Kültürel Mirası Koruma', level: 'Lisans (03)' },
-      { code: '51.03.05', ru: 'Режиссура театрализованных представлений и праздников', tr: 'Tiyatro Gösterileri ve Etkinlik Yönetmenliği', level: 'Lisans (03)' },
-      { code: '51.03.06', ru: 'Библиотечно-информационная деятельность', tr: 'Kütüphane ve Bilgi Faaliyetleri', level: 'Lisans (03)' },
+      { code: '51.03.01', ru: 'Культурология', tr: 'Kültür Bilimleri (Kültüroloji)', level: 'Lisans (03)', note: 'Kültür tarihi, semiyotik, kimlik çalışmaları ve çağdaş medya kültürünü kuramsal ve analitik olarak inceler. Kültür enstitüleri, yayıncılık, sergi küratörlüğü ve akademide çalışma imkânı sunar.' },
+      { code: '51.03.02', ru: 'Народная художественная культура', tr: 'Halk Sanatları Kültürü', level: 'Lisans (03)', note: 'Halk dansları, geleneksel müzik, amatör tiyatro ve folklor topluluklarının sanatsal yönetimi ile eğitmenliğine odaklanır. Kültür merkezleri ve halk sanatları topluluklarında yönetici yetiştirir.' },
+      { code: '51.03.03', ru: 'Социально-культурная деятельность', tr: 'Sosyo-Kültürel Faaliyetler ve Kültür Yönetimi', level: 'Lisans (03)', note: 'Kültür-sanat projeleri, festivaller, konserler ve kamusal etkinliklerin planlama, bütçeleme ve yönetimini öğretir. Türkiye’deki Kültür Yönetimi ve Sanat Yöneticiliği alanlarına karşılık gelir.' },
+      { code: '51.03.04', ru: 'Музеология и охрана объектов культурного и природного наследия', tr: 'Müzecilik ve Kültürel Mirası Koruma', level: 'Lisans (03)', note: 'Müze sergileme tasarımı, koleksiyon yönetimi, kültürel miras mevzuatı ve koruma politikalarını kapsar. Müzeler, anıt koruma kurulları ve kültürel turizm kurumları için uzman yetiştirir.' },
+      { code: '51.03.05', ru: 'Режиссура театрализованных представлений и праздников', tr: 'Tiyatro Gösterileri ve Etkinlik Yönetmenliği', level: 'Lisans (03)', note: 'Açılış törenleri, büyük ölçekli festivaller, meydan şovları ve sahne etkinliklerinin senaryo ve rejisine odaklanır. Uygulamalı yönetmenlik ve etkinlik prodüksiyonu eğitimi verir.' },
+      { code: '51.03.06', ru: 'Библиотечно-информационная деятельность', tr: 'Kütüphane ve Bilgi Faaliyetleri', level: 'Lisans (03)', note: 'Kütüphanecilik, bibliyografya, dijital bilgi sistemleri ve bilgi erişim hizmetlerinin yönetimini öğretir. Türkiye’deki Bilgi ve Belge Yönetimi bölümünün kütüphanecilik kanadıdır.' },
     ],
   },
   {
@@ -693,12 +693,12 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Sahne Sanatları ve Dramaturji',
     summary: 'Tiyatro, koreografi, sahne tasarımı, dramaturji ve sahne sanatları.',
     programs: [
-      { code: '52.03.01', ru: 'Хореографическое искусство', tr: 'Koreografi Sanatı', level: 'Lisans (03)' },
-      { code: '52.03.02', ru: 'Хореографическое исполнительство', tr: 'Koreografi İcrası', level: 'Lisans (03)' },
-      { code: '52.03.03', ru: 'Цирковое искусство', tr: 'Sirk Sanatları', level: 'Lisans (03)' },
-      { code: '52.03.04', ru: 'Технология художественного оформления спектакля', tr: 'Sahne Tasarımı ve Dekor Teknolojisi', level: 'Lisans (03)' },
-      { code: '52.03.05', ru: 'Театроведение', tr: 'Tiyatro Bilimi (Tiyatro Eleştirmenliği)', level: 'Lisans (03)' },
-      { code: '52.03.06', ru: 'Драматургия', tr: 'Dramaturji ve Yazarlık', level: 'Lisans (03)' },
+      { code: '52.03.01', ru: 'Хореографическое искусство', tr: 'Koreografi Sanatı', level: 'Lisans (03)', note: 'Bale/dans koreografisi yazımı, sahneleme, dans pedagojisi ve topluluk yönetimine odaklanır. Yalnızca dans etmeyi değil, eser üretmeyi ve eğitmenlik yapmayı öğretir.' },
+      { code: '52.03.02', ru: 'Хореографическое исполнительство', tr: 'Koreografi İcrası', level: 'Lisans (03)', note: 'Doğrudan profesyonel sahne dansçısı ve bale sanatçısı yetiştirmeye yönelik yoğun pratik programdır. Teknik icra, sahne performansı ve repertuvar çalışmaları ön plandadır.' },
+      { code: '52.03.03', ru: 'Цирковое искусство', tr: 'Sirk Sanatları', level: 'Lisans (03)', note: 'Akrobasi, jonglörlük, illüzyon ve sirk rejisi gibi geleneksel ve çağdaş sahne gösteri tekniklerini öğretir. Rusya’nın köklü sirk akademilerinde yoğun fiziksel uygulama ve yaratıcı sınavla öğrenci alınır.' },
+      { code: '52.03.04', ru: 'Технология художественного оформления спектакля', tr: 'Sahne Tasarımı ve Dekor Teknolojisi', level: 'Lisans (03)', note: 'Tiyatro ve opera sahneleri için dekor, kostüm, ışık, maket ve mekanik sahne sistemlerinin teknik üretimini kapsar. Sahne sanatları ile uygulamalı tasarım/mühendisliği birleştirir.' },
+      { code: '52.03.05', ru: 'Театроведение', tr: 'Tiyatro Bilimi (Tiyatro Eleştirmenliği)', level: 'Lisans (03)', note: 'Tiyatro tarihi, dramatik teori, oyun analizi ve sahne eleştirmenliği üzerine akademik eğitim verir. Mezunlar tiyatro kurumlarında dramaturg, eleştirmen, editör veya araştırmacı olarak çalışır.' },
+      { code: '52.03.06', ru: 'Драматургия', tr: 'Dramaturji ve Yazarlık', level: 'Lisans (03)', note: 'Tiyatro oyunu, sinema ve dizi senaryosu yazımı, olay örgüsü kurgusu ve diyalog tekniklerini öğretir. Türkiye’deki Dramatik Yazarlık ve Senaryo Yazarlığı bölümlerine karşılık gelir.' },
     ],
   },
   {
@@ -708,12 +708,12 @@ export const enlargedGroups: EnlargedGroup[] = [
     tr: 'Müzik ve Konservatuvar Sanatları',
     summary: 'Enstrüman icrası, şan, orkestra şefliği, müzikoloji ve popüler müzik.',
     programs: [
-      { code: '53.03.01', ru: 'Музыкальное искусство эстрады', tr: 'Popüler Müzik ve Caz İcrası', level: 'Lisans (03)' },
-      { code: '53.03.02', ru: 'Музыкально-инструментальное искусство', tr: 'Çalgı / Enstrüman İcrası', level: 'Lisans (03)' },
-      { code: '53.03.03', ru: 'Вокальное искусство', tr: 'Şan / Vokal Sanatı', level: 'Lisans (03)' },
-      { code: '53.03.04', ru: 'Искусство народного пения', tr: 'Halk Müziği Vokal Sanatı', level: 'Lisans (03)' },
-      { code: '53.03.05', ru: 'Дирижирование', tr: 'Koro ve Orkestra Şefliği', level: 'Lisans (03)' },
-      { code: '53.03.06', ru: 'Музыкознание и музыкально-прикладное искусство', tr: 'Müzikoloji ve Uygulamalı Müzik', level: 'Lisans (03)' },
+      { code: '53.03.01', ru: 'Музыкальное искусство эстрады', tr: 'Popüler Müzik ve Caz İcrası', level: 'Lisans (03)', note: 'Caz, pop ve çağdaş müziklerde vokal veya enstrüman icrası, aranjman ve sahne performansına odaklanır. Kabulde uygulamalı müzik/yetenek sınavı ve solfej değerlendirmesi uygulanır.' },
+      { code: '53.03.02', ru: 'Музыкально-инструментальное искусство', tr: 'Çalgı / Enstrüman İcrası', level: 'Lisans (03)', note: 'Piyano, yaylılar, üflemeliler ve vurmalı çalgılarda klasik konservatuvar düzeyinde solistlik ve orkestra eğitimi verir. Güçlü enstrüman altyapısı ve seçme sınavı gerektirir.' },
+      { code: '53.03.03', ru: 'Вокальное искусство', tr: 'Şan / Vokal Sanatı', level: 'Lisans (03)', note: 'Opera, oda müziği ve akademik şan tekniği üzerine uygulamalı ses eğitimi ve sahne çalışması sunar. Türkiye’deki Konservatuvar Opera/Şan bölümlerinin karşılığıdır.' },
+      { code: '53.03.04', ru: 'Искусство народного пения', tr: 'Halk Müziği Vokal Sanatı', level: 'Lisans (03)', note: 'Geleneksel halk şarkıları icrası, folklorik vokal teknikleri ve halk müziği toplulukları yönetimini öğretir. Uygulamalı konser ve alan araştırması ağırlıklı bir konservatuvar programıdır.' },
+      { code: '53.03.05', ru: 'Дирижирование', tr: 'Koro ve Orkestra Şefliği', level: 'Lisans (03)', note: 'Koro, senfoni orkestrası veya halk çalgıları topluluklarını yönetme tekniği, partitür okuma ve müzik teorisini kapsar. İleri düzey solfej, armoni ve piyano becerisi beklenir.' },
+      { code: '53.03.06', ru: 'Музыкознание и музыкально-прикладное искусство', tr: 'Müzikoloji ve Uygulamalı Müzik', level: 'Lisans (03)', note: 'Müzik tarihi, teorisi, etnomüzikoloji, müzik eleştirmenliği ve uygulamalı müzik pedagojisini birleştirir. Konservatuvar ve akademide araştırmacı, editör veya müzik yöneticisi yetiştirir.' },
     ],
   },
   {
@@ -724,10 +724,10 @@ export const enlargedGroups: EnlargedGroup[] = [
     summary: 'Grafik/endüstriyel/moda tasarım, restorasyon, dekoratif sanatlar ve tekstil tasarımı.',
     programs: [
       { code: '54.03.01', ru: 'Дизайн', tr: 'Tasarım (Grafik, Endüstriyel, Moda, İç Mekan profilleri)', level: 'Lisans (03)', note: 'Grafik, UX/UI, moda, endüstriyel veya iç mekân tasarımının tamamı bu tek kod altında profillere ayrılır. Kabulde genellikle portföy veya yetenek sınavı istenir.' },
-      { code: '54.03.02', ru: 'Декоративно-прикладное искусство и народные промыслы', tr: 'Dekoratif Uygulamalı Sanatlar ve El Sanatları', level: 'Lisans (03)' },
-      { code: '54.03.03', ru: 'Искусство костюма и текстиля', tr: 'Kostüm ve Tekstil Sanatı', level: 'Lisans (03)' },
-      { code: '54.03.04', ru: 'Реставрация', tr: 'Sanat Eseri Restorasyonu', level: 'Lisans (03)' },
-      { code: '54.03.05', ru: 'Традиционное прикладное искусство', tr: 'Geleneksel Uygulamalı Sanatlar', level: 'Lisans (03)' },
+      { code: '54.03.02', ru: 'Декоративно-прикладное искусство и народные промыслы', tr: 'Dekoratif Uygulamalı Sanatlar ve El Sanatları', level: 'Lisans (03)', note: 'Seramik, cam, metal, mücevher ve dekoratif objelerde hem geleneksel teknikleri hem çağdaş ürün tasarımını kapsar. 54.03.05’e göre iç mekân ve modern endüstriyel uygulamalarla daha iç içedir.' },
+      { code: '54.03.03', ru: 'Искусство костюма и текстиля', tr: 'Kostüm ve Tekstil Sanatı', level: 'Lisans (03)', note: 'Moda tasarımı, sahne kostümü, kumaş deseni ve sanatsal tekstil üretimi üzerine atölye ağırlıklı eğitim verir. Çizim, renk ve kompozisyon temelli yetenek sınavıyla kabul alınır.' },
+      { code: '54.03.04', ru: 'Реставрация', tr: 'Sanat Eseri Restorasyonu', level: 'Lisans (03)', note: 'Tablo, ikona, heykel, duvar resmi ve tarihî objelerin bilimsel analizi, konservasyonu ve aslına uygun onarımını öğretir. Sanat tarihi ile kimya/malzeme bilgisi bir arada kullanılır.' },
+      { code: '54.03.05', ru: 'Традиционное прикладное искусство', tr: 'Geleneksel Uygulamalı Sanatlar', level: 'Lisans (03)', note: 'Lake minyatür, geleneksel ahşap/kemik oymacılığı, dantel ve dokuma gibi tarihsel el sanatlarını özgün kurallarıyla korumaya odaklanır. Modern tasarımdan ziyade el işçiliği ve tarihsel zanaat ustalığı esastır.' },
     ],
   },
   {

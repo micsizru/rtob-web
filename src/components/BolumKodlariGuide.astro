@@ -17,7 +17,7 @@ const tocItems = [
   { id: 'alt-alan-farklari', label: 'Alt Kod Farklılıkları: Benzer Bölümler Nasıl Ayrılır?' },
   { id: 'mufredat-uyarisi', label: 'Altın Kural: Kod Değil, Üniversite Müfredatı Belirleyicidir' },
   { id: 'kod-katalogu', label: 'Tüm Alan Grupları ve Bölüm Kodları Kataloğu (01–58)' },
-  { id: 'yeni-sistem', label: 'Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş' },
+  { id: 'yeni-sistem', label: 'Rusya’nın Yeni Eğitim Sistemi' },
   { id: 'sss', label: 'Sıkça Sorulan Sorular (Öğrenciler ve Denklik)' },
 ];
 
@@ -884,15 +884,15 @@ const jsonLd = {
           </div>
         </article>
 
-        <!-- 6. Yeni Sistem: BVO / SVO -->
+        <!-- 6. Yeni Sistem: Temel ve Uzmanlaşmış Yükseköğretim -->
         <article id="yeni-sistem" class="scroll-mt-24 space-y-6">
           <div class="border-b border-[var(--color-border)] pb-3">
-            <h2 class="text-[var(--color-navy)]">6. Rusya’nın Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş</h2>
+            <h2 class="text-[var(--color-navy)]">6. Rusya’nın Yeni Eğitim Sistemi</h2>
           </div>
 
           <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 space-y-5 text-[var(--color-text)]">
             <p class="leading-relaxed">
-              Son yıllarda Rus üniversitelerinin sayfalarını inceleyen adaylar klasik <span lang="ru">Бакалавриат</span> ve <span lang="ru">Магистратура</span> kavramlarının yanında <strong>БВО</strong> ve <strong>СВО</strong> kısaltmalarıyla karşılaşmaya başladı. Bu değişim, 2023’te başlatılan ve <strong>2030 yılına kadar uzatılıp genişletilen</strong> ulusal yükseköğretim reformunun sonucudur.
+              Son yıllarda Rus üniversitelerinin sayfalarını inceleyen adaylar klasik <strong>Lisans</strong> (<span lang="ru">Бакалавриат</span>) ve <strong>Yüksek Lisans</strong> (<span lang="ru">Магистратура</span>) kavramlarının yanında <strong>Temel Yükseköğretim</strong> (<span lang="ru">БВО</span>) ve <strong>Uzmanlaşmış Yükseköğretim</strong> (<span lang="ru">СВО</span>) ifadeleriyle karşılaşmaya başladı. Bu değişim, 2023’te başlatılan ve <strong>2030 yılına kadar uzatılıp genişletilen</strong> ulusal yükseköğretim reformunun sonucudur.
             </p>
             <p class="leading-relaxed">
               Reformun temel hedefi, klasik 4+2 Bolonya kalıbının dışına çıkıp her alanın ihtiyacına göre esnek eğitim süreleri tanımlamaktır. Örneğin bazı mühendislik ve öğretmenlik bölümlerinin 4 yıla sığdırılmak yerine 5 yıla çıkarılması, temel yükseköğretimi tek başına iş gücü piyasasına hazır hale getirmeyi amaçlar.
@@ -999,46 +999,46 @@ const jsonLd = {
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3 pt-2">
               <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
                 <span class="inline-block rounded-full bg-[var(--color-navy)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-white">
-                  БВО · 4–6 Yıl
+                  Temel Yükseköğretim (БВО) · 4–6 Yıl
                 </span>
-                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
-                  Базовое высшее образование
-                </h3>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]">
                   Temel Yükseköğretim
+                </h3>
+                <p class="mt-1 text-xs font-semibold text-[var(--color-crimson)]" lang="ru">
+                  Базовое высшее образование (БВО)
                 </p>
                 <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  Klasik Bakalavriat ve Spetsialitet’in yerini alır. Bilişim ve turizm gibi alanlarda 4 yıl; mühendislik, pedagoji ve doğa bilimlerinin çoğunda 5 yıl; ileri bilim veya şarkiyat gibi özel alanlarda 6 yıla kadar sürer.
+                  Klasik Lisans (<span lang="ru">Бакалавриат</span>) ve Uzmanlık (<span lang="ru">Специалитет</span>) kademelerinin yerini alır. Bilişim ve turizm gibi alanlarda 4 yıl; mühendislik, pedagoji ve doğa bilimlerinin çoğunda 5 yıl; ileri bilim veya şarkiyat gibi özel alanlarda 6 yıla kadar sürer.
                 </p>
               </div>
 
               <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
                 <span class="inline-block rounded-full bg-[var(--color-crimson)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-white">
-                  СВО · 1–3 Yıl
+                  Uzmanlaşmış Yükseköğretim (СВО) · 1–3 Yıl
                 </span>
-                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
-                  Специализированное высшее образование
-                </h3>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]">
                   Uzmanlaşmış Yükseköğretim
+                </h3>
+                <p class="mt-1 text-xs font-semibold text-[var(--color-crimson)]" lang="ru">
+                  Специализированное высшее образование (СВО)
                 </p>
                 <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  Magistratura (Yüksek Lisans), Ordinatura ve Asistanlık-Stajyerlik kademelerini birleştiren üst basamaktır. Mezunların belirli bir Ar-Ge, klinik veya yönetsel dalda derinleşmesini sağlar.
+                  Yüksek Lisans (<span lang="ru">Магистратура</span>), Tıpta Uzmanlık (<span lang="ru">Ординатура</span>) ve Sanatta Yeterlik (<span lang="ru">Ассистентура-стажировка</span>) kademelerini birleştiren üst basamaktır. Mezunların belirli bir Ar-Ge, klinik veya yönetsel dalda derinleşmesini sağlar.
                 </p>
               </div>
 
               <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
                 <span class="inline-block rounded-full bg-[var(--color-navy-soft)] px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-navy)]">
-                  Аспирантура
+                  Doktora (Аспирантура)
                 </span>
-                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]" lang="ru">
-                  Профессиональное образование
-                </h3>
-                <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-crimson)]">
+                <h3 class="mt-3 text-base font-bold text-[var(--color-navy)]">
                   Bilimsel Doktora Basamağı
+                </h3>
+                <p class="mt-1 text-xs font-semibold text-[var(--color-crimson)]" lang="ru">
+                  Профессиональное образование
                 </p>
                 <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  Doktora eğitimi artık ayrı bir “profesyonel bilimsel eğitim” kademesi olarak konumlandırılır; odak noktası doğrudan tez hazırlığı ve <span lang="ru">Кандидат наук</span> savunmasıdır.
+                  Doktora eğitimi artık ayrı bir “profesyonel bilimsel eğitim” kademesi olarak konumlandırılır; odak noktası doğrudan tez hazırlığı ve Bilim Adayı (<span lang="ru">Кандидат наук</span>) savunmasıdır.
                 </p>
               </div>
             </div>
