@@ -17,8 +17,8 @@ const tocItems = [
   { id: 'alt-alan-farklari', label: 'Alt Kod Farklılıkları: Benzer Bölümler Nasıl Ayrılır?' },
   { id: 'mufredat-uyarisi', label: 'Altın Kural: Kod Değil, Üniversite Müfredatı Belirleyicidir' },
   { id: 'kod-katalogu', label: 'Tüm Alan Grupları ve Bölüm Kodları Kataloğu (01–58)' },
-  { id: 'sss', label: 'Sıkça Sorulan Sorular (Öğrenciler ve Denklik)' },
   { id: 'yeni-sistem', label: 'Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş' },
+  { id: 'sss', label: 'Sıkça Sorulan Sorular (Öğrenciler ve Denklik)' },
 ];
 
 const degreeLevels = [
@@ -36,7 +36,7 @@ const degreeLevels = [
     tr: 'Lisans · Temel Yükseköğretim',
     duration: '4 yıl (БВО: 4–6 yıl)',
     yok: '4 Yıllık Lisans Diploması',
-    summary: 'Klasik Bolonya uyumlu temel üniversite derecesi. Pilot üniversitelerde uygulanan yeni sistemde yerini 4–6 yıllık БВО (Temel Yükseköğretim) almaya başlamıştır (bkz. Bölüm 7).',
+    summary: 'Klasik Bolonya uyumlu temel üniversite derecesi. Pilot üniversitelerde uygulanan yeni sistemde yerini 4–6 yıllık БВО (Temel Yükseköğretim) almaya başlamıştır (bkz. Bölüm 6).',
   },
   {
     code: '04',
@@ -44,7 +44,7 @@ const degreeLevels = [
     tr: 'Yüksek Lisans · Uzmanlaşmış Yükseköğretim',
     duration: '2 yıl (СВО: 1–3 yıl)',
     yok: 'Tezli Yüksek Lisans',
-    summary: 'Lisans (03) veya Uzmanlık (05) mezunlarının derinleştiği ya da alan değiştirebildiği lisansüstü derece. Pilot üniversitelerde yeni sistemde СВО (Uzmanlaşmış Yükseköğretim) olarak yer alır (bkz. Bölüm 7).',
+    summary: 'Lisans (03) veya Uzmanlık (05) mezunlarının derinleştiği ya da alan değiştirebildiği lisansüstü derece. Pilot üniversitelerde yeni sistemde СВО (Uzmanlaşmış Yükseköğretim) olarak yer alır (bkz. Bölüm 6).',
   },
   {
     code: '05',
@@ -289,16 +289,16 @@ const faqs = [
     a: 'ОКСО kodu, aldığınız eğitimin resmi seviyesini (örneğin 03 Bakalavriat mı, 05 Spetsialitet mi, yoksa 02 meslek yüksekokulu mu) ve bağlı bulunduğu ana bilim alanını uluslararası ölçekte netleştirir. Ancak YÖK denklik incelemesinde tek başına koda değil; diploma ekindeki (Приложение к диплому) toplam kredi/saatlere, ders içeriklerine (Учебный план) ve mezuniyet derecesine bakılır.',
   },
   {
-    q: 'Бакалавриат (03) ile Специалитет (05) arasındaki temel fark nedir?',
+    q: 'Lisans (Бакалавриат - 03) ile Uzmanlık (Специалитет - 05) arasındaki temel fark nedir?',
     a: 'Бакалавриат genellikle 4 yıl süren klasik lisans derecesidir ve doktora (Аспирантура) öncesinde 2 yıllık Yüksek Lisans (Магистратура - 04) gerektirir. Специалитет ise Rusya’nın 5–6 yıllık bütünleşik uzmanlık derecesidir (Tıp, Diş Hekimliği, Eczacılık, Nükleer Mühendislik vb.); mezunları doğrudan uzman unvanı alır ve yüksek lisans yapmadan doktoraya veya tıpta uzmanlığa (Ординатура) başvurabilir.',
   },
   {
-    q: 'Yeni БВО ve СВО eğitim sistemi şu an tüm Rus üniversitelerinde uygulanıyor mu?',
+    q: 'Yeni Temel Yükseköğretim (БВО) ve Uzmanlaşmış Yükseköğretim (СВО) sistemi şu an tüm Rus üniversitelerinde uygulanıyor mu?',
     a: 'Hayır. 2023’te başlatılan ve 2030’a kadar aşamalı pilot model olarak yürütülen reform kapsamında, ilk etapta 6 üniversitede başlayan uygulama 2026 itibarıyla 17 büyük üniversiteye genişletilmiştir. Diğer üniversiteler geçiş takvimine kadar mevcut 03/04/05 standartlarıyla devam etmektedir.',
   },
   {
     q: 'Aynı bölüm koduna sahip iki farklı üniversitede aynı dersleri mi görürüm?',
-    a: 'Kesinlikle hayır. ОКСО kodları genel geçer çatı alan kodlarıdır. Federal standart (ФГОС) ana çerçeveyi çizer; ancak her üniversite kendi eğitim programını (Образовательная программа) ve profilini (Профиль) bağımsız yazar. Hatta aynı üniversite içinde bile aynı koda (ör. 09.03.04 veya 38.03.01) bağlı iki farklı profilin ders müfredatı birbirinden tamamen farklı olabilir.',
+    a: 'Bazen evet, bazen hayır. ОКСО kodları federal düzeyde tanımlanmış çatı alan kodlarıdır; bu nedenle temel zorunlu derslerde benzerlikler görülebilir. Ancak her üniversite kendi eğitim programını (Образовательная программа) ve profilini (Профиль) bağımsız yazar. Hatta aynı üniversite içinde bile aynı koda (ör. 09.03.04 veya 38.03.01) bağlı iki farklı profilin ders müfredatı birbirinden tamamen farklı olabilir.',
   },
 ];
 
@@ -378,17 +378,10 @@ const jsonLd = {
           <strong>ОКСО (Eğitim Uzmanlıkları Sınıflandırıcısı)</strong> alan kodlarıdır.
         </p>
         <p class="mt-3 text-base leading-relaxed text-[var(--color-text-muted)]">
-          Bu rehber yalnızca “kodların açılımını” vermek için değil; Rusya’nın bölüm mantığını,{' '}
-          <strong>Bakalavriat – Spetsialitet – Magistratura</strong> ayrımını, pilot uygulamaya giren yeni{' '}
-          <strong>БВО ve СВО</strong> derecelerini, Türkiye’deki karşılıklarını ve tercih yaparken neden mutlaka üniversite müfredatını incelemeniz gerektiğini anlatmak için hazırlandı.
+          Bu rehberde kodların açılımını, Rusya’nın bölüm mantığını,{' '}
+          <strong>Lisans (Bakalavriat) – Uzmanlık (Spetsialitet) – Yüksek Lisans (Magistratura)</strong> ayrımını, pilot uygulamaya giren yeni{' '}
+          <strong>Temel ve Uzmanlaşmış Yükseköğretim (БВО ve СВО)</strong> derecelerini, Türkiye’deki karşılıklarını ve tercih yaparken dikkat etmeniz gereken noktaları bulabilirsiniz.
         </p>
-
-        <div class="mt-6 rtob-bulletin rtob-bulletin--compact">
-          <p class="text-sm leading-relaxed text-[var(--color-text)]">
-            <strong class="text-[var(--color-navy)]">En Kritik Özet:</strong>{' '}
-            3 haneli bölüm kodları <strong>genel geçer çatı alan kodlarıdır</strong>. Aynı kodu taşıyan iki farklı üniversite — hatta aynı üniversite içindeki iki farklı program — birbirinden bambaşka dersler işleyebilir. Karar vermeden önce mutlaka ilgili üniversitenin <em>профиль</em> (alt program) ve <em>учебный план</em> (müfredat) belgelerine bakın.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -428,7 +421,7 @@ const jsonLd = {
 
           <div class="space-y-4 text-[var(--color-text)]">
             <p class="leading-relaxed">
-              Türkiye’de yükseköğretim mimarisi ağırlıklı olarak <strong>Ön Lisans (2 yıl) → Lisans (4 yıl) → Yüksek Lisans (2 yıl) → Doktora</strong> çizgisinde ilerler. Rusya ise hem Bolonya Süreci’nden gelen <em>Lisans + Yüksek Lisans</em> yapısını hem de Sovyet/Rus akademisinin geleneksel 5–6 yıllık tek aşamalı <strong>Специалитет (Uzmanlık)</strong> modelini bir arada yürütür.
+              Türkiye’de yükseköğretim mimarisi ağırlıklı olarak <strong>Ön Lisans (2 yıl) → Lisans (4 yıl) → Yüksek Lisans (2 yıl) → Doktora</strong> çizgisinde ilerler. Rusya’da ise <strong>2027 yılı itibarıyla</strong> hem klasik <em>Lisans (Бакалавриат) + Yüksek Lisans (Магистратура)</em> ve geleneksel 5–6 yıllık tek aşamalı <strong>Uzmanlık (<span lang="ru">Специалитет</span>)</strong> modeli, hem de pilot üniversitelerde uygulanan yeni <strong>Temel Yükseköğretim (<span lang="ru">БВО</span>)</strong> ve <strong>Uzmanlaşmış Yükseköğretim (<span lang="ru">СВО</span>)</strong> yapısı bir arada yürütülmektedir.
             </p>
             <p class="leading-relaxed">
               Özellikle ilk kez başvuru yapan Türk öğrencilerin en sık düştüğü yanılgı, <strong>Специалитет (05)</strong> derecesini “2 yıllık yüksek lisans” veya “ön lisans” sanmaktır. Oysa <span lang="ru">Специалитет</span>, liseden hemen sonra girilen, 5 ila 6 yıl süren tam kapsamlı bir yükseköğretim derecesidir ve sahibine doğrudan uzman statüsüyle doktora (<span lang="ru">Аспирантура</span>) veya tıpta uzmanlık (<span lang="ru">Ординатура</span>) kapısını açar.
@@ -484,47 +477,47 @@ const jsonLd = {
             </p>
 
             <!-- Visual Code Anatomy Card -->
-            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
-                <div class="rounded-xl border-2 border-[var(--color-navy)] bg-white px-4 py-2.5 shadow-xs">
-                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-navy)]">09</div>
-                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-navy)]">
+            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-6">
+              <div class="flex flex-nowrap items-stretch justify-center gap-1.5 sm:gap-3 text-center">
+                <div class="min-w-0 flex-1 max-w-[175px] rounded-xl border-2 border-[var(--color-navy)] bg-white px-2 py-2.5 sm:px-4 sm:py-3 shadow-xs">
+                  <div class="font-mono text-xl sm:text-3xl font-extrabold text-[var(--color-navy)]">11</div>
+                  <div class="mt-1 text-[9px] sm:text-[11px] font-bold uppercase leading-tight tracking-wide sm:tracking-wider text-[var(--color-navy)]">
                     1. Hane · Ana Grup
                   </div>
                 </div>
-                <span class="font-mono text-2xl font-bold text-[var(--color-text-muted)]">.</span>
-                <div class="rounded-xl border-2 border-[var(--color-crimson)] bg-white px-4 py-2.5 shadow-xs">
-                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-crimson)]">03</div>
-                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-crimson)]">
+                <span class="self-center shrink-0 font-mono text-lg sm:text-2xl font-bold text-[var(--color-text-muted)]">.</span>
+                <div class="min-w-0 flex-1 max-w-[175px] rounded-xl border-2 border-[var(--color-crimson)] bg-white px-2 py-2.5 sm:px-4 sm:py-3 shadow-xs">
+                  <div class="font-mono text-xl sm:text-3xl font-extrabold text-[var(--color-crimson)]">03</div>
+                  <div class="mt-1 text-[9px] sm:text-[11px] font-bold uppercase leading-tight tracking-wide sm:tracking-wider text-[var(--color-crimson)]">
                     2. Hane · Derece
                   </div>
                 </div>
-                <span class="font-mono text-2xl font-bold text-[var(--color-text-muted)]">.</span>
-                <div class="rounded-xl border-2 border-[var(--color-navy)]/60 bg-white px-4 py-2.5 shadow-xs">
-                  <div class="font-mono text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">04</div>
-                  <div class="mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                    3. Hane · Alt Alan
+                <span class="self-center shrink-0 font-mono text-lg sm:text-2xl font-bold text-[var(--color-text-muted)]">.</span>
+                <div class="min-w-0 flex-1 max-w-[175px] rounded-xl border-2 border-[var(--color-navy)]/60 bg-white px-2 py-2.5 sm:px-4 sm:py-3 shadow-xs">
+                  <div class="font-mono text-xl sm:text-3xl font-extrabold text-[var(--color-text)]">01</div>
+                  <div class="mt-1 text-[9px] sm:text-[11px] font-bold uppercase leading-tight tracking-wide sm:tracking-wider text-[var(--color-text-muted)]">
+                    3. Hane · Alt Bölüm
                   </div>
                 </div>
               </div>
 
               <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 text-sm">
                 <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
-                  <div class="font-bold text-[var(--color-navy)]">09 → Genişletilmiş Grup</div>
+                  <div class="font-bold text-[var(--color-navy)]">11 → Ana Alan Grubu</div>
                   <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                    <strong>Укрупнённая группа:</strong> Alan ailesini gösterir. <code class="font-mono">09</code> “Bilişim ve Bilgisayar Teknolojileri” grubudur.
+                    Bölümün bağlı olduğu büyük aileyi gösterir (<span lang="ru">Укрупнённая группа</span>). Örneğin <code class="font-mono">11</code>, “Elektronik, Radyoteknik ve İletişim Sistemleri” grubudur.
                   </p>
                 </div>
                 <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
                   <div class="font-bold text-[var(--color-crimson)]">03 → Eğitim Düzeyi</div>
                   <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                    <strong>Уровень образования:</strong> Hangi dereceyi alacağınızı söyler. <code class="font-mono">03</code> = Lisans (Бакалавриат), <code class="font-mono">04</code> = Yüksek Lisans, <code class="font-mono">05</code> = Uzmanlık (Специалитет).
+                    Hangi dereceyi alacağınızı söyler (<span lang="ru">Уровень образования</span>). Örneğin <code class="font-mono">03</code> = Lisans (Бакалавриат), <code class="font-mono">04</code> = Yüksek Lisans (Магистратура), <code class="font-mono">05</code> = Uzmanlık (Специалитет).
                   </p>
                 </div>
                 <div class="rounded-xl border border-[var(--color-border)] bg-white p-4">
-                  <div class="font-bold text-[var(--color-text)]">04 → Alt Yönelim Kodu</div>
+                  <div class="font-bold text-[var(--color-text)]">01 → Alt Bölüm Kodu</div>
                   <p class="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                    <strong>Направление подготовки:</strong> Grup içindeki spesifik dalın sıra numarasıdır. <code class="font-mono">09.03.04</code> = Yazılım Mühendisliği (Программная инженерия).
+                    Grup içindeki spesifik bölümün sıra numarasıdır (<span lang="ru">Направление подготовки</span>). Örneğin <code class="font-mono">11.03.01</code> = Radyoteknik (Радиотехника).
                   </p>
                 </div>
               </div>
@@ -534,21 +527,24 @@ const jsonLd = {
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 text-sm">
               <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
                 <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">31.05.01</div>
-                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Лечебное дело</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]">Genel Tıp</div>
+                <div class="text-xs text-[var(--color-text-muted)]" lang="ru">Лечебное дело</div>
                 <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
                   <strong>31</strong> (Klinik Tıp) + <strong>05</strong> (Uzmanlık / 6 yıl) + <strong>01</strong> (Genel Tıp). Türkiye’deki Tıp Fakültesi karşılığı.
                 </p>
               </div>
               <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
                 <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">38.03.01</div>
-                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Экономика</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]">Ekonomi (İktisat)</div>
+                <div class="text-xs text-[var(--color-text-muted)]" lang="ru">Экономика</div>
                 <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
                   <strong>38</strong> (Ekonomi ve Yönetim) + <strong>03</strong> (Lisans / 4 yıl) + <strong>01</strong> (İktisat). Türkiye’deki İktisat karşılığı.
                 </p>
               </div>
               <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
                 <div class="font-mono text-base font-extrabold text-[var(--color-navy)]">41.04.05</div>
-                <div class="mt-1 font-semibold text-[var(--color-text)]" lang="ru">Международные отношения</div>
+                <div class="mt-1 font-semibold text-[var(--color-text)]">Uluslararası İlişkiler</div>
+                <div class="text-xs text-[var(--color-text-muted)]" lang="ru">Международные отношения</div>
                 <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)]">
                   <strong>41</strong> (Siyaset Bilimleri) + <strong>04</strong> (Yüksek Lisans / 2 yıl) + <strong>05</strong> (Uluslararası İlişkiler).
                 </p>
@@ -596,19 +592,22 @@ const jsonLd = {
           </div>
         </article>
 
-        <!-- 4. Altın Kural: Müfredat Uyarısı -->
+        <!-- 4. Tercih Öncesinde Dikkat: Müfredat Uyarısı -->
         <article id="mufredat-uyarisi" class="scroll-mt-24 space-y-6">
           <div class="rtob-post-rejim-b-navy">
-            <span class="inline-block rounded-full bg-white/15 px-3 py-1 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-white">
-              Altın Kural · Tercih Öncesi Kritik Uyarı
-            </span>
-            <h2 class="mt-3 text-white">
-              Kodlar Şemsiyedir: Aynı Kodun Altında Bambaşka Bölümler Gizli Olabilir
-            </h2>
-            <p class="mt-3 text-sm sm:text-base leading-relaxed text-white/90">
-              ОКСО kodları federal düzeyde tanımlanmış <strong>genel geçer ve kapsayıcı alan kodlarıdır</strong>. Ancak bu kodun içini dolduran programı, ders listesini ve uzmanlaşma yönünü <strong>her üniversite kendisi yazar</strong>.
-            </p>
-            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 text-sm">
+            <div class="flex flex-col items-center text-center">
+              <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 font-[family-name:var(--font-display)] text-xs font-bold tracking-wide text-white">
+                <span class="h-2 w-2 rounded-full bg-[var(--color-crimson)]" aria-hidden="true"></span>
+                Tercih Öncesinde Dikkat!
+              </span>
+              <h2 class="mt-4 max-w-2xl text-white">
+                Kodlar Bir Çatıdır: Aynı Kodun Altında Bambaşka Bölümler Gizli Olabilir
+              </h2>
+              <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-white/90">
+                ОКСО kodları federal düzeyde tanımlanmış <strong>genel geçer ve kapsayıcı alan kodlarıdır</strong>. Ancak bu kodun içini dolduran programı, ders listesini ve uzmanlaşma yönünü <strong>her üniversite kendisi yazar</strong>.
+              </p>
+            </div>
+            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 text-left text-sm">
               <div class="rounded-xl border border-white/15 bg-white/10 p-4">
                 <div class="font-bold text-white">Aynı Üniversite İçinde Bile Farklıdır</div>
                 <p class="mt-1.5 text-xs leading-relaxed text-white/85">
@@ -666,13 +665,9 @@ const jsonLd = {
             <h2 class="text-[var(--color-navy)]">5. Tüm Alan Grupları ve Bölüm Kodları Kataloğu (01–58)</h2>
           </div>
 
-          <p class="leading-relaxed text-[var(--color-text)]">
-            Aşağıdaki etkileşimli katalogda Rusya’daki <strong>58 genişletilmiş alan grubunu (01–58)</strong> ve bu grupların altındaki <strong>{totalPrograms} temel lisans (03) ile uzmanlık (05) bölüm kodunu</strong> arayabilir, makro alanlara göre filtreleyebilirsiniz.
-          </p>
-
           <!-- Search & Filter Controls -->
           <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 space-y-4">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div class="relative flex-1">
                 <label for="code-search" class="sr-only">Bölüm kodu veya adı ara</label>
                 <input
@@ -682,45 +677,93 @@ const jsonLd = {
                   class="w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-navy)] focus:outline-none"
                 />
               </div>
+
+              <!-- Multi-select Area Filter Dropdown -->
+              <div class="relative" id="area-dropdown-wrapper">
+                <button
+                  type="button"
+                  id="area-dropdown-toggle"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-controls="area-dropdown-panel"
+                  class="flex w-full items-center justify-between gap-2.5 rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-navy)] transition-colors hover:border-[var(--color-navy)]/50 sm:w-auto sm:min-w-[190px]"
+                >
+                  <span class="flex items-center gap-2">
+                    <span id="area-dropdown-label">Alan Filtresi</span>
+                    <span
+                      id="area-dropdown-count"
+                      hidden
+                      class="rounded-full bg-[var(--color-navy)] px-2 py-0.5 text-[10px] font-bold text-white"
+                    >
+                      0
+                    </span>
+                  </span>
+                  <svg
+                    id="area-dropdown-chevron"
+                    class="h-4 w-4 shrink-0 text-[var(--color-navy)] transition-transform duration-150"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </button>
+
+                <div
+                  id="area-dropdown-panel"
+                  hidden
+                  role="listbox"
+                  aria-multiselectable="true"
+                  aria-label="Eğitim alanları"
+                  class="absolute right-0 z-30 mt-2 w-full min-w-[270px] rounded-2xl border border-[var(--color-border)] bg-white p-2 shadow-lg sm:w-80"
+                >
+                  <div class="max-h-72 space-y-0.5 overflow-y-auto pr-1">
+                    {educationAreas.map((area) => (
+                      <label class="flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface)]">
+                        <input
+                          type="checkbox"
+                          value={String(area.id)}
+                          class="area-filter-checkbox h-4 w-4 shrink-0 rounded border-[var(--color-border)] accent-[var(--color-navy)]"
+                        />
+                        <span class="leading-snug">{area.id}. {area.tr}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <div class="mt-2 border-t border-[var(--color-border)] pt-2">
+                    <button
+                      type="button"
+                      id="area-clear-btn"
+                      class="w-full rounded-xl px-3 py-2 text-center font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] transition-colors hover:bg-[var(--color-crimson-soft)]"
+                    >
+                      Hepsini Temizle
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               <div class="flex items-center gap-2">
                 <button
                   type="button"
                   id="expand-all-btn"
-                  class="rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)]"
+                  class="flex-1 whitespace-nowrap rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2.5 text-xs font-semibold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-navy-soft)] sm:flex-none"
                 >
                   Tümünü Aç
                 </button>
                 <button
                   type="button"
                   id="collapse-all-btn"
-                  class="rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2 text-xs font-semibold text-[var(--color-text-muted)] transition-colors hover:bg-white hover:text-[var(--color-navy)]"
+                  class="flex-1 whitespace-nowrap rounded-xl border border-[var(--color-border)] bg-white px-3.5 py-2.5 text-xs font-semibold text-[var(--color-text-muted)] transition-colors hover:bg-white hover:text-[var(--color-navy)] sm:flex-none"
                 >
                   Tümünü Kapat
                 </button>
               </div>
             </div>
 
-            <!-- Area Filter Pills -->
-            <div class="flex flex-wrap gap-2" role="group" aria-label="Eğitim alanına göre filtrele">
-              <button
-                type="button"
-                data-area="all"
-                class="area-filter-btn rounded-full border border-[var(--color-navy)] bg-[var(--color-navy)] px-3.5 py-1.5 font-[family-name:var(--font-display)] text-xs font-bold text-white transition-colors"
-              >
-                Tümü (58 Grup)
-              </button>
-              {educationAreas.map((area) => (
-                <button
-                  type="button"
-                  data-area={area.id}
-                  class="area-filter-btn rounded-full border border-[var(--color-border)] bg-white px-3.5 py-1.5 font-[family-name:var(--font-display)] text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-navy)]/50 hover:text-[var(--color-navy)]"
-                >
-                  {area.id}. {area.tr}
-                </button>
-              ))}
-            </div>
-
-            <div class="flex items-center justify-between text-xs text-[var(--color-text-muted)]">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-muted)]">
               <span id="catalog-status">58 alan grubu gösteriliyor</span>
               <span>İpucu: Bir grubun üzerine tıklayarak alt bölüm kodlarını açabilirsiniz.</span>
             </div>
@@ -841,42 +884,10 @@ const jsonLd = {
           </div>
         </article>
 
-        <!-- 6. SSS -->
-        <article id="sss" class="scroll-mt-24 space-y-6">
-          <div class="border-b border-[var(--color-border)] pb-3">
-            <h2 class="text-[var(--color-navy)]">6. Sıkça Sorulan Sorular</h2>
-          </div>
-
-          <div class="space-y-3">
-            {faqs.map((item) => (
-              <details class="group rounded-2xl border border-[var(--color-border)] bg-white p-5">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
-                  <span>{item.q}</span>
-                  <svg
-                    class="h-4 w-4 shrink-0 text-[var(--color-crimson)] transition-transform duration-150 group-open:rotate-180"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                </summary>
-                <p class="mt-3 border-t border-[var(--color-border)] pt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </article>
-
-        <!-- 7. Yeni Sistem: BVO / SVO -->
+        <!-- 6. Yeni Sistem: BVO / SVO -->
         <article id="yeni-sistem" class="scroll-mt-24 space-y-6">
           <div class="border-b border-[var(--color-border)] pb-3">
-            <h2 class="text-[var(--color-navy)]">7. Rusya’nın Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş</h2>
+            <h2 class="text-[var(--color-navy)]">6. Rusya’nın Yeni Eğitim Sistemi: БВО, СВО ve Pilot Geçiş</h2>
           </div>
 
           <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8 space-y-5 text-[var(--color-text)]">
@@ -1064,14 +1075,46 @@ const jsonLd = {
           </div>
         </article>
 
+        <!-- 7. SSS -->
+        <article id="sss" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">7. Sıkça Sorulan Sorular</h2>
+          </div>
+
+          <div class="space-y-3">
+            {faqs.map((item) => (
+              <details class="group rounded-2xl border border-[var(--color-border)] bg-white p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-[family-name:var(--font-display)] text-sm sm:text-base font-bold text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <svg
+                    class="h-4 w-4 shrink-0 text-[var(--color-crimson)] transition-transform duration-150 group-open:rotate-180"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </summary>
+                <p class="mt-3 border-t border-[var(--color-border)] pt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </article>
+
         <!-- Footer CTA -->
         <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 class="text-lg font-bold text-[var(--color-navy)]">
-              Rusya’da okuyan öğrencilerden bölüm tavsiyesi almak ister misiniz?
+              Rusya’da öğrenciler en çok ne okuyor öğrenmek istiyor musun?
             </h3>
             <p class="mt-1 text-sm text-[var(--color-text-muted)]">
-              RTÖB öğrenci ağına katılarak aynı bölümde veya şehirde okuyan Türk öğrencilerle doğrudan iletişime geçebilirsiniz.
+              Sen de Rusya’da okuyan bir öğrenciysen aramıza katıl; bölüm istatistiklerimize göz atabilir, topluluğumuzun bir parçası olabilirsin.
             </p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-3">
@@ -1096,7 +1139,13 @@ const jsonLd = {
   <script is:inline>
     (() => {
       const searchInput = document.getElementById('code-search');
-      const areaButtons = Array.from(document.querySelectorAll('.area-filter-btn'));
+      const dropdownWrapper = document.getElementById('area-dropdown-wrapper');
+      const dropdownToggle = document.getElementById('area-dropdown-toggle');
+      const dropdownPanel = document.getElementById('area-dropdown-panel');
+      const dropdownChevron = document.getElementById('area-dropdown-chevron');
+      const dropdownCount = document.getElementById('area-dropdown-count');
+      const clearBtn = document.getElementById('area-clear-btn');
+      const areaCheckboxes = Array.from(document.querySelectorAll('.area-filter-checkbox'));
       const groups = Array.from(document.querySelectorAll('.catalog-group'));
       const statusEl = document.getElementById('catalog-status');
       const emptyEl = document.getElementById('catalog-empty');
@@ -1105,14 +1154,31 @@ const jsonLd = {
 
       if (!searchInput || !groups.length) return;
 
-      let activeArea = 'all';
+      const selectedAreas = new Set();
+
+      const setDropdownOpen = (open) => {
+        if (!dropdownPanel || !dropdownToggle) return;
+        dropdownPanel.hidden = !open;
+        dropdownToggle.setAttribute('aria-expanded', String(open));
+        dropdownChevron?.classList.toggle('rotate-180', open);
+      };
+
+      const updateCountBadge = () => {
+        if (!dropdownCount) return;
+        if (selectedAreas.size > 0) {
+          dropdownCount.textContent = String(selectedAreas.size);
+          dropdownCount.hidden = false;
+        } else {
+          dropdownCount.hidden = true;
+        }
+      };
 
       const applyFilters = () => {
         const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
 
         groups.forEach((group) => {
-          const areaMatch = activeArea === 'all' || group.dataset.area === activeArea;
+          const areaMatch = selectedAreas.size === 0 || selectedAreas.has(group.dataset.area || '');
           const groupText = group.dataset.search || '';
           const queryMatch = !query || groupText.includes(query);
           const isVisible = areaMatch && queryMatch;
@@ -1145,22 +1211,42 @@ const jsonLd = {
         }
       };
 
-      areaButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeArea = btn.dataset.area || 'all';
-          areaButtons.forEach((b) => {
-            const selected = b === btn;
-            b.classList.toggle('bg-[var(--color-navy)]', selected);
-            b.classList.toggle('border-[var(--color-navy)]', selected);
-            b.classList.toggle('text-white', selected);
-            b.classList.toggle('font-bold', selected);
-            b.classList.toggle('bg-white', !selected);
-            b.classList.toggle('border-[var(--color-border)]', !selected);
-            b.classList.toggle('text-[var(--color-text)]', !selected);
-            b.classList.toggle('font-semibold', !selected);
-          });
+      dropdownToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownOpen(dropdownPanel?.hidden ?? false);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (dropdownWrapper && !dropdownWrapper.contains(e.target)) {
+          setDropdownOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setDropdownOpen(false);
+        }
+      });
+
+      areaCheckboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) {
+            selectedAreas.add(cb.value);
+          } else {
+            selectedAreas.delete(cb.value);
+          }
+          updateCountBadge();
           applyFilters();
         });
+      });
+
+      clearBtn?.addEventListener('click', () => {
+        selectedAreas.clear();
+        areaCheckboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        updateCountBadge();
+        applyFilters();
       });
 
       searchInput.addEventListener('input', applyFilters);
