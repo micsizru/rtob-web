@@ -127,7 +127,7 @@ export default defineConfig({
     │   └── rules.md                 # Topluluk İlkeleri ve Yaşam Kuralları metni
     └── pages/
         ├── index.astro              # / — Ana Sayfa
-        ├── biz-kimiz.astro          # /biz-kimiz
+        ├── hakkimizda.astro         # /hakkimizda
         ├── kurallar.astro           # /kurallar
         ├── yonetim.astro            # /yonetim
         ├── veriler.astro            # /veriler
@@ -141,7 +141,7 @@ export default defineConfig({
         │   └── bolum-kodlari.astro  # /rehberler/bolum-kodlari
         └── ru/                      # Rusça ayna sayfalar (toplam 24 statik sayfa)
             ├── index.astro          # /ru
-            ├── biz-kimiz.astro      # /ru/biz-kimiz
+            ├── hakkimizda.astro     # /ru/hakkimizda
             ├── kurallar.astro       # /ru/kurallar
             ├── yonetim.astro        # /ru/yonetim
             ├── veriler.astro        # /ru/veriler
@@ -175,7 +175,7 @@ interface Props {
 Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 1. **Ana Sayfa** (`/` veya `/ru`) — düz link
 2. **RTÖB** — dropdown (`rtobDropdownLinks`):
-   - `Biz Kimiz` (`/biz-kimiz`)
+   - `Hakkımızda` (`/hakkimizda`)
    - `Kurallar` (`/kurallar`)
    - `Yönetim` (`/yonetim`)
    - `Aramıza Katıl` (`/iletisim`) *(mobil dropdown'da ilk 3'ü listelenir, `Aramıza Katıl` altta kırmızı CTA olarak durur)*
