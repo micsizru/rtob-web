@@ -16,7 +16,7 @@
       "role": "Disiplin ve Koordinasyon Sorumlusu",
       "university": "RTÖB Merkez Koordinasyon",
       "city": "Moskova",
-      "photo": null,
+      "photo": "/images/team/yonetim-pp/abdullah-demil.jpg",
       "linkedin": null,
       "approved": true
     }
@@ -42,21 +42,18 @@
     }
   ],
   "council": [
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Moskova Devlet Üniversitesi (MGU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Rusya Halklar Dostluğu Üniversitesi (RUDN)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "St. Petersburg Devlet Üniversitesi (SPbGU)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Yüksek Ekonomi Okulu (HSE)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "MGIMO", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Kazan Federal Üniversitesi (KFU)", "city": "Kazan", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Ural Federal Üniversitesi (UrFU)", "city": "Yekaterinburg", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Büyük Petro St. Petersburg Politeknik Üniversitesi (SPbPU)", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Ulusal Bilim ve Teknoloji Üniversitesi (MISIS)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Ulusal Nükleer Araştırmalar Üniversitesi (MEPhI)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Lobaçevskiy Nijniy Novgorod Devlet Üniversitesi (NNGU)", "city": "Nijniy Novgorod", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Seçenov Üniversitesi", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "Bauman Moskova Devlet Teknik Üniversitesi (MGTU)", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ayşe Zeynep", "role": "Konsey Üyesi", "university": "Tomsk Devlet Üniversitesi (TSU)", "city": "Tomsk", "photo": null, "linkedin": null, "approved": true },
-    { "name": "Ahmet Mehmet", "role": "Konsey Üyesi", "university": "ITMO Üniversitesi", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true }
+    { "name": "Doğuhan Kaan", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/doguhan-kaan.png", "linkedin": null, "approved": true },
+    { "name": "İlber Vasfi Sel", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/ilber-vasfi-sel.jpeg", "linkedin": null, "approved": true },
+    { "name": "Çağatay Vural", "role": "Konsey Üyesi", "university": "Devlet Akademik Beşeri Bilimler Üniversitesi (GAUGN)", "city": "Moskova", "photo": "/images/team/yonetim-pp/cagatay-vural.png", "linkedin": null, "approved": true },
+    { "name": "Sedat Özaras", "role": "Konsey Üyesi", "university": "St. Petersburg Devlet Üniversitesi (SPbGU) & SPbGEU", "city": "St. Petersburg", "photo": "/images/team/yonetim-pp/sedat-ozaras.png", "linkedin": null, "approved": true },
+    { "name": "Mustafa Türkmen", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/mustafa-turkmen.png", "linkedin": null, "approved": true },
+    { "name": "Okan Özer", "role": "Konsey Üyesi", "university": "Nijniy Novgorod Koordinasyonu", "city": "Nijniy Novgorod", "photo": "/images/team/yonetim-pp/okan-ozer.png", "linkedin": null, "approved": true },
+    { "name": "Mehmet Gökhan Sel", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/mehmet-gokhan-sel.png", "linkedin": null, "approved": true },
+    { "name": "Murathan Yılmaz", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/murathan-yilmaz.png", "linkedin": null, "approved": true },
+    { "name": "Salih Güçlüten", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/salih-gucluten.png", "linkedin": null, "approved": true },
+    { "name": "Kerem Gül", "role": "Konsey Üyesi", "university": "", "city": "", "photo": "/images/team/yonetim-pp/kerem-gul.png", "linkedin": null, "approved": true },
+    { "name": "Emre Can", "role": "Konsey Üyesi", "university": "ITMO Üniversitesi", "city": "St. Petersburg", "photo": null, "linkedin": null, "approved": true },
+    { "name": "Emre Yiğit", "role": "Konsey Üyesi", "university": "Kazan Federal Üniversitesi (KFU)", "city": "Kazan", "photo": null, "linkedin": null, "approved": true }
   ],
   "cityCoordinators": [
     { "name": "Ertuğrul Arslan", "role": "Bölge / Şehir Temsilcisi", "university": "Moskova Koordinasyonu", "city": "Moskova", "photo": null, "linkedin": null, "approved": true },
