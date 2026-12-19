@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang?: 'tr' | 'ru';
+}
+
+const { lang = 'tr' } = Astro.props;
+
+const homeHref = lang === 'ru' ? '/ru' : '/';
+const guidesHref = lang === 'ru' ? '/ru/rehberler' : '/rehberler';
+
+const tocItems = [
+  { id: 'denklik-nedir', label: 'Denklik belgesi nedir?' },
+  { id: 'ilk-400', label: '1. İlk 400 kriteri ne anlama geliyor?' },
+  { id: 'ilk-1000-ve-yks', label: '2. İlk 1000 ve YKS: Dört alan için özel şartlar' },
+  { id: 'diger-bolumler', label: '3. Diğer bölümlerde denklik nasıl alınır?' },
+  { id: 'dil-belgesi', label: '4. Dil belgesi: 2026 değişikliği' },
+  { id: 'universite-secerken', label: '5. Üniversite seçerken dikkat edilmesi gerekenler' },
+  { id: 'basvuru-sureci', label: '6. Denklik başvuru süreci' },
+  { id: 'ozetle', label: 'Özetle' },
+  { id: 'resmi-kaynaklar', label: 'Resmî kaynaklar' },
+];
+
+const officialSources = [
+  {
+    label: 'YÖK Tanıma ve Denklik Hizmetleri',
+    url: 'https://denklik.yok.gov.tr/',
+  },
+  {
+    label: 'e-Devlet Okul Tanıma Belgesi Sorgulama',
+    url: 'https://www.turkiye.gov.tr/yok-okul-tanima-belgesi-sorgulama',
+  },
+  {
+    label: 'Yurtdışı Yükseköğretim Diplomaları Tanıma ve Denklik Yönetmeliği (Mevzuat Bilgi Sistemi)',
+    url: 'https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=24138&MevzuatTur=7&MevzuatTertip=5',
+  },
+  {
+    label: 'Resmî Gazete — 15 Mart 2024 tarihli değişiklik (32490)',
+    url: 'https://www.resmigazete.gov.tr/eskiler/2024/03/20240315-1.htm',
+  },
+  {
+    label: 'Resmî Gazete — 24 Mayıs 2024 tarihli değişiklik (32555)',
+    url: 'https://www.resmigazete.gov.tr/eskiler/2024/05/20240524-2.htm',
+  },
+  {
+    label: 'Resmî Gazete — 28 Şubat 2026 tarihli değişiklik (33182)',
+    url: 'https://www.resmigazete.gov.tr/eskiler/2026/02/20260228-2.htm',
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title="YÖK Denklik Rehberi — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Yurt dışı yükseköğretim diplomaları için YÖK tanıma ve denklik şartları, ilk 400 ve ilk 1000 kriterleri, YKS başarı sıralaması, 2026 dil belgesi değişikliği ve başvuru süreci."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href={homeHref} class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <a href={guidesHref} class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-medium text-[var(--color-navy)]">YÖK Denklik Rehberi</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="rtob-pill rtob-pill-navy">Mevzuat ve Denklik</span>
+          <span class="text-sm text-[var(--color-text-muted)]">
+            Aralık 2026 itibarıyla geçerli düzenlemeler
+          </span>
+        </div>
+        <h1 class="text-[var(--color-navy)]">
+          YÖK Denklik Rehberi
+        </h1>
+        <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
+          Yurt dışı yükseköğretim diplomaları için tanıma ve denklik şartlarını, ilk 400 ve ilk 1000
+          kriterlerini, YKS başarı sıralaması kuralını, 2026 dil belgesi değişikliğini ve başvuru
+          sürecini güncel mevzuat çerçevesinde özetleyen rehber.
+        </p>
+        <div class="mt-5 rounded-xl border-l-4 border-[var(--color-navy)] bg-[var(--color-navy-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--color-text)]">
+          <strong>Temel mevzuat:</strong> Yurtdışı Yükseköğretim Diplomaları Tanıma ve Denklik
+          Yönetmeliği (5 Aralık 2017, Resmî Gazete 30261). Önemli değişiklikler: 15 Mart 2024
+          (32490), 24 Mayıs 2024 (32555) ve 28 Şubat 2026 (33182). Aşağıdaki açıklamalar özellikle
+          yeni kayıt yaptırmayı planlayan adaylara yöneliktir.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 sm:py-14">
+    <div class="rtob-container">
+      <div class="mx-auto max-w-4xl space-y-12">
+        <!-- İçindekiler -->
+        <nav
+          aria-label="İçindekiler"
+          class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6"
+        >
+          <h2 class="mb-4 text-lg font-bold text-[var(--color-navy)]">İçindekiler</h2>
+          <ol class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {tocItems.map((item, idx) => (
+              <li>
+                <a
+                  href={`#${item.id}`}
+                  class="flex items-center gap-2.5 rounded-xl border border-transparent bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border)] hover:text-[var(--color-navy)]"
+                >
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-navy-soft)] text-xs font-bold text-[var(--color-navy)]">
+                    {idx + 1}
+                  </span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <!-- Denklik belgesi nedir? -->
+        <article id="denklik-nedir" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Denklik belgesi nedir?</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Denklik, YÖK tarafından tanınan yurt dışı yükseköğretim kurumları ve programlarından
+              alınan diplomaların Türkiye’deki eşdeğer eğitim düzeyi ve kazanımlar bakımından
+              değerlendirilmesidir. Denklik belgesi, diplomanın Türk yükseköğretim sisteminde hangi
+              alan ve düzeye karşılık geldiğini gösterir. İşe giriş, meslek icrası veya öğrenime
+              devam için ilgili kurumun şartlarına göre istenebilir.
+            </p>
+            <p class="leading-relaxed">
+              <strong>Tanıma belgesi</strong> ise üniversitenin ve ilgili programın YÖK tarafından
+              tanınıp tanınmadığını gösterir; diploma denkliği yerine geçmez. Üniversite seçmeden
+              önce e-Devlet üzerinden{' '}
+              <a
+                href="https://www.turkiye.gov.tr/yok-okul-tanima-belgesi-sorgulama"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+              >
+                Okul Tanıma Belgesi Sorgulama
+              </a>{' '}
+              hizmetini kullanmanız önerilir.
+            </p>
+          </div>
+        </article>
+
+        <!-- 1. İlk 400 -->
+        <article id="ilk-400" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">1. İlk 400 kriteri ne anlama geliyor?</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <ul class="list-disc space-y-3 pl-5 leading-relaxed">
+              <li>
+                Eğitime başlanan yıl YÖK’ün belirlediği dünya üniversite sıralamalarının en az
+                üçünde <strong>ilk 400’de</strong> bulunan üniversitelerden alınan diplomalar,
+                Türkiye’de eşdeğer bir karşılık bulunması ve diğer şartların sağlanması hâlinde
+                kural olarak SYBS uygulanmadan değerlendirilir. YÖK’ün değerlendirme hakkı ve ilgili
+                özel alan hükümleri saklıdır.
+              </li>
+              <li>
+                İlk 400 dışında olmak tek başına denklik başvurusunun reddedilme nedeni değildir.
+                Bu kriter, genel bir başvuru sınırı değil, denklik sürecini kolaylaştıran
+                düzenlemelerden biridir.
+              </li>
+              <li>
+                <strong>SYBS (Seviye ve Yeterlik Belirleme Sistemi);</strong> gerektiğinde sınav,
+                ders veya staj tamamlama, proje ve benzeri yeterlik değerlendirmelerini kapsar.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. İlk 1000 ve YKS -->
+        <article id="ilk-1000-ve-yks" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">2. İlk 1000 ve YKS: Dört alan için özel şartlar</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <ul class="list-disc space-y-3 pl-5 leading-relaxed">
+              <li>
+                <strong>Tıp, diş hekimliği, eczacılık ve hukuk</strong> programlarında, eğitime
+                başlanan yıl YÖK’ün belirlediği sıralamaların en az ikisinde{' '}
+                <strong>ilk 1000’de</strong> bulunan üniversitelerin mezunlarının denklik
+                başvuruları kabul edilerek bireysel olarak incelenir. Gerekirse SYBS uygulanabilir.
+              </li>
+              <li>
+                Bu dört alanda söz konusu sıralama şartını karşılamayan üniversitelerden mezun
+                olanların başvuruları, aşağıda belirtilen YKS istisnası dışında reddedilir.
+              </li>
+              <li>
+                <strong>Ortaöğrenimini Türkiye’de tamamlayan adaylar için istisna:</strong>{' '}
+                Üniversite ilk 1000 kriterini karşılamıyorsa, kayıt olunan yıl YKS’de ilgili
+                programın puan türünde aranan <strong>asgari başarı sıralamasının</strong>{' '}
+                sağlanması gerekir. Aksi hâlde başvuru reddedilir. Burada söz konusu olan yalnızca
+                bir taban puan değil, başarı sıralamasıdır.
+              </li>
+              <li>
+                Türkiye’de ortaöğrenimini tamamlayanların, Türkiye’de başarı sıralaması şartı
+                aranan ve eğitim dili Türkçe olan yurt dışı programları için ayrıca Madde 7/6-ç
+                hükmünü dikkate almaları gerekir.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Diğer bölümler -->
+        <article id="diger-bolumler" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">3. Diğer bölümlerde denklik nasıl alınır?</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Mühendislik, bilgisayar bilimleri, ekonomi, uluslararası ilişkiler ve diğer alanlarda
+              yukarıdaki dört programa özgü genel ilk 1000 sınırlaması uygulanmaz. Ancak programa ve
+              öğretim türüne ilişkin diğer şartlar geçerlidir.
+            </p>
+            <ul class="list-disc space-y-3 pl-5 leading-relaxed">
+              <li>
+                Öncelikle kurum ve programın tanınması, belgelerin doğruluğu ve eğitimin niteliği
+                incelenir.
+              </li>
+              <li>
+                Dersler, temel kazanımlar, uygulamalar, staj ve projeler yeterli bulunursa SYBS
+                uygulanmadan denklik verilebilir.
+              </li>
+              <li>
+                Eksiklik varsa SYBS kapsamında ek yükümlülükler belirlenebilir.
+              </li>
+              <li>
+                Türkiye’de aynı veya benzer program bulunmuyorsa diğer şartların sağlanması
+                kaydıyla ilgili derece düzeyinde eşdeğerlik değerlendirilebilir.
+              </li>
+              <li>
+                Lizbon Tanıma Sözleşmesine taraf ülkelerde, Madde 7/5 kapsamındaki koşulları
+                sağlayan diğer program mezunlarına SYBS olmadan denklik verilebilir.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4. Dil belgesi -->
+        <article id="dil-belgesi" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">4. Dil belgesi: 2026 değişikliği</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              28 Şubat 2026 değişikliğiyle öğrenim görülen programın dili adayın ana diliyle aynıysa
+              Madde 4/1-ğ kapsamındaki dil belgesi istenmez. Ayrıca yabancı dil ve edebiyat, dil
+              öğretmenliği, filoloji ve mütercim-tercümanlık alanlarında ana dilin ilgili alanla
+              aynı olması hâlinde Madde 9/2 kapsamındaki dil puanı aranmaz.
+            </p>
+            <p class="leading-relaxed">
+              Eğitime başlanan yıl en az üç sıralamada ilk 400’de olan üniversitelerin mezunları
+              için de Madde 4/4 ve 9/2 kapsamında dil belgesi/puanı muafiyeti bulunmaktadır. Diğer
+              adaylar YÖK’ün kabul ettiği sınavları ve puanları önceden kontrol etmelidir.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. Üniversite seçerken -->
+        <article id="universite-secerken" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">5. Üniversite seçerken dikkat edilmesi gerekenler</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <ul class="list-disc space-y-3 pl-5 leading-relaxed">
+              <li>
+                Sıralamalar mezuniyet yılına değil, <strong>eğitime başlanılan yıla</strong> göre
+                değerlendirilir. YÖK’ün kabul ettiği sıralama kuruluşları ve ilgili yılın listeleri
+                kontrol edilmelidir.
+              </li>
+              <li>
+                Tanınmayan kurumların diplomaları kural olarak reddedilir. Tanınan kuruma geçiş
+                yaparak eğitimin en az %70’ini orada tamamlayanların dosyaları incelenebilir.
+              </li>
+              <li>
+                Açık öğretim ve dışarıdan eğitim diplomaları reddedilir. Uzaktan öğretim için ayrı
+                kurallar vardır; tıp, diş hekimliği, eczacılık, hukuk, öğretmenlik, mühendislik,
+                mimarlık ve belirlenen klinik uygulamalı sağlık programlarında uzaktan öğretim
+                diplomasına denklik verilmez.
+              </li>
+              <li>
+                <strong>Geçiş hükümleri:</strong> 15 Mart 2024 öncesi kayıtlar için önceki sıralama
+                ve uzaktan öğretim hükümleri uygulanır; 24 Mayıs 2024 öncesi kayıtlar için YKS
+                başarı sıralaması şartı uygulanmaz.
+              </li>
+            </ul>
+
+            <div class="mt-4 space-y-4 border-t border-[var(--color-border)] pt-5">
+              <p class="leading-relaxed">
+                Üniversite ve program seçimi kurallara uygun yapıldığında ve başvuru süreci eksiksiz
+                tamamlandığında, YÖK’ün denklik başvurularını doğrudan reddetme oranı oldukça
+                düşüktür. Aşağıdaki tabloda 2020, 2021 ve 2022’nin ilk 8 ayına ait karar sayıları
+                ve dağılımı görülebilir:
+              </p>
+              <figure class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
+                <img
+                  src="/images/guides/yok-denkligi/karar-dagilimi.jpg"
+                  width="916"
+                  height="687"
+                  alt="YÖK tarafından yayımlanan Başvuru Sonucu Verilen Karar Sayıları ve Alınan Kararların Dağılımı tablosu: 2020, 2021 ve 2022’nin ilk 8 ayına ait Denklik, SYBS, Ret, İade ve diğer ile Toplam sayıları."
+                  class="w-full bg-white"
+                  loading="lazy"
+                />
+                <figcaption class="border-t border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  <strong class="text-[var(--color-navy)]">YÖK Tablosu</strong> · Başvuru sonucu
+                  verilen karar sayıları ve alınan kararların dağılımı (2020–2022). 2022 yılına ait
+                  veriler ilk 8 ayı kapsamaktadır.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Başvuru süreci -->
+        <article id="basvuru-sureci" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">6. Denklik başvuru süreci</h2>
+          </div>
+
+          <div class="space-y-4 rounded-2xl border border-[var(--color-border)] bg-white p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              <strong>Yetkili kurum:</strong> Türkiye Cumhuriyeti Yükseköğretim Kurulu (YÖK).
+            </p>
+            <p class="leading-relaxed">
+              <strong>Gerekli belgeler:</strong> Başvuru formu, kimlik, diploma ve
+              transkript asılları, onaylı suretleri ve Türkçe tercümeleri; varsa transfer derslerine
+              ait belgeler; Türk vatandaşları için pasaport ve giriş-çıkış belgeleri; gerekiyorsa
+              dil belgesi, YKS sonucu, yüksek lisans tezi ve diğer belgeler.
+            </p>
+            <p class="leading-relaxed">
+              <strong>Başvuru:</strong> e-Devlet üzerinden ilgili denklik ön başvuru hizmetini
+              kullanın; belgeleri YÖK’ün güncel randevu ve teslim talimatlarına göre sunun. Başvuru
+              ücretini güncel YÖK tarifesinden kontrol edin. İnceleme süresi dosyanın kapsamına,
+              belge teyidine ve ek değerlendirmelere göre değişir.
+            </p>
+          </div>
+        </article>
+
+        <!-- Özetle -->
+        <article id="ozetle" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Özetle</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-[var(--color-text)]">
+            <p class="leading-relaxed">
+              Üniversite sıralaması önemlidir; ancak tek başına denklik sonucunu belirlemez. Dört
+              özel alanı tercih eden adaylar ilk 1000 ve YKS şartlarını kayıt öncesinde kontrol
+              etmelidir. Diğer alanlarda ilk 1000 dışında olmak denkliğe engel değildir. Nihai karar
+              YÖK tarafından verilir. Tercihlerin güncel resmî kaynaklara dayanarak yapılması
+              önerilir.
+            </p>
+          </div>
+        </article>
+
+        <!-- Resmî kaynaklar -->
+        <article id="resmi-kaynaklar" class="scroll-mt-24 space-y-6">
+          <div class="border-b border-[var(--color-border)] pb-3">
+            <h2 class="text-[var(--color-navy)]">Resmî kaynaklar</h2>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--color-border)] bg-white p-6">
+            <ul class="space-y-3 text-sm sm:text-base">
+              {officialSources.map((source) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-crimson)]" aria-hidden="true" />
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="break-words font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 transition-colors hover:text-[var(--color-crimson)]"
+                  >
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
+        <!-- Hazırlayanlar -->
+        <div class="border-t border-[var(--color-border)] pt-5 text-sm text-[var(--color-text-muted)]">
+          <strong class="font-semibold text-[var(--color-navy)]">Hazırlayanlar:</strong> Mustafa Türkmen
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
