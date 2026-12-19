@@ -1,74 +1,126 @@
 # AGENTS.md — RTÖB Web Sitesi Ajan Talimatları
 
-Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalışan tüm kodlama ajanları (Claude Code, Codex, Antigravity vb.) için tek yetkili teknik ve tasarım kılavuzudur. Kullanıcı teknik bilgiye sahip olmayabilir; tüm mimari kararları, görsel tutarlılığı ve güvenlik kurallarını bu belgeye göre otomatik uygula.
+Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalışan **tüm kodlama ajanları ve web tabanlı yapay zekâ asistanları** için tek yetkili teknik ve tasarım kılavuzudur.
+
+> **AI'lar için çalışma kuralı:** Projeyi baştan sona tarama. Önce bu dosyayı oku, sonra yalnızca değiştireceğin ilgili dosyaları aç. Aşağıdaki kod şablonlarına, dosya yollarına ve yasaklara birebir uy. Tahmin yürütme.
 
 ---
 
 ## 1. Değiştirilemez Temel Kurallar (Non-Negotiables)
 
 1. **Kurumsal Kimlik Kılavuzu (KKK) Sadakati:**
-   - Tasarım, renk, tipografi, logo ve dil kuralları `RTOB_Kurumsal_Kimlik_Kilavuzu.md` belgesine ve `src/styles/tokens.css` dosyasına sıkı sıkıya bağlıdır. Kendi başına yeni renk paleti, font veya tema uydurma.
-   - **Sadece Açık Mod (Light Mode Only):** Dark mode ekleme, `dark:` Tailwind sınıfları kullanma. Arka plan `#FFFFFF`, ikincil yüzey `#F4F6FA` / `#F6F8FB` kalmalıdır.
+   - Tasarım, renk, tipografi, logo ve dil kuralları `RTOB_Kurumsal_Kimlik_Kilavuzu.md` ve `src/styles/tokens.css` dosyalarına bağlıdır. Kendi başına yeni renk paleti, font veya tema uydurma.
+   - **Sadece Açık Mod (Light Mode Only):** Dark mode ekleme, `dark:` Tailwind sınıfları kullanma. Ana arka plan `#FFFFFF`, ikincil yüzey `#F4F6FA` / `#F6F8FB` kalmalıdır.
 2. **Sıfır Dış CDN Bağımlılığı (Rusya Erişilebilirliği):**
-   - Google Fonts, unpkg, jsDelivr, Cloudflare CDN gibi dış kaynaklardan CSS/JS/font/ikon yükleme.
+   - Google Fonts, unpkg, jsDelivr, Cloudflare CDN gibi dış kaynaklardan CSS, JS, font veya ikon yükleme.
    - Fontlar `@fontsource/montserrat` ve `@fontsource/inter` üzerinden yerel `.woff2` olarak paketlenir (`src/styles/global.css`).
    - İkonlar inline `<svg>` olarak yazılır; görseller `public/images/` veya `public/logos/` altına yerel konur.
-3. **Gizlilik ve Kişisel Veri (PII) Koruması:**
+3. **GitHub Pages `base` Yolu Kuralı (ÇOK KRİTİK):**
+   - `astro.config.mjs` içinde `base: '/rtob-web'` tanımlıdır ve `npm run build` aslında `astro build && node scripts/prefix-base.mjs` komutunu çalıştırır.
+   - **Kod içinde `/rtob-web/` önekini ASLA elle yazma.** Tüm iç link ve görsel yollarını her zaman kök-göreli yaz: `href="/rehberler/moskova"`, `src="/images/guides/..."`, `src="/rtob-logo-seffaf.png"`.
+   - `scripts/prefix-base.mjs`, build sırasında `dist/*.html` içindeki tüm kök-göreli `href="/..."` ve `src="/..."` niteliklerine otomatik olarak `/rtob-web` ekler.
+   - `Header.astro` içinde `currentPath` hesaplanırken `import.meta.env.BASE_URL` zaten kırpılır.
+4. **Gizlilik ve Kişisel Veri (PII) Koruması:**
    - Öğrenci CSV/Excel dosyalarını, öğrenci ad-soyadlarını, telefon numaralarını veya kişisel e-posta adreslerini **asla** depoya (`src/`, `public/`, `dist/`) koyma veya commit etme.
    - `src/data/team.json` içine telefon numarası veya kişisel e-posta ekleme.
    - `src/data/stats.json` ve `src/data/universities.json` yalnızca anonimleştirilmiş toplu istatistikler içerir.
-4. **Editoryal Dil ve Kurumsal Ton:**
+5. **Editoryal Dil ve Kurumsal Ton:**
    - RTÖB gönüllü, ticari olmayan bir öğrenci dayanışma ağıdır; resmi tüzel kişilik / dernek / vakıf iddiası taşıyan ifadeler kullanma.
    - `"beyan"` ve `"Tek Çatı"` ifadelerini kullanma.
-5. **Logo Kullanım Kuralı:**
-   - `public/rtob-logo-seffaf.png` logosunun etrafında yeterli boşluk bırak; gölge (`shadow`), parlama (`glow`) veya çerçeve (`border`) ekleme.
+6. **Logo Kullanım Kuralı:**
+   - `public/rtob-logo-seffaf.png` logosunun etrafında yeterli boşluk bırak; gölge (`shadow`), parlama (`glow`) veya çerçeve (`border`) ekleme. `.rtob-logo-mark` sınıfını kullan.
    - `Header.astro` ve `Footer.astro` içinde logonun yanına veya altına ekstra metin ekleme (logo tek başına mühür olarak durur; `Footer.astro` altında yalnızca sabit imza yer alır).
-6. **Doğrulama Zorunluluğu:**
-   - Her kod veya içerik değişikliğinden sonra mutlaka `npm run build` çalıştır ve tüm sayfaların hatasız derlendiğini doğrula.
+7. **Doğrulama Zorunluluğu:**
+   - Her kod veya içerik değişikliğinden sonra mutlaka `npm run build` çalıştır ve hatasız tamamlandığını doğrula.
 
 ---
 
-## 2. Teknoloji Yığını ve Dizin Yapısı
+## 2. Sık Yapılan Hatalar — BUNLARI YAPMA!
 
-- **Framework:** Astro 5 (`output: 'static'` — `astro.config.mjs`)
-- **CSS:** Tailwind CSS v4 (`@tailwindcss/vite`) + CSS Custom Properties (`src/styles/tokens.css`, `src/styles/global.css`)
-- **Fontlar:** `@fontsource/montserrat` (başlıklar / UI etiketleri) ve `@fontsource/inter` (gövde metni)
-- **Komutlar:**
-  - `npm run dev` → Yerel geliştirme (`http://localhost:4321`)
-  - `npm run build` → Statik üretim çıktısı (`dist/`)
+| ❌ Yanlış | ✅ Doğru |
+|---|---|
+| `href="/rtob-web/rehberler"` yazmak | `href="/rehberler"` yaz (`prefix-base.mjs` otomatik ekler) |
+| `Header.astro` içinde **Rehberlerimiz**'i tekrar dropdown menü yapmak | **Rehberlerimiz** düz bir `<a>` bağlantısıdır; doğrudan `/rehberler` (ve `/ru/rehberler`) sayfasına gider |
+| `/rehberler` sayfasında yeni rehberi `guides` dizisinin başına koymak | Yeni rehberi `guides` dizisinin **SONUNA** ekle; sayfa `[...guides].reverse()` ile en yeniyi otomatik **en üst solda** gösterir |
+| Sadece `src/pages/rehberler/` güncelleyip `src/pages/ru/rehberler/`'i unutmak | Rehber eklerken veya sırasını değiştirirken **hem TR hem RU** indeksini (`src/pages/rehberler/index.astro` ve `src/pages/ru/rehberler/index.astro`) güncelle |
+| `Header.astro`'da sadece masaüstü menüyü değiştirmek | Değişiklikleri **hem masaüstü `<nav>` hem mobil çekmece (`#rtob-mobile-drawer`)** içinde yap |
+| `dark:` sınıfları veya Google Fonts `<link>` eklemek | Yalnızca açık mod ve `src/styles/global.css` içindeki yerel `@fontsource` fontlarını kullan |
+| `team.json`'a `phone` / `email` alanı eklemek veya `approved: false` bırakmak | Yalnızca `name`, `role`, `university`, `city`, `photo`, `linkedin`, `approved` alanlarını kullan |
+
+---
+
+## 3. Teknoloji Yığını, Config ve Komutlar
+
+- **Framework:** Astro `^5.5.0` (`output: 'static'`)
+- **Site & Base:** `site: 'https://micsizru.github.io'`, `base: '/rtob-web'` (`astro.config.mjs`)
+- **Entegrasyonlar:** `@astrojs/sitemap`, `@tailwindcss/vite` (Tailwind CSS `^4.1.0`)
+- **Fontlar:** `@fontsource/montserrat` (400–800), `@fontsource/inter` (400–800)
+- **npm Scriptleri (`package.json`):**
+  - `npm run dev` → Yerel geliştirme (`http://localhost:4321/rtob-web/`)
+  - `npm run build` → `astro build && node scripts/prefix-base.mjs` (çıktı: `dist/`)
   - `npm run preview` → Derlenen `dist/` önizlemesi
 
+### `astro.config.mjs` (Özet)
+```js
+export default defineConfig({
+  site: 'https://micsizru.github.io',
+  base: '/rtob-web', // Özel domaine geçince bu satırı silin ve site'ı güncelleyin
+  output: 'static',
+  integrations: [sitemap()],
+  vite: { plugins: [tailwindcss()] },
+});
+```
+
+### `scripts/prefix-base.mjs` Nasıl Çalışır?
+- `astro.config.mjs` içinden `base` değerini okur.
+- `dist/` altındaki tüm `.html` dosyalarında `href="/..."` ve `src="/..."` (zaten `/rtob-web/` veya `//` ile başlamayan) yolların başına `/rtob-web` ekler.
+- Başarılı çıktıda şu satır görünür:
+  `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html`
+
+---
+
+## 4. Güncel Proje Dizin Yapısı
+
 ```text
-├── astro.config.mjs                 # Astro static config
+├── astro.config.mjs                 # Astro static config (site + base: '/rtob-web' + sitemap)
 ├── package.json                     # Bağımlılıklar ve npm scriptleri
+├── AGENTS.md                        # Bu dosya (AI talimat kılavuzu)
 ├── RTOB_Kurumsal_Kimlik_Kilavuzu.md # Resmi Kurumsal Kimlik Kılavuzu
 ├── public/
 │   ├── rtob-logo-seffaf.png         # Resmi şeffaf RTÖB mührü
 │   ├── images/
-│   │   ├── team/                    # Yönetim portre fotoğrafları
-│   │   └── guides/                  # Rehber görselleri (<rehber-slug>/ alt klasörlerinde)
+│   │   ├── team/                    # Yönetim portre fotoğrafları (ör. meric-doruk-kaymakcioglu.jpg)
+│   │   └── guides/
+│   │       ├── moskova/             # sayfa-*.png / .jpg
+│   │       ├── nijniy-novgorod/     # sayfa-*.jpg
+│   │       ├── st-petersburg/       # sayfa-*.png
+│   │       └── vize/                # telex-ornek.png
 │   └── logos/universities/          # Üniversite logoları (<slug>.svg | .png | .jpg)
 ├── scripts/
-│   └── generate-stats.mjs           # Harici CSV -> anonim stats.json + universities.json üreticisi
+│   ├── generate-stats.mjs           # Harici CSV -> anonim stats.json + universities.json üreticisi
+│   └── prefix-base.mjs              # Build sonrası dist/*.html içindeki kök-göreli yollara base ekler
 └── src/
     ├── i18n/
-    │   ├── tr.json                  # Aktif Türkçe marka, menü ve meta metinleri
-    │   └── ru.json                  # Aktif Rusça (/ru) marka, menü ve meta metinleri
+    │   ├── tr.json                  # Türkçe marka, nav, footer ve meta metinleri
+    │   ├── ru.json                  # Rusça (/ru) marka, nav, footer ve meta metinleri
+    │   └── ru-data.ts               # Rusça sayfalar için veri/metin çeviri yardımcıları
     ├── styles/
-    │   ├── tokens.css               # KKK renk, boşluk, radius, tipografi tokenları
-    │   └── global.css               # @theme tanımları, font importları, temel stiller (.rtob-container vb.)
+    │   ├── tokens.css               # KKK renk, boşluk, radius, tipografi tokenları ve Rejim A/B sınıfları
+    │   └── global.css               # @import tailwindcss, @fontsource, @theme, .rtob-container, .rtob-grid
     ├── layouts/
-    │   └── BaseLayout.astro         # Ortak HTML iskeleti, favicon, OG meta, Header + <slot /> + Footer
+    │   └── BaseLayout.astro         # Ortak HTML iskeleti: Props { title?, description?, lang?: 'tr' | 'ru' }
     ├── components/
-    │   ├── Header.astro             # Üst menü (masaüstü dropdownlar + mobil çekmece)
+    │   ├── Header.astro             # Üst menü (masaüstü + mobil çekmece + dil seçici)
     │   ├── Footer.astro             # Alt bilgi, kurumsal linkler, iletişim kanalları, sabit imza
     │   ├── UniMarquee.astro         # Ana sayfa ok butonlu çift yönlü kayan üniversite şeridi
     │   ├── StatsStrip.astro         # Ana sayfa özet halka grafikleri
     │   ├── DonutChart.astro         # Etkileşimli SVG halka grafik + tıklanabilir alt-bölüm listesi
     │   ├── UniversityCatalog.astro  # Anlık aramalı + şehir filtreli üniversite kataloğu
-    │   └── TeamCard.astro           # Yönetim ve temsilci portre kartı
+    │   ├── TeamCard.astro           # Yönetim ve temsilci portre kartı (photo: null ise silüet)
+    │   └── BolumKodlariGuide.astro  # /rehberler/bolum-kodlari etkileşimli rehber bileşeni (TR/RU ortak)
     ├── data/
     │   ├── department-map.json      # Ham bölüm adları -> 7 ana akademik grup eşlemesi
+    │   ├── education-codes.ts       # 6 haneli ОКСО bölüm kodları ve eğitim dereceleri veri seti
     │   ├── stats.json               # Anonim istatistikler (generate-stats.mjs çıktısı)
     │   ├── universities.json        # Üniversite listesi + logo yolları (generate-stats.mjs çıktısı)
     │   ├── team.json                # Yönetim, koordinasyon, danışmanlar, konsey ve temsilciler
@@ -80,45 +132,127 @@ Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalı
         ├── yonetim.astro            # /yonetim
         ├── veriler.astro            # /veriler
         ├── iletisim.astro           # /iletisim
-        ├── ru/                      # Rusça sayfalar (/ru, /ru/biz-kimiz, /ru/kurallar, /ru/yonetim, /ru/veriler, /ru/iletisim)
-        └── rehberler/               # Yalnızca Türkçe (i18n gerekmez)
-            ├── index.astro          # /rehberler — Tüm rehberler grid sayfası
-            ├── moskova.astro        # /rehberler/moskova
-            ├── st-petersburg.astro  # /rehberler/st-petersburg
-            ├── nijniy-novgorod.astro # /rehberler/nijniy-novgorod
-            └── vize.astro           # /rehberler/vize
+        ├── rehberler/
+        │   ├── index.astro          # /rehberler — Tüm rehberler grid (ters kronolojik: en yeni üst solda)
+        │   ├── moskova.astro        # /rehberler/moskova
+        │   ├── st-petersburg.astro  # /rehberler/st-petersburg
+        │   ├── nijniy-novgorod.astro # /rehberler/nijniy-novgorod
+        │   ├── vize.astro           # /rehberler/vize
+        │   └── bolum-kodlari.astro  # /rehberler/bolum-kodlari
+        └── ru/                      # Rusça ayna sayfalar (toplam 24 statik sayfa)
+            ├── index.astro          # /ru
+            ├── biz-kimiz.astro      # /ru/biz-kimiz
+            ├── kurallar.astro       # /ru/kurallar
+            ├── yonetim.astro        # /ru/yonetim
+            ├── veriler.astro        # /ru/veriler
+            ├── iletisim.astro       # /ru/iletisim
+            └── rehberler/
+                ├── index.astro      # /ru/rehberler (ters kronolojik: en yeni üst solda)
+                ├── moskova.astro
+                ├── st-petersburg.astro
+                ├── nijniy-novgorod.astro
+                ├── vize.astro
+                └── bolum-kodlari.astro
 ```
 
 ---
 
-## 3. Görsel Sistem ve Sayfa Anatomisi (Design Tokens)
+## 5. Kritik Bileşenlerin Gerçek Sözleşmeleri (API)
 
-Yeni bir sayfa veya bileşen oluştururken mutlaka `src/styles/tokens.css` değişkenlerini kullan:
+### `src/layouts/BaseLayout.astro`
+```astro
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: 'tr' | 'ru'; // varsayılan: 'tr'
+}
+```
+- `<slot name="head" />` ekstra `<head>` etiketleri için kullanılabilir.
+- Varsayılan `title` ve `description` değerlerini `src/i18n/tr.json` veya `ru.json` içindeki `meta` objesinden alır.
+- `<Header currentPath={Astro.url.pathname} lang={lang} />` ve `<Footer lang={lang} />` otomatik eklenir.
 
-- **Renkler:**
-  - Ana arka plan: `var(--color-bg)` (`#FFFFFF`)
-  - İkincil yüzey / Hero / Kart zemini: `var(--color-surface)` (`#F4F6FA`) veya `var(--color-surface-alt)` (`#F6F8FB`)
-  - Ana Lacivert (başlıklar, birincil butonlar): `var(--color-navy)` (`#0D2B6B`), koyu hover: `var(--color-navy-deep)` (`#071638`), yumuşak dolgu: `var(--color-navy-soft)` (`#EEF2F9`)
-  - Vurgu Kırmızısı (aksan çizgileri, ikincil vurgu/CTA): `var(--color-crimson)` (`#C8102E`), yumuşak dolgu: `var(--color-crimson-soft)` (`#FDECEF`)
-  - Gövde metni: `var(--color-text)` (`#161B26`), ikincil metin: `var(--color-text-muted)` (`#5A6578`)
-  - Kenarlık: `var(--color-border)` (`#DCE2EC`)
-- **Ölçüler & Köşe Yuvarlaklıkları:**
-  - Ana kapsayıcı sınıfı: `.rtob-container` (max 1200px, yatay padding'li)
-  - Kart köşesi: `rounded-[var(--radius-card)]` (`22px`) veya rehber/liste kartlarında `rounded-xl`
-  - Buton köşesi: `rounded-[var(--radius-button)]` (`12px`) veya tam yuvarlak `rounded-full`
-- **Tipografi:**
-  - Başlıklar & nav etiketleri: `font-[family-name:var(--font-display)]` (`Montserrat`)
-  - Gövde metni: `font-[family-name:var(--font-body)]` (`Inter`)
-- **Etiket / Pill Kısıtlaması:**
-  - `.rtob-pill` (`rtob-pill-navy`, `rtob-pill-crimson`) yalnızca `/iletisim` gibi adım göstergelerinde veya gelecek `/haberler` kartlarında kullanılır; diğer sayfalara gereksiz oval etiketler doldurma.
+### `src/components/Header.astro` — Mevcut Menü Yapısı
+Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
+1. **Ana Sayfa** (`/` veya `/ru`) — düz link
+2. **RTÖB** — dropdown (`rtobDropdownLinks`):
+   - `Biz Kimiz` (`/biz-kimiz`)
+   - `Kurallar` (`/kurallar`)
+   - `Yönetim` (`/yonetim`)
+   - `Aramıza Katıl` (`/iletisim`) *(mobil dropdown'da ilk 3'ü listelenir, `Aramıza Katıl` altta kırmızı CTA olarak durur)*
+3. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
+4. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
+5. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu
+6. **TR / RU** — dil seçici dropdown (masaüstü) / yan yana iki buton (mobil)
+
+> `Header.astro` içinde `setupDropdown` şu ID'ler için çalışır: `rtob-nav-dropdown` ve `lang-nav-dropdown`.
+
+### `src/i18n/tr.json` & `src/i18n/ru.json` — Anahtar Şeması
+Her iki dosyada aynı anahtar yapısı bulunur:
+- `brand`: `name`, `shortName`, `handle`, `signature`
+- `nav`: `home`, `rtob`, `whoWeAre`, `rules`, `team`, `guides`, `allGuides`, `guideMoskova`, `guideStPetersburg`, `guideNijniyNovgorod`, `guideVize`, `guideBolumKodlari`, `stats`, `join`, `menuOpen`, `menuClose`
+- `footer`: `description`, `quickLinksTitle`, `contactTitle`, `legalNote`
+- `meta`: `defaultTitle`, `defaultDescription`
 
 ---
 
-## 4. Görev Bazlı Uygulama Rehberi (Playbooks)
+## 6. Görsel Sistem ve Design Tokens (`src/styles/tokens.css` & `global.css`)
 
-### A. Yönetim, Konsey veya Temsilci Değiştirmek
-1. `src/data/team.json` ve `src/pages/yonetim.astro` dosyalarını oku (mevcut grup anahtarlarını gör).
-2. İlgili kategoriye (`president`, `coordination`, `advisors`, `council` vb.) nesne ekle/düzenle/sil:
+### Renkler
+- `--color-bg`: `#FFFFFF` (ana arka plan)
+- `--color-surface`: `#F4F6FA` (hero / kart zemini)
+- `--color-surface-alt`: `#F6F8FB` (alternatif yüzey)
+- `--color-navy`: `#0D2B6B` (ana lacivert, başlıklar, aktif durum)
+- `--color-navy-deep`: `#071638` (koyu lacivert)
+- `--color-navy-soft`: `#EEF2F9` (aktif menü / yumuşak dolgu)
+- `--color-crimson`: `#C8102E` (vurgu kırmızısı, aksan çizgisi, CTA)
+- `--color-crimson-soft`: `#FDECEF` (yumuşak kırmızı dolgu)
+- `--color-text`: `#161B26` (Tailwind `@theme`'de `--color-ink`)
+- `--color-text-muted`: `#5A6578` (Tailwind `@theme`'de `--color-muted`)
+- `--color-border`: `#DCE2EC` (Tailwind `@theme`'de `--color-line`)
+
+### Tipografi ve Düzen
+- Başlık / UI etiketleri: `font-[family-name:var(--font-display)]` (`Montserrat`)
+- Gövde metni: `font-[family-name:var(--font-body)]` (`Inter`)
+- Kapsayıcı: `.rtob-container` (`max-width: 1200px`, `padding-inline: 24px`)
+- Köşe yuvarlaklıkları: `--radius-card` (`22px`), `--radius-card-sm` (`20px`), `--radius-card-lg` (`24px`), `--radius-button` (`12px`), `--radius-pill` (`9999px`)
+
+### Hazır Yardımcı Sınıflar (`tokens.css`)
+- Haber / duyuru kartları (gelecek `/haberler` için): `.rtob-post-rejim-a`, `.rtob-post-rejim-b-navy`, `.rtob-post-rejim-b-amber`, `.rtob-post-rejim-b-mono`, `.rtob-post-rejim-b-crimson`
+- Bülten ve acil banner: `.rtob-bulletin` (`--compact`, `--strong`), `.rtob-emergency-banner`
+- Liste ve CTA: `.rtob-listing`, `.rtob-listing-row`, `.rtob-accent-bar`, `.rtob-listing-cta`
+- Etiket / pill: `.rtob-pill`, `.rtob-pill-navy`, `.rtob-pill-crimson` *(gereksiz yere her sayfaya doldurma)*
+- Logo koruması: `.rtob-logo-mark`
+
+---
+
+## 7. Görev Bazlı Uygulama Rehberi (Playbooks)
+
+### A. Yeni Bir Rehber Sayfası Eklemek (`/rehberler/<slug>`)
+1. Varsa görselleri `public/images/guides/<slug>/` altına koy.
+2. Referans olarak mevcut bir rehberi (ör. `src/pages/rehberler/moskova.astro` veya `vize.astro`) oku ve `src/pages/rehberler/<slug>.astro` dosyasını oluştur (`BaseLayout` ile sar).
+3. `src/pages/rehberler/index.astro` dosyasındaki `guides` dizisinin **SONUNA** yeni kartı ekle:
+   ```ts
+   {
+     href: '/rehberler/<slug>',
+     city: 'Kategori veya Şehir',
+     title: 'Rehber Başlığı',
+     description: 'Kısa açıklama (1-2 cümle).',
+   },
+   ```
+   > **Önemli:** Sayfa `[...guides].reverse().map(...)` kullandığı için dizinin **sonuna** eklenen rehber otomatik olarak **en üst solda** görünür.
+4. Rusça ayna sayfa için `src/pages/ru/rehberler/<slug>.astro` oluştur ve `src/pages/ru/rehberler/index.astro` içindeki `guides` dizisinin **SONUNA** aynı kartın Rusça karşılığını ekle (`href: '/ru/rehberler/<slug>'`).
+5. **`Header.astro` içine rehber ekleme!** Navbar'daki **Rehberlerimiz** bağlantısı dropdown değildir, doğrudan `/rehberler` sayfasına gider.
+
+### B. Yönetim, Konsey veya Temsilci Değiştirmek
+1. `src/data/team.json` dosyasını aç. Gerçek grup anahtarları şunlardır:
+   - `president` (Başkan)
+   - `coordination` (Merkez Koordinasyon)
+   - `advisors` (Danışmanlar)
+   - `council` (Konsey Üyeleri)
+   - `cityCoordinators` (Bölge / Şehir Temsilcileri)
+   - `universityReps` (Üniversite Temsilcileri)
+   - `universityRepsSummary` (`{ activeCountDisplay, note }`)
+2. İlgili diziye şu şemayla kayıt ekle/düzenle:
    ```json
    {
      "name": "Ad Soyad",
@@ -130,30 +264,21 @@ Yeni bir sayfa veya bileşen oluştururken mutlaka `src/styles/tokens.css` deği
      "approved": true
    }
    ```
-3. Fotoğraf varsa `public/images/team/<slug>.(jpg|png|webp)` konumuna koy ve `photo` alanını `/images/team/...` yap; yoksa `photo: null` bırak (`TeamCard.astro` otomatik silüet gösterir).
-4. Sadece `approved: true` olan kayıtlar sayfada listelenir. Telefon veya e-posta alanı ekleme.
+3. Fotoğraf varsa `public/images/team/<slug>.(jpg|png|webp)` altına koy ve `photo` alanına `/images/team/...` yaz. Yoksa `photo: null` bırak (`TeamCard.astro` otomatik silüet gösterir).
+4. Sadece `approved: true` olan kayıtlar listelenir. **Telefon veya e-posta ekleme.**
 
-### B. Linkleri, İletişim Kanallarını veya Mevcut Metinleri Güncellemek
-- **WhatsApp grubu, Taplink formu, resmi e-posta, sosyal medya:** `src/pages/iletisim.astro` ve `src/components/Footer.astro` içindeki ilgili `<a href="...">` bağlantılarını güncelle (dış linklerde `target="_blank" rel="noopener noreferrer"` koru).
-- **Menü etiketleri, marka imzası, footer metinleri:** `src/i18n/tr.json` dosyasını düzenle.
-- **Topluluk kuralları:** `src/data/rules.md` dosyasını düzenle (`src/pages/kurallar.astro` buradan okur).
-
-### C. Yeni Bir Rehber Sayfası Eklemek (`/rehberler/<slug>`)
-1. Varsa görselleri `public/images/guides/<slug>/` altına koy.
-2. Mevcut bir rehberi (ör. `src/pages/rehberler/moskova.astro` veya `vize.astro`) referans alarak `src/pages/rehberler/<slug>.astro` oluştur (`BaseLayout` ile sar, aynı sayfa başlığı ve bölüm hiyerarşisini kullan).
-3. `src/pages/rehberler/index.astro` içindeki `guides` dizisine yeni kartı ekle (`href`, `city`, `title`, `description`).
-4. `src/i18n/tr.json` içindeki `nav` objesine yeni etiket ekle (ör. `"guideKazan": "Kazan Rehberi"`).
-5. `src/components/Header.astro` içinde `guidesDropdownLinks` dizisine (ve mobil menüdeki rehberler listesine) yeni linki ekle.
+### C. Linkleri, İletişim Kanallarını veya Mevcut Metinleri Güncellemek
+- **WhatsApp grubu, Taplink formu, resmi e-posta, sosyal medya:** `src/pages/iletisim.astro`, `src/pages/ru/iletisim.astro` ve `src/components/Footer.astro` içindeki `<a href="...">` linklerini güncelle (dış linklerde `target="_blank" rel="noopener noreferrer"` koru).
+- **Menü etiketleri, marka imzası, footer metinleri:** `src/i18n/tr.json` ve `src/i18n/ru.json` dosyalarını güncelle.
+- **Topluluk kuralları:** `src/data/rules.md` dosyasını düzenle (`kurallar.astro` buradan okur).
 
 ### D. Sitede Olmayan Yepyeni Bir Sayfa Oluşturup Navbar'a Eklemek
-Sitenin görsel bütünlüğünü bozmamak için şu şablonu izle:
-1. **Sayfa Dosyası:** `src/pages/<slug>.astro` oluştur ve `BaseLayout` ile sar:
+1. `src/pages/<slug>.astro` oluştur ve şu şablonu kullan:
    ```astro
    ---
    import BaseLayout from '../layouts/BaseLayout.astro';
    ---
    <BaseLayout title="Sayfa Başlığı — Rusya Türk Öğrenci Birliği (RTÖB)" description="Kısa sayfa açıklaması.">
-     <!-- 1. Standart İç Sayfa Başlık Bandı -->
      <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-12">
        <div class="rtob-container text-center">
          <h1>Sayfa Başlığı</h1>
@@ -164,7 +289,6 @@ Sitenin görsel bütünlüğünü bozmamak için şu şablonu izle:
        </div>
      </section>
 
-     <!-- 2. İçerik Bölümleri -->
      <section class="rtob-container space-y-10 py-10 sm:py-12">
        <div class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8">
          <!-- İçerik -->
@@ -172,25 +296,27 @@ Sitenin görsel bütünlüğünü bozmamak için şu şablonu izle:
      </section>
    </BaseLayout>
    ```
-   *(Not: Eğer `/haberler` gibi duyuru/gönderi kartları yapılacaksa `src/styles/tokens.css` içinde hazır tanımlı `.rtob-post-rejim-a`, `.rtob-post-rejim-b-navy`, `.rtob-post-rejim-b-amber`, `.rtob-post-rejim-b-mono` sınıflarını kullan.)*
-2. **Çeviri / Etiket:** `src/i18n/tr.json` içinde `nav` altına kısa menü başlığını ekle.
-3. **Navbar Entegrasyonu (`src/components/Header.astro`):**
-   - Üst menü tek satırda kalmalı ve `lg` kırılımında taşmamalıdır.
-   - Kurumsal/toplulukla ilgili bir sayfaysa öncelikle `rtobDropdownLinks` içine ekle.
-   - Doğrudan üst barda görünmesi gerekiyorsa mevcut linklerin `rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold` sınıflarını ve `isActive(...)` mantığını birebir uygula.
-   - **Önemli:** `Header.astro` dosyasının tamamını oku ve **hem masaüstü `<nav>` hem de mobil çekmece menüsü** içine yeni linki ekle.
-4. **Footer (İsteğe Bağlı):** Kurumsal ana sayfalardansa `src/components/Footer.astro` içindeki hızlı linklere de ekle.
+2. Rusça sürüm gerekiyorsa `src/pages/ru/<slug>.astro` oluşturup `<BaseLayout lang="ru" ...>` kullan.
+3. `src/i18n/tr.json` ve `src/i18n/ru.json` içinde `nav` altına yeni etiketi ekle.
+4. `src/components/Header.astro` dosyasının **tamamını** oku:
+   - Kurumsal alt sayfaysa `rtobDropdownLinks` içine ekle.
+   - Doğrudan üst barda olacaksa hem masaüstü `<nav>` hem mobil `#rtob-mobile-drawer` içine `rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold` (mobilde `py-3 text-[15px]`) sınıflarıyla ekle.
+   - Üst menü `lg` kırılımında tek satırda kalmalı, taşmamalıdır.
+5. Gerekirse `src/components/Footer.astro` hızlı linklerine de ekle.
 
 ### E. Üniversite Logoları ve İstatistik Verileri
-- Eksik veya yeni üniversite logosu eklemek için `public/logos/universities/<slug>.(svg|png|jpg)` dosyasını ekle ve `src/data/universities.json` içindeki ilgili kaydın `hasLogo` / `logoPath` alanını güncelle (veya harici bir CSV varsa `node scripts/generate-stats.mjs <csv-yolu>` çalıştır; CSV'yi asla depoya kaydetme).
+- Yeni logo için dosyayı `public/logos/universities/<slug>.(svg|png|jpg)` konumuna koy ve `src/data/universities.json` içindeki ilgili kaydın `hasLogo` / `logoPath` alanlarını güncelle (kök-göreli `/logos/universities/...` yaz, `/rtob-web/` ekleme).
+- Harici CSV varsa `node scripts/generate-stats.mjs <csv-yolu>` çalıştır; CSV'yi **asla** depoya koyma.
 - Yeni bölüm eşlemeleri için `src/data/department-map.json` dosyasını güncelle.
 
 ---
 
-## 5. Teslim Öncesi Kontrol Listesi
+## 8. Teslim Öncesi Kontrol Listesi
 
-Her değişiklikten sonra şu kontrolleri yapmadan görevi tamamlandı sayma:
-1. `npm run build` hatasız tamamlandı mı?
-2. `src/` veya `public/` içine dış CDN URL'si, ham CSV/Excel veya kişisel iletişim bilgisi (telefon/kişisel e-posta) eklendi mi? (Eklendiyse temizle.)
-3. `Header.astro` değiştiyse hem masaüstü hem mobil menü güncellendi mi?
-4. Açık mod ve KKK renk/tipografi tokenları korundu mu?
+Her değişiklikten sonra aşağıdakilerin tamamını kontrol etmeden görevi bitmiş sayma:
+1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **24 sayfa**.)
+2. Kod içinde elle yazılmış `/rtob-web/` önekli `href`/`src` var mı? (Varsa kaldır, kök-göreli `/` bırak.)
+3. `src/` veya `public/` içine dış CDN URL'si, ham CSV/Excel veya kişisel iletişim bilgisi (telefon/kişisel e-posta) eklendi mi? (Varsa temizle.)
+4. `Header.astro` değiştiyse hem masaüstü hem mobil menü güncellendi mi ve **Rehberlerimiz** hâlâ düz link mi?
+5. Rehber eklendiyse hem `src/pages/rehberler/index.astro` hem `src/pages/ru/rehberler/index.astro` içinde `guides` dizisinin **sonuna** eklendi mi?
+6. Açık mod ve KKK renk/tipografi tokenları korundu mu?

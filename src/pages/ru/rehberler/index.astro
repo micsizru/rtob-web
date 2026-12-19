@@ -61,7 +61,8 @@ const guides = [
   <section class="rtob-container py-8">
     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        guides.map((guide) => (
+        /* Новые гиды добавляются в конец массива и отображаются первыми. */
+        [...guides].reverse().map((guide) => (
           <a
             href={guide.href}
             class="group flex flex-col justify-between rounded-xl border border-[#DCE2EC] bg-[#F4F6FA] p-6 transition-all hover:border-[#0D2B6B]/40 hover:bg-white hover:shadow-md"
