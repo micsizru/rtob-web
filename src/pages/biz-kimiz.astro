@@ -4,15 +4,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Biz Kimiz — Rusya Türk Öğrenci Birliği (RTÖB)"
-  description="Rusya Türk Öğrenci Birliği (RTÖB) misyonu, öğrenci dayanışması, deneyim aktarımı ve akademik rehberlik yaklaşımı."
+  description="2019 yılında kurulan Rusya Türk Öğrenci Birliği (RTÖB)'nin misyonu, öğrenci dayanışması, deneyim aktarımı ve akademik rehberlik yaklaşımı."
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Rusya Türk Öğrenci Birliği',
+      alternateName: 'RTÖB',
+      foundingDate: '2019',
+      url: 'https://micsizru.github.io/rtob-web/',
+      description:
+        "2019 yılında kurulan Rusya Türk Öğrenci Birliği (RTÖB); Rusya Federasyonu'nun farklı şehir ve üniversitelerinde eğitim gören Türk öğrencileri ortak bir dayanışma, kültür ve iletişim zemininde buluşturan gönüllü öğrenci ağıdır.",
+    })}
+  />
   <!-- Hero / Institutional Positioning -->
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
     <div class="rtob-container">
       <div class="max-w-3xl">
         <h1>Biz Kimiz?</h1>
         <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
-          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>; Rusya Federasyonu'nun farklı şehir ve
+          <strong>Rusya Türk Öğrenci Birliği (RTÖB)</strong>; 2019 yılında kurulan ve Rusya Federasyonu'nun farklı şehir ve
           üniversitelerinde eğitim gören Türk öğrencileri ortak bir dayanışma, kültür ve iletişim
           zemininde buluşturan gönüllü öğrenci ağıdır.
         </p>

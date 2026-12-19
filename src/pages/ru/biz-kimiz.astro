@@ -5,15 +5,29 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <BaseLayout
   lang="ru"
   title="О нас — Союз Турецких Студентов в России (RTÖB)"
-  description="Миссия Союза Турецких Студентов в России (RTÖB), студенческая солидарность, обмен опытом и академическая поддержка."
+  description="Основанный в 2019 году Союз Турецких Студентов в России (RTÖB): миссия, студенческая солидарность, обмен опытом и академическая поддержка."
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Союз Турецких Студентов в России',
+      alternateName: 'RTÖB',
+      foundingDate: '2019',
+      url: 'https://micsizru.github.io/rtob-web/ru/',
+      description:
+        'Основанный в 2019 году Союз Турецких Студентов в России (RTÖB) — добровольная студенческая сеть, объединяющая турецких студентов в разных городах и университетах Российской Федерации.',
+    })}
+  />
   <!-- Hero / Institutional Positioning -->
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-14 sm:py-16">
     <div class="rtob-container">
       <div class="max-w-3xl">
         <h1>О нас</h1>
         <p class="mt-4 text-lg leading-relaxed text-[var(--color-text)]">
-          <strong>Союз Турецких Студентов в России (RTÖB)</strong> — это добровольная студенческая сеть,
+          <strong>Союз Турецких Студентов в России (RTÖB)</strong> — это основанная в 2019 году добровольная студенческая сеть,
           объединяющая турецких студентов, обучающихся в разных городах и университетах Российской
           Федерации, на общей почве солидарности, культуры и общения.
         </p>
