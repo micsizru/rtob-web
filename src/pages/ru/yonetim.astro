@@ -23,6 +23,9 @@ const toArray = (val: unknown): TeamMember[] => {
 const isApproved = (member: TeamMember | undefined | null): member is TeamMember =>
   Boolean(member && member.approved !== false);
 
+// Чтобы снова показать раздел «Совет», переключите на `true`.
+const SHOW_COUNCIL = false;
+
 const rawData = teamData as Record<string, unknown>;
 const president = toArray(rawData.president).filter(isApproved);
 const coordination = toArray(rawData.coordination).filter(isApproved);
@@ -52,6 +55,7 @@ const sections = [
     members: council,
     gridClass: 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3',
     showUniversity: false,
+    visible: SHOW_COUNCIL,
   },
   {
     id: 'heading-advisors',
@@ -95,7 +99,9 @@ const sections = [
 
   <div class="rtob-container space-y-12 py-10 sm:py-12">
     {
-      sections.map(
+      sections
+        .filter((sec) => sec.visible !== false)
+        .map(
         (sec) =>
           sec.members.length > 0 && (
             <section aria-labelledby={sec.id}>
