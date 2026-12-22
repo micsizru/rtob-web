@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const siteBase = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const orgUrl = new URL(`${siteBase}/ru/`, Astro.site).toString();
 ---
 
 <BaseLayout
@@ -16,7 +19,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       name: 'Союз Турецких Студентов в России',
       alternateName: 'RTÖB',
       foundingDate: '2019',
-      url: 'https://micsizru.github.io/rtob-web/ru/',
+      url: orgUrl,
       description:
         'Основанный в 2019 году Союз Турецких Студентов в России (RTÖB) — добровольная студенческая сеть, объединяющая турецких студентов в разных городах и университетах Российской Федерации.',
     })}

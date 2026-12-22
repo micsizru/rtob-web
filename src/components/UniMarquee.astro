@@ -52,7 +52,7 @@ const items =
     <button
       type="button"
       data-marquee-prev
-      aria-label="Önceki"
+      aria-label={isRu ? 'Назад' : 'Önceki'}
       class="absolute top-1/2 left-3 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] shadow-sm transition-colors hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white sm:left-5"
     >
       ←
@@ -61,7 +61,7 @@ const items =
     <button
       type="button"
       data-marquee-next
-      aria-label="Sonraki"
+      aria-label={isRu ? 'Вперёд' : 'Sonraki'}
       class="absolute top-1/2 right-3 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-navy)] shadow-sm transition-colors hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white sm:right-5"
     >
       →
@@ -88,7 +88,7 @@ const items =
                 {uni.logoPath ? (
                   <img
                     src={uni.logoPath}
-                    alt={`${uni.name} logosu`}
+                    alt={isRu ? `Логотип ${uni.name}` : `${uni.name} logosu`}
                     class="max-h-full max-w-full object-contain"
                     loading="lazy"
                   />

@@ -68,6 +68,7 @@ const degreeItems = stats.degrees.map((deg) => ({
         centerValue={isRu ? 'Города' : 'Şehirler'}
         centerLabel=""
         items={cityItems}
+        lang={lang}
       />
       <DonutChart
         id="home-degrees-donut"
@@ -75,6 +76,7 @@ const degreeItems = stats.degrees.map((deg) => ({
         centerValue={isRu ? 'Уровень' : 'Eğitim Düzeyi'}
         centerLabel=""
         items={degreeItems}
+        lang={lang}
       />
     </div>
   </div>

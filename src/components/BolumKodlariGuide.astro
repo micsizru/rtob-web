@@ -353,12 +353,12 @@ const jsonLd = {
   <!-- Hero Section -->
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
     <div class="rtob-container">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-muted)]">
-        <a href={prefix || '/'} class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+      <nav aria-label={lang === 'ru' ? 'Навигация' : 'Breadcrumb'} class="mb-6 flex flex-wrap items-center gap-2 text-sm text-[var(--color-text-muted)]">
+        <a href={prefix || '/'} class="transition-colors hover:text-[var(--color-navy)]">{lang === 'ru' ? 'Главная' : 'Ana Sayfa'}</a>
         <span aria-hidden="true">/</span>
-        <a href={`${prefix}/rehberler`} class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <a href={`${prefix}/rehberler`} class="transition-colors hover:text-[var(--color-navy)]">{lang === 'ru' ? 'Гиды' : 'Rehberlerimiz'}</a>
         <span aria-hidden="true">/</span>
-        <span class="font-medium text-[var(--color-navy)]">Bölüm Kodları ve Dereceler</span>
+        <span class="font-medium text-[var(--color-navy)]">{lang === 'ru' ? 'Коды специальностей и степени' : 'Bölüm Kodları ve Dereceler'}</span>
       </nav>
 
       <div class="max-w-4xl">
@@ -371,7 +371,7 @@ const jsonLd = {
         <h1 class="text-[var(--color-navy)]">
           Rusya Üniversitelerinde Bölüm Kodları ve Eğitim Dereceleri
         </h1>
-        <GuideMetaDates slug="bolum-kodlari" lang="tr" />
+        <GuideMetaDates slug="bolum-kodlari" lang={lang} />
         <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
         <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
           Rusya’da üniversite veya burs başvurusu yaparken karşınıza çıkan{' '}

@@ -21,13 +21,6 @@ const rtobDropdownLinks = [
   { href: `${prefix}/hakkimizda`, label: dict.nav.whoWeAre },
   { href: `${prefix}/kurallar`, label: dict.nav.rules },
   { href: `${prefix}/yonetim`, label: dict.nav.team },
-  { href: `${prefix}/iletisim`, label: dict.nav.join },
-];
-
-const rtobLegalLinks = [
-  { href: `${prefix}/kunye`, label: dict.nav.imprint },
-  { href: `${prefix}/kvkk`, label: dict.nav.kvkk },
-  { href: `${prefix}/gizlilik`, label: dict.nav.privacy },
 ];
 
 const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : '/';
@@ -52,7 +45,7 @@ const isActive = (href: string, exact = false) => {
   return currentPath.startsWith(href);
 };
 
-const isRtobActive = [...rtobDropdownLinks, ...rtobLegalLinks].some((link) => isActive(link.href));
+const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
 const isGuidesActive = isActive(`${prefix}/rehberler`);
 ---
 
@@ -185,23 +178,6 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
                     isActive(link.href)
                       ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-crimson)] hover:text-white'
                       : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
-                  ]}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <div class="divide-y divide-[var(--color-border)] border-t-2 border-[var(--color-border)] bg-[var(--color-surface)]/60">
-              {rtobLegalLinks.map((link) => (
-                <a
-                  href={link.href}
-                  role="menuitem"
-                  aria-current={isActive(link.href) ? 'page' : undefined}
-                  class:list={[
-                    'block px-4 py-2.5 font-[family-name:var(--font-body)] text-[12.5px] font-medium transition-colors',
-                    isActive(link.href)
-                      ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white'
-                      : 'text-[var(--color-text-muted)] hover:bg-[var(--color-navy)] hover:text-white',
                   ]}
                 >
                   {link.label}
@@ -370,7 +346,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
           </svg>
         </summary>
         <div class="mt-1 space-y-0.5">
-          {rtobDropdownLinks.slice(0, 3).map((link) => (
+          {rtobDropdownLinks.map((link) => (
             <a
               href={link.href}
               aria-current={isActive(link.href) ? 'page' : undefined}
@@ -384,22 +360,6 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
               {link.label}
             </a>
           ))}
-          <div class="mt-1.5 space-y-0.5 border-t border-[var(--color-border)] pt-1.5">
-            {rtobLegalLinks.map((link) => (
-              <a
-                href={link.href}
-                aria-current={isActive(link.href) ? 'page' : undefined}
-                class:list={[
-                  'block rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-body)] text-[13px] font-medium transition-colors',
-                  isActive(link.href)
-                    ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-                    : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
-                ]}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
         </div>
       </details>
 

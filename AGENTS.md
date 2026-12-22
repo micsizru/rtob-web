@@ -208,15 +208,11 @@ interface Props {
 ### `src/components/Header.astro` — Mevcut Menü Yapısı
 Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 1. **Ana Sayfa** (`/` veya `/ru`) — düz link
-2. **RTÖB** — dropdown (`rtobDropdownLinks` + ayırıcı altında küçük puntolu `rtobLegalLinks`):
+2. **RTÖB** — dropdown (`rtobDropdownLinks`):
    - `Hakkımızda` (`/hakkimizda`)
    - `Kurallar` (`/kurallar`)
    - `Yönetim` (`/yonetim`)
-   - `Aramıza Katıl` (`/iletisim`) *(mobil dropdown'da ilk 3'ü listelenir, `Aramıza Katıl` altta kırmızı CTA olarak durur)*
-   - *(Ayırıcı altında yasal/şeffaflık bağlantıları — masaüstü ve mobilde ikisi de yer alır)*:
-     - `Künye & İçerik Kaldırma` (`/kunye`)
-     - `KVKK Aydınlatma Metni` (`/kvkk`)
-     - `Gizlilik & Çerez Politikası` (`/gizlilik`)
+   *(Yasal/şeffaflık bağlantıları olan `Künye & İçerik Kaldırma`, `KVKK Aydınlatma Metni` ve `Gizlilik & Çerez Politikası` yalnızca `Footer.astro` içinde yer alır; `Aramıza Katıl` ise sağdaki kırmızı CTA butonudur.)*
 3. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
 4. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
 5. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu

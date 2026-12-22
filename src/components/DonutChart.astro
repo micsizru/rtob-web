@@ -22,6 +22,7 @@ interface Props {
   centerLabel: string;
   items?: DonutSegment[];
   segments?: DonutSegment[];
+  lang?: 'tr' | 'ru';
 }
 
 const DEFAULT_PALETTE = [
@@ -35,8 +36,13 @@ const DEFAULT_PALETTE = [
   '#94A3B8',
 ];
 
-const { id, title, subtitle, centerValue, centerLabel, items, segments } = Astro.props;
+const { id, title, subtitle, centerValue, centerLabel, items, segments, lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
 const rawItems = items ?? segments ?? [];
+const formatPct = (pct: number) => {
+  const num = pct.toFixed(1).replace('.', ',');
+  return isRu ? `${num}%` : `%${num}`;
+};
 
 const RADIUS = 84;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -49,7 +55,7 @@ const computedSegments = rawItems.map((seg, index) => {
   const dashOffset = -((cumulativePct / 100) * CIRCUMFERENCE);
   cumulativePct += seg.percentage;
 
-  const formattedPct = `%${seg.percentage.toFixed(1).replace('.', ',')}`;
+  const formattedPct = formatPct(seg.percentage);
   const subgroups = Array.isArray(seg.subgroups) ? seg.subgroups : [];
 
   return {
@@ -83,7 +89,7 @@ const computedSegments = rawItems.map((seg, index) => {
       viewBox="0 0 220 220"
       class="h-full w-full overflow-visible"
       role="img"
-      aria-label={`${title} dağılım grafiği`}
+      aria-label={isRu ? `Диаграмма: ${title}` : `${title} dağılım grafiği`}
     >
       <circle
         cx="110"
@@ -204,7 +210,7 @@ const computedSegments = rawItems.map((seg, index) => {
                 <li class="flex items-baseline justify-between gap-3 text-xs leading-snug">
                   <span class="text-[var(--color-text)]">{sub.name}</span>
                   <span class="shrink-0 font-display font-bold text-[var(--color-navy)] tabular-nums">
-                    %{sub.percentage.toFixed(1).replace('.', ',')}
+                    {formatPct(sub.percentage)}
                   </span>
                 </li>
               ))}
