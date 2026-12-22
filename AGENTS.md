@@ -218,9 +218,9 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
    - `Kurallar` (`/kurallar`)
    - `Resmi Kurumlar` (`/resmi-kurumlar`)
    *(Yasal/şeffaflık bağlantıları olan `Künye & İçerik Kaldırma`, `KVKK Aydınlatma Metni` ve `Gizlilik & Çerez Politikası` yalnızca `Footer.astro` içinde yer alır; `Aramıza Katıl` ise sağdaki kırmızı CTA butonudur.)*
-3. **Üniversitelerimiz** (`/universiteler` veya `/ru/universiteler`) — düz link
-4. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
-5. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
+3. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
+4. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
+5. **Üniversitelerimiz** (`/universiteler` veya `/ru/universiteler`) — düz link
 6. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu
 7. **TR / RU** — dil seçici dropdown (masaüstü) / yan yana iki buton (mobil)
 

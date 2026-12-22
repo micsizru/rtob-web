@@ -33,114 +33,87 @@ const PRIMARY_CITIES = [
 ];
 
 const primarySlugs = new Set(PRIMARY_CITIES.map((c) => c.slug));
-
-const cityCounts = PRIMARY_CITIES.map((city) => ({
-  ...city,
-  count: universities.filter((u) => u.citySlug === city.slug).length,
-}));
-
-const otherCount = universities.filter((u) => !primarySlugs.has(u.citySlug)).length;
-const totalCount = universities.length;
 ---
 
 <section id="universiteler" class:list={['scroll-mt-24', showHeader ? 'py-12 md:py-16' : 'py-10 md:py-12']} data-university-catalog>
   <div class="rtob-container">
-    <div class:list={['flex flex-col gap-4 md:flex-row md:items-end', showHeader ? 'md:justify-between' : 'md:justify-end']}>
-      {showHeader && (
-        <div>
-          <h2 class="font-display text-2xl font-extrabold text-[var(--color-navy)] md:text-3xl">
-            {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
-          </h2>
-          <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
-            {isRu
-              ? '+50 университетов по всей Российской Федерации, в которых обучаются наши студенты.'
-              : 'Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.'}
-          </p>
-        </div>
-      )}
-
-      <div
-        class="inline-flex shrink-0 items-center gap-2 self-start rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-navy)] md:self-auto"
-        aria-live="polite"
-      >
-        <span class="h-2 w-2 rounded-sm bg-[var(--color-crimson)]" aria-hidden="true"></span>
-        <span>
-          {isRu ? (
-            <>Показано <strong data-visible-count>{totalCount}</strong> из {totalCount} вузов</>
-          ) : (
-            <><strong data-visible-count>{totalCount}</strong> / {totalCount} üniversite gösteriliyor</>
-          )}
-        </span>
+    {showHeader && (
+      <div class="mb-8">
+        <h2 class="font-display text-2xl font-extrabold text-[var(--color-navy)] md:text-3xl">
+          {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
+        </h2>
+        <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
+          {isRu
+            ? '+50 университетов по всей Российской Федерации, в которых обучаются наши студенты.'
+            : 'Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.'}
+        </p>
       </div>
-    </div>
+    )}
 
     <div
-      class="mt-8 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 md:p-6"
+      class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 md:p-5"
     >
-      <div class="relative">
-        <label for="uni-search-input" class="sr-only">
-          {isRu ? 'Поиск по названию или аббревиатуре университета' : 'Üniversite adı veya kısaltma ara'}
-        </label>
-        <svg
-          class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[var(--color-text-muted)]"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="8" />
-          <path d="m21 21-4.3-4.3" />
-        </svg>
-        <input
-          id="uni-search-input"
-          type="search"
-          data-uni-search
-          placeholder={
-            isRu
-              ? 'Поиск по названию или аббревиатуре... (напр., RUDN, HSE, MSTU)'
-              : 'Üniversite adı veya kısaltma ara... (ör. RUDN, HSE, MSTU)'
-          }
-          autocomplete="off"
-          class="w-full rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] py-3 pr-4 pl-12 text-base text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-navy)] focus:outline-none"
-        />
-      </div>
-
-      <div
-        class="mt-4 flex flex-wrap gap-2"
-        role="group"
-        aria-label={isRu ? 'Фильтры университетов по городу' : 'Şehre göre üniversite filtreleri'}
-      >
-        <button
-          type="button"
-          data-city-filter="all"
-          aria-pressed="true"
-          class="uni-filter-pill is-active rounded-[10px] border px-4 py-2 font-display text-xs font-bold tracking-wide transition-colors"
-        >
-          {isRu ? 'Все' : 'Tümü'} ({totalCount})
-        </button>
-
-        {cityCounts.map((city) => (
-          <button
-            type="button"
-            data-city-filter={city.slug}
-            aria-pressed="false"
-            class="uni-filter-pill rounded-[10px] border px-4 py-2 font-display text-xs font-bold tracking-wide transition-colors"
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative min-w-0 flex-1">
+          <label for="uni-search-input" class="sr-only">
+            {isRu ? 'Поиск по названию или аббревиатуре университета' : 'Üniversite adı veya kısaltma ara'}
+          </label>
+          <svg
+            class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-[var(--color-text-muted)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            {city.label} ({city.count})
-          </button>
-        ))}
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="uni-search-input"
+            type="search"
+            data-uni-search
+            placeholder={
+              isRu
+                ? 'Поиск по названию или аббревиатуре... (напр., RUDN, HSE, MSTU)'
+                : 'Üniversite adı veya kısaltma ara... (ör. RUDN, HSE, MSTU)'
+            }
+            autocomplete="off"
+            class="w-full rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] py-3 pr-4 pl-12 text-base text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-navy)] focus:outline-none"
+          />
+        </div>
 
-        <button
-          type="button"
-          data-city-filter="other"
-          aria-pressed="false"
-          class="uni-filter-pill rounded-[10px] border px-4 py-2 font-display text-xs font-bold tracking-wide transition-colors"
-        >
-          {isRu ? 'Другие города' : 'Diğer Şehirler'} ({otherCount})
-        </button>
+        <div class="relative shrink-0 sm:w-56">
+          <label for="uni-city-select" class="sr-only">
+            {isRu ? 'Фильтр по городу' : 'Şehre göre filtrele'}
+          </label>
+          <select
+            id="uni-city-select"
+            data-city-select
+            aria-label={isRu ? 'Фильтры университетов по городу' : 'Şehre göre üniversite filtreleri'}
+            class="w-full cursor-pointer appearance-none rounded-[var(--radius-button)] border border-[var(--color-border)] bg-[var(--color-bg)] py-3 pr-10 pl-4 font-display text-sm font-semibold text-[var(--color-navy)] transition-colors hover:border-[var(--color-navy)]/50 focus:border-[var(--color-navy)] focus:outline-none"
+          >
+            <option value="all">{isRu ? 'Все города' : 'Tüm Şehirler'}</option>
+            {PRIMARY_CITIES.map((city) => (
+              <option value={city.slug}>{city.label}</option>
+            ))}
+            <option value="other">{isRu ? 'Другие города' : 'Diğer Şehirler'}</option>
+          </select>
+          <svg
+            class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-navy)]"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </div>
       </div>
     </div>
 
@@ -272,24 +245,6 @@ const totalCount = universities.length;
   </div>
 </section>
 
-<style>
-  .uni-filter-pill {
-    background-color: var(--color-bg);
-    border-color: var(--color-border);
-    color: var(--color-text);
-  }
-  .uni-filter-pill:hover {
-    background-color: var(--color-navy-soft);
-    border-color: var(--color-navy);
-    color: var(--color-navy);
-  }
-  .uni-filter-pill.is-active {
-    background-color: var(--color-navy);
-    border-color: var(--color-navy);
-    color: #FFFFFF;
-  }
-</style>
-
 <script>
   function normalizeTr(value: string): string {
     return value
@@ -310,14 +265,13 @@ const totalCount = universities.length;
     root.dataset.initialized = 'true';
 
     const searchInput = root.querySelector<HTMLInputElement>('[data-uni-search]');
-    const filterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-city-filter]'));
+    const citySelect = root.querySelector<HTMLSelectElement>('[data-city-select]');
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-uni-card]'));
-    const visibleCountEl = root.querySelector<HTMLElement>('[data-visible-count]');
     const emptyStateEl = root.querySelector<HTMLElement>('[data-uni-empty]');
     const resetBtn = root.querySelector<HTMLButtonElement>('[data-uni-reset]');
 
-    let activeCity = 'all';
-    let query = '';
+    let activeCity = citySelect?.value ?? 'all';
+    let query = searchInput?.value ?? '';
 
     function updateCatalog() {
       const normalizedQuery = normalizeTr(query);
@@ -341,10 +295,6 @@ const totalCount = universities.length;
         if (isVisible) visibleCount += 1;
       });
 
-      if (visibleCountEl) {
-        visibleCountEl.textContent = String(visibleCount);
-      }
-
       if (emptyStateEl) {
         emptyStateEl.classList.toggle('hidden', visibleCount > 0);
       }
@@ -355,27 +305,16 @@ const totalCount = universities.length;
       updateCatalog();
     });
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCity = btn.dataset.cityFilter ?? 'all';
-        filterButtons.forEach((other) => {
-          const isCurrent = other === btn;
-          other.classList.toggle('is-active', isCurrent);
-          other.setAttribute('aria-pressed', String(isCurrent));
-        });
-        updateCatalog();
-      });
+    citySelect?.addEventListener('change', (event) => {
+      activeCity = (event.target as HTMLSelectElement).value;
+      updateCatalog();
     });
 
     resetBtn?.addEventListener('click', () => {
       query = '';
       activeCity = 'all';
       if (searchInput) searchInput.value = '';
-      filterButtons.forEach((btn) => {
-        const isAll = btn.dataset.cityFilter === 'all';
-        btn.classList.toggle('is-active', isAll);
-        btn.setAttribute('aria-pressed', String(isAll));
-      });
+      if (citySelect) citySelect.value = 'all';
       updateCatalog();
       searchInput?.focus();
     });

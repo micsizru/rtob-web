@@ -191,19 +191,6 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
       </div>
 
       <a
-        href={`${prefix}/universiteler`}
-        aria-current={isUniversitiesActive ? 'page' : undefined}
-        class:list={[
-          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
-          isUniversitiesActive
-            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
-        ]}
-      >
-        {dict.nav.universities}
-      </a>
-
-      <a
         href={`${prefix}/rehberler`}
         aria-current={isGuidesActive ? 'page' : undefined}
         class:list={[
@@ -227,6 +214,19 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         ]}
       >
         {dict.nav.stats}
+      </a>
+
+      <a
+        href={`${prefix}/universiteler`}
+        aria-current={isUniversitiesActive ? 'page' : undefined}
+        class:list={[
+          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
+          isUniversitiesActive
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {dict.nav.universities}
       </a>
     </nav>
 
@@ -379,19 +379,6 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
       </details>
 
       <a
-        href={`${prefix}/universiteler`}
-        aria-current={isUniversitiesActive ? 'page' : undefined}
-        class:list={[
-          'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
-          isUniversitiesActive
-            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
-            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
-        ]}
-      >
-        {dict.nav.universities}
-      </a>
-
-      <a
         href={`${prefix}/rehberler`}
         aria-current={isGuidesActive ? 'page' : undefined}
         class:list={[
@@ -415,6 +402,19 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         ]}
       >
         {dict.nav.stats}
+      </a>
+
+      <a
+        href={`${prefix}/universiteler`}
+        aria-current={isUniversitiesActive ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+          isUniversitiesActive
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {dict.nav.universities}
       </a>
 
       <div class="mt-1 flex items-center gap-2 border-t border-[var(--color-border)] pt-3">
