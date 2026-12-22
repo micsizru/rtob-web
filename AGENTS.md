@@ -120,8 +120,8 @@ export default defineConfig({
     │   ├── ScrollToTop.astro        # Sağ alt sabit kırmızı (#C8102E) animasyonlu yukarı çık butonu (TR/RU)
     │   ├── UniMarquee.astro         # Ana sayfa ok butonlu çift yönlü kayan üniversite şeridi
     │   ├── StatsStrip.astro         # Ana sayfa özet halka grafikleri
-    │   ├── DonutChart.astro         # Etkileşimli SVG halka grafik + tıklanabilir alt-bölüm listesi
-    │   ├── UniversityCatalog.astro  # Anlık aramalı + şehir filtreli üniversite kataloğu (profil varsa tıklanabilir)
+    │   ├── DonutChart.astro         # Etkileşimli SVG halka grafik + tıklanabilir alt-bölüm listesi (lang?: 'tr' | 'ru')
+    │   ├── UniversityCatalog.astro  # Anlık aramalı + şehir dropdown filtreli (sayısız) üniversite kataloğu (showHeader?: boolean, profil varsa tıklanabilir)
     │   ├── UniversityProfileView.astro # /universiteler/<slug> detay görünümü (TR/RU ortak, bölümler opsiyonel)
     │   ├── TeamCard.astro           # Yönetim ve temsilci portre kartı (photo: null ise silüet, profil varsa buton)
     │   ├── TeamProfileView.astro    # /yonetim/<slug> detay görünümü (TR/RU ortak, 3. şahıs bio & opsiyonel iletişim)
@@ -152,7 +152,7 @@ export default defineConfig({
         ├── gizlilik.astro           # /gizlilik — Gizlilik & Çerez Politikası
         ├── 404.astro                # /404.html — TR/RU özel bulunamadı sayfası (noindex)
         ├── universiteler/
-        │   ├── index.astro          # /universiteler — Aranabilir + şehir filtreli katalog
+        │   ├── index.astro          # /universiteler — Hero + aramalı & şehir dropdown filtreli katalog
         │   └── [slug].astro         # /universiteler/<slug> (university-profiles.json'dan otomatik üretilir)
         ├── yonetim/
         │   └── [slug].astro         # /yonetim/<slug> (team-profiles.json'dan otomatik üretilir)
@@ -226,7 +226,7 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 
 > `Header.astro` içinde `setupDropdown` şu ID'ler için çalışır: `rtob-nav-dropdown` ve `lang-nav-dropdown`.
 >
-> **Masaüstü scroll davranışı (`lg` / ≥1024px):** Büyük `120px` logo (`#rtob-desktop-logo-layer`) `sticky` header dışında statik olarak sayfanın üstünde durur ve aşağı kaydırırken sayfayla birlikte kaybolur. Logonun alt kenarı üstten `20px` seviyesine geldiğinde `#rtob-header[data-centered="true"]` devreye girer: menü grubu `350ms` geçişle ortalanır ve sol ucunda `48px` kompakt logo (`#rtob-compact-logo`) simetrik `24px` boşlukla belirir. Mobilde (`<1024px`) `64px` logo yapışkan üst barda sabit kalır.
+> **Masaüstü scroll davranışı (`lg` / ≥1024px):** Büyük `120px` logo (`#rtob-desktop-logo-layer`) `sticky` header dışında statik olarak sayfanın üstünde durur ve aşağı kaydırırken sayfayla birlikte kaybolur. Logonun alt kenarı üstten `20px` seviyesine geldiğinde `#rtob-header[data-centered="true"]` devreye girer: menü grubu `350ms` geçişle ortalanır ve sol ucunda `48px` kompakt logo (`#rtob-compact-logo`) belirir. `1024px–1279px` (`lg`) aralığında tek satıra taşmadan sığması için linkler `whitespace-nowrap px-2 py-2 text-[13px] xl:px-3 xl:text-[14px]`, menü içi `gap-0.5 xl:gap-1`, menü–CTA arası `lg:gap-3.5 xl:gap-5` kullanır; `.rtob-compact-logo` negatif `margin-right` değerleri (`-0.875rem` / `-1.25rem`) bu gap değerleriyle eşleştirilir. Mobilde (`<1024px`) `64px` logo yapışkan üst barda sabit kalır.
 >
 > **Yukarı çık butonu (`ScrollToTop.astro`):** `BaseLayout.astro` üzerinden tüm TR/RU sayfalara eklenir. Sağ alt köşede sabit (`fixed`), kırmızı (`#C8102E`), `cursor-pointer`, `scrollY > 300` olunca belirir ve `420ms` `easeOutCubic` (`behavior: 'instant'`) ile akıcı kaydırır.
 
@@ -293,7 +293,7 @@ Her iki dosyada aynı anahtar yapısı bulunur:
    - Gösterim hassasiyetine göre normalize edildiğinde `updatedAt` ile `publishedAt` aynıysa güncelleme tarihi otomatik olarak **gizlenir** (ör. `displayPrecision: 'month'` iken `10 Aralık` yayın ve `15 Aralık` güncelleme varsa yalnızca `Aralık 2026` yayınlanma tarihi görünür).
 7. **Rehber sorumluluk reddi (`GuideDisclaimer.astro`):** Her yeni rehber detay sayfasının (TR ve RU) en altına `<GuideDisclaimer lang="tr" />` / `<GuideDisclaimer lang="ru" />` ekle; küçük puntolarla bilgilendirme amaçlı olduğunu ve `/kunye` düzeltme bağlantısını gösterir.
 8. **Footer & `guideDates` eşlemesi:** `Footer.astro` içinde `"Tüm Rehberler"` yoktur; **`Son Rehberlerimiz`** / **`Последние гиды`** başlığı (tıklanınca `/rehberler`'e gider) altında `guideDates` tarihine göre **en yeni en üstte** olmak üzere **maksimum 6 satır** otomatik listelenir. Yeni rehber eklerken `src/data/guides.ts`, `tr.json`/`ru.json` (`guide<Slug>`) ve `Footer.astro` içindeki `guideLabels` (`Record<GuideSlug, string>`) birlikte güncellenir.
-9. **Rusça rehber iç linkleri:** Rehber gövdeleri geçici olarak Türkçe kalsa bile `src/pages/ru/rehberler/*.astro` içindeki breadcrumb ve geri dönüş gibi tüm iç `href` bağlantıları `/ru` ve `/ru/rehberler` altında kalmalıdır.
+9. **Rusça rehber üst kabuk ve iç linkleri:** Rehber gövdeleri geçici olarak Türkçe kalsa bile `src/pages/ru/rehberler/*.astro` içindeki `<GuideMetaDates ... lang="ru" />`, breadcrumb (`Главная / Гиды / ...`) ve tüm iç `href` bağlantıları `/ru` ve `/ru/rehberler` altında ve Rusça olmalıdır.
 
 ### B. Yönetim, Konsey veya Temsilci Değiştirmek
 1. `src/data/team.json` dosyasını aç. Gerçek grup anahtarları şunlardır:
@@ -353,7 +353,7 @@ Her iki dosyada aynı anahtar yapısı bulunur:
 3. `src/i18n/tr.json` ve `src/i18n/ru.json` içinde `nav` altına yeni etiketi ekle.
 4. `src/components/Header.astro` dosyasının **tamamını** oku:
    - Kurumsal alt sayfaysa `rtobDropdownLinks` içine ekle.
-   - Doğrudan üst barda olacaksa hem masaüstü `<nav>` hem mobil `#rtob-mobile-drawer` içine `rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold` (mobilde `py-3 text-[15px]`) sınıflarıyla ekle.
+   - Doğrudan üst barda olacaksa hem masaüstü `<nav>` hem mobil `#rtob-mobile-drawer` içine `whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold xl:px-3 xl:text-[14px]` (mobilde `px-4 py-3 text-[15px]`) sınıflarıyla ekle.
    - Üst menü `lg` kırılımında tek satırda kalmalı, taşmamalıdır.
 5. Gerekirse `src/components/Footer.astro` hızlı linklerine de ekle.
 
