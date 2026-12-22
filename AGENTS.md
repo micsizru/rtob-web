@@ -24,9 +24,11 @@ Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalı
    - Öğrenci CSV/Excel dosyalarını, öğrenci ad-soyadlarını, telefon numaralarını veya kişisel e-posta adreslerini **asla** depoya (`src/`, `public/`, `dist/`) koyma veya commit etme.
    - `src/data/team.json` içine telefon numarası veya kişisel e-posta ekleme.
    - `src/data/stats.json` ve `src/data/universities.json` yalnızca anonimleştirilmiş toplu istatistikler içerir.
-5. **Editoryal Dil ve Kurumsal Ton:**
+5. **Editoryal Dil, Kurumsal Ton ve Kısaltmalar:**
    - RTÖB gönüllü, ticari olmayan bir öğrenci dayanışma ağıdır; resmi tüzel kişilik / dernek / vakıf iddiası taşıyan ifadeler kullanma.
    - `"beyan"` ve `"Tek Çatı"` ifadelerini kullanma.
+   - Rus üniversitelerinin kısaltmaları Latin harfleriyle yazılırken Rusça transliterasyon (`MGTU`) yerine İngilizce kısaltma (`MSTU` / `BMSTU`) kullanılır; Kiril harfleriyle yazıldığında `МГТУ` korunur.
+   - Resmi kurumlar (Büyükelçilik, Başkonsolosluklar, YEE, Rus Evi) ve RTİB ile ilgili metinlerde *"iş birliği içinde / paydaşlarla ortak proje"* dili yerine *"organizasyonlara davet edilir, davetlere icabet edilir; onların programlarına katılım sağlanır ve duyurular ağ üzerinden paylaşılır"* dili kullanılır.
 6. **Logo Kullanım Kuralı:**
    - `public/rtob-logo-seffaf.png` logosunun etrafında yeterli boşluk bırak; gölge (`shadow`), parlama (`glow`) veya çerçeve (`border`) ekleme. `.rtob-logo-mark` sınıfını kullan.
    - `Header.astro` ve `Footer.astro` içinde logonun yanına veya altına ekstra metin ekleme (logo tek başına mühür olarak durur; `Footer.astro` altında yalnızca sabit imza yer alır).
@@ -46,6 +48,7 @@ Bu dosya, **Rusya Türk Öğrenci Birliği (RTÖB)** web sitesi deposunda çalı
 | `Header.astro`'da sadece masaüstü menüyü değiştirmek | Değişiklikleri **hem masaüstü `<nav>` hem mobil çekmece (`#rtob-mobile-drawer`)** içinde yap |
 | `dark:` sınıfları veya Google Fonts `<link>` eklemek | Yalnızca açık mod ve `src/styles/global.css` içindeki yerel `@fontsource` fontlarını kullan |
 | `team.json`'a `phone` / `email` alanı eklemek veya `approved: false` bırakmak | Yalnızca `name`, `role`, `university`, `city`, `photo`, `linkedin`, `approved` alanlarını kullan |
+| Latin harfleriyle `MGTU` kısaltmasını yazmak | İngilizce kısaltma olan `MSTU` (veya Kiril `МГТУ`) kullan |
 
 ---
 
@@ -109,29 +112,42 @@ export default defineConfig({
     │   └── global.css               # @import tailwindcss, @fontsource, @theme, .rtob-container, .rtob-grid
     ├── layouts/
     │   └── BaseLayout.astro         # Ortak HTML iskeleti: Props { title?, description?, lang?: 'tr' | 'ru' }
+    ├── utils/
+    │   └── slug.ts                  # Türkçe karakter uyumlu profil slug üreticisi (toProfileSlug)
     ├── components/
-    │   ├── Header.astro             # Üst menü (masaüstü + mobil çekmece + dil seçici)
+    │   ├── Header.astro             # Üst menü (statik büyük logo + scroll'da ortalanan menü & kompakt logo + mobil çekmece)
     │   ├── Footer.astro             # Alt bilgi, kurumsal linkler, iletişim kanalları, sabit imza
+    │   ├── ScrollToTop.astro        # Sağ alt sabit kırmızı (#C8102E) animasyonlu yukarı çık butonu (TR/RU)
     │   ├── UniMarquee.astro         # Ana sayfa ok butonlu çift yönlü kayan üniversite şeridi
     │   ├── StatsStrip.astro         # Ana sayfa özet halka grafikleri
     │   ├── DonutChart.astro         # Etkileşimli SVG halka grafik + tıklanabilir alt-bölüm listesi
-    │   ├── UniversityCatalog.astro  # Anlık aramalı + şehir filtreli üniversite kataloğu
-    │   ├── TeamCard.astro           # Yönetim ve temsilci portre kartı (photo: null ise silüet)
+    │   ├── UniversityCatalog.astro  # Anlık aramalı + şehir filtreli üniversite kataloğu (profil varsa tıklanabilir)
+    │   ├── UniversityProfileView.astro # /universiteler/<slug> detay görünümü (TR/RU ortak, bölümler opsiyonel)
+    │   ├── TeamCard.astro           # Yönetim ve temsilci portre kartı (photo: null ise silüet, profil varsa buton)
+    │   ├── TeamProfileView.astro    # /yonetim/<slug> detay görünümü (TR/RU ortak, 3. şahıs bio & opsiyonel iletişim)
+    │   ├── GuideMetaDates.astro     # Rehber detay sayfalarında yayınlanma / son güncellenme tarihi bileşeni
     │   └── BolumKodlariGuide.astro  # /rehberler/bolum-kodlari etkileşimli rehber bileşeni (TR/RU ortak)
     ├── data/
     │   ├── department-map.json      # Ham bölüm adları -> 7 ana akademik grup eşlemesi
     │   ├── education-codes.ts       # 6 haneli ОКСО bölüm kodları ve eğitim dereceleri veri seti
+    │   ├── guides.ts                # Rehber yayınlanma/güncellenme tarihleri ve hassasiyet (day/month/year) yardımcıları
     │   ├── stats.json               # Anonim istatistikler (generate-stats.mjs çıktısı)
     │   ├── universities.json        # Üniversite listesi + logo yolları (generate-stats.mjs çıktısı)
+    │   ├── university-profiles.json # İsteğe bağlı üniversite detay verileri (slug -> profil; tüm bölümler opsiyonel)
     │   ├── team.json                # Yönetim, koordinasyon, danışmanlar, konsey ve temsilciler
+    │   ├── team-profiles.json       # İsteğe bağlı yönetici/temsilci detay profilleri (3. şahıs, PII içermez)
     │   └── rules.md                 # Topluluk İlkeleri ve Yaşam Kuralları metni
     └── pages/
         ├── index.astro              # / — Ana Sayfa
         ├── hakkimizda.astro         # /hakkimizda
         ├── kurallar.astro           # /kurallar
-        ├── yonetim.astro            # /yonetim
+        ├── yonetim.astro            # /yonetim (SHOW_COUNCIL = false ile Konsey gizli)
         ├── veriler.astro            # /veriler
         ├── iletisim.astro           # /iletisim
+        ├── universiteler/
+        │   └── [slug].astro         # /universiteler/<slug> (university-profiles.json'dan otomatik üretilir)
+        ├── yonetim/
+        │   └── [slug].astro         # /yonetim/<slug> (team-profiles.json'dan otomatik üretilir)
         ├── rehberler/
         │   ├── index.astro          # /rehberler — Tüm rehberler grid (ters kronolojik: en yeni üst solda)
         │   ├── moskova.astro        # /rehberler/moskova
@@ -139,13 +155,17 @@ export default defineConfig({
         │   ├── nijniy-novgorod.astro # /rehberler/nijniy-novgorod
         │   ├── vize.astro           # /rehberler/vize
         │   └── bolum-kodlari.astro  # /rehberler/bolum-kodlari
-        └── ru/                      # Rusça ayna sayfalar (toplam 24 statik sayfa)
+        └── ru/                      # Rusça ayna sayfalar (toplam 30 statik sayfa)
             ├── index.astro          # /ru
             ├── hakkimizda.astro     # /ru/hakkimizda
             ├── kurallar.astro       # /ru/kurallar
-            ├── yonetim.astro        # /ru/yonetim
+            ├── yonetim.astro        # /ru/yonetim (SHOW_COUNCIL = false ile Совет gizli)
             ├── veriler.astro        # /ru/veriler
             ├── iletisim.astro       # /ru/iletisim
+            ├── universiteler/
+            │   └── [slug].astro     # /ru/universiteler/<slug>
+            ├── yonetim/
+            │   └── [slug].astro     # /ru/yonetim/<slug>
             └── rehberler/
                 ├── index.astro      # /ru/rehberler (ters kronolojik: en yeni üst solda)
                 ├── moskova.astro
@@ -185,6 +205,10 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 6. **TR / RU** — dil seçici dropdown (masaüstü) / yan yana iki buton (mobil)
 
 > `Header.astro` içinde `setupDropdown` şu ID'ler için çalışır: `rtob-nav-dropdown` ve `lang-nav-dropdown`.
+>
+> **Masaüstü scroll davranışı (`lg` / ≥1024px):** Büyük `120px` logo (`#rtob-desktop-logo-layer`) `sticky` header dışında statik olarak sayfanın üstünde durur ve aşağı kaydırırken sayfayla birlikte kaybolur. Logonun alt kenarı üstten `20px` seviyesine geldiğinde `#rtob-header[data-centered="true"]` devreye girer: menü grubu `350ms` geçişle ortalanır ve sol ucunda `48px` kompakt logo (`#rtob-compact-logo`) simetrik `24px` boşlukla belirir. Mobilde (`<1024px`) `64px` logo yapışkan üst barda sabit kalır.
+>
+> **Yukarı çık butonu (`ScrollToTop.astro`):** `BaseLayout.astro` üzerinden tüm TR/RU sayfalara eklenir. Sağ alt köşede sabit (`fixed`), kırmızı (`#C8102E`), `cursor-pointer`, `scrollY > 300` olunca belirir ve `420ms` `easeOutCubic` (`behavior: 'instant'`) ile akıcı kaydırır.
 
 ### `src/i18n/tr.json` & `src/i18n/ru.json` — Anahtar Şeması
 Her iki dosyada aynı anahtar yapısı bulunur:
@@ -242,6 +266,11 @@ Her iki dosyada aynı anahtar yapısı bulunur:
    > **Önemli:** Sayfa `[...guides].reverse().map(...)` kullandığı için dizinin **sonuna** eklenen rehber otomatik olarak **en üst solda** görünür.
 4. Rusça ayna sayfa için `src/pages/ru/rehberler/<slug>.astro` oluştur ve `src/pages/ru/rehberler/index.astro` içindeki `guides` dizisinin **SONUNA** aynı kartın Rusça karşılığını ekle (`href: '/ru/rehberler/<slug>'`).
 5. **`Header.astro` içine rehber ekleme!** Navbar'daki **Rehberlerimiz** bağlantısı dropdown değildir, doğrudan `/rehberler` sayfasına gider.
+6. **Rehber tarihleri (`src/data/guides.ts` & `GuideMetaDates.astro`):**
+   - Her rehberin `publishedAt` ve opsiyonel `updatedAt` tarihleri `src/data/guides.ts` içindeki `guideDates` objesinde tutulur (`YYYY-MM-DD`, `YYYY-MM` veya `YYYY`).
+   - İsteğe bağlı `displayPrecision: 'day' | 'month' | 'year'` alanı ile gösterim ve karşılaştırma hassasiyeti belirlenebilir (verilmezse `publishedAt` formatından otomatik çıkarılır).
+   - **Sadece detay sayfalarında** (`<GuideMetaDates slug="<slug>" lang="tr" />`) gösterilir; **`/rehberler` ve `/ru/rehberler` indeks kartlarında tarih gösterilmez.**
+   - Gösterim hassasiyetine göre normalize edildiğinde `updatedAt` ile `publishedAt` aynıysa güncelleme tarihi otomatik olarak **gizlenir** (ör. `displayPrecision: 'month'` iken `10 Aralık` yayın ve `15 Aralık` güncelleme varsa yalnızca `Aralık 2026` yayınlanma tarihi görünür).
 
 ### B. Yönetim, Konsey veya Temsilci Değiştirmek
 1. `src/data/team.json` dosyasını aç. Gerçek grup anahtarları şunlardır:
@@ -266,6 +295,7 @@ Her iki dosyada aynı anahtar yapısı bulunur:
    ```
 3. Fotoğraf varsa `public/images/team/<slug>.(jpg|png|webp)` altına koy ve `photo` alanına `/images/team/...` yaz. Yoksa `photo: null` bırak (`TeamCard.astro` otomatik silüet gösterir).
 4. Sadece `approved: true` olan kayıtlar listelenir. **Telefon veya e-posta ekleme.**
+5. Konsey bölümünü geçici olarak gizlemek/açmak için `src/pages/yonetim.astro` ve `src/pages/ru/yonetim.astro` içindeki `SHOW_COUNCIL` sabitini (`false` / `true`) değiştir (`team.json` verisine dokunma).
 
 ### C. Linkleri, İletişim Kanallarını veya Mevcut Metinleri Güncellemek
 - **WhatsApp grubu, Taplink formu, resmi e-posta, sosyal medya:** `src/pages/iletisim.astro`, `src/pages/ru/iletisim.astro` ve `src/components/Footer.astro` içindeki `<a href="...">` linklerini güncelle (dış linklerde `target="_blank" rel="noopener noreferrer"` koru).
@@ -309,12 +339,23 @@ Her iki dosyada aynı anahtar yapısı bulunur:
 - Harici CSV varsa `node scripts/generate-stats.mjs <csv-yolu>` çalıştır; CSV'yi **asla** depoya koyma.
 - Yeni bölüm eşlemeleri için `src/data/department-map.json` dosyasını güncelle.
 
+### F. Üniversite veya Yönetici Detay Sayfası Eklemek
+- **Üniversite detay (`/universiteler/<slug>` ve `/ru/universiteler/<slug>`):**
+  1. `src/data/university-profiles.json` içine `universities.json`'daki `slug` anahtarıyla yeni obje ekle; sayfalar (`getStaticPaths`) ve katalog kartındaki `İncele →` / `Подробнее →` linki otomatik oluşur.
+  2. Tüm bölümler opsiyoneldir (`null` veya `[]` bırakılan bölüm otomatik gizlenir): `officialUrl` (hep `.ru` adresi, header'da gösterilir), `todayTitle`, `todayParagraphs` (düz paragraf — madde listesi yapma), `history`, `prepFaculty` (hazırlık fakültesi / podfak), `faculties` (*"Türk Öğrenciler Arasında Popüler Olan Fakülteler"*), `dorms` (*"Yurtlar Hakkında"*), `map` (API anahtarı gerektirmeyen `yandex.ru/map-widget/v1/` embed), `campuses` (ek bina, şube ve hazırlık yerleşkeleri + Yandex linki), `repSlug`.
+  3. Üst başlık altında renkli rozet/etiket koyma; yalnızca sade arka plansız şehir adı ve varsa `.ru` bağlantısı bulunur.
+- **Yönetici / temsilci detay (`/yonetim/<slug>` ve `/ru/yonetim/<slug>`):**
+  1. `src/data/team-profiles.json` içine `toProfileSlug(name)` ile eşleşen anahtarla obje ekle; sayfalar ve `TeamCard.astro` üzerindeki `Profili Gör →` / `Открыть профиль →` butonu otomatik açılır.
+  2. `roles` dizisi **alt alta** ve üst rütbe en üstte olacak şekilde dizilir.
+  3. `bio` **3. şahıs ağzından**, CV/teknik araç detayı içermeyen sade ve itibarlı bir anlatımla yazılır (lise, üniversite, stajlar, diller ve RTÖB görevi).
+  4. `contacts` alanı `linkedin`, `instagram`, `github`, `whatsapp`, `email` anahtarlarını destekler (yalnızca dolu olanlar görünür). Kişisel telefon veya e-posta adresini açık onay olmadan depoya yazma.
+
 ---
 
 ## 8. Teslim Öncesi Kontrol Listesi
 
 Her değişiklikten sonra aşağıdakilerin tamamını kontrol etmeden görevi bitmiş sayma:
-1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **24 sayfa**.)
+1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **30 sayfa**.)
 2. Kod içinde elle yazılmış `/rtob-web/` önekli `href`/`src` var mı? (Varsa kaldır, kök-göreli `/` bırak.)
 3. `src/` veya `public/` içine dış CDN URL'si, ham CSV/Excel veya kişisel iletişim bilgisi (telefon/kişisel e-posta) eklendi mi? (Varsa temizle.)
 4. `Header.astro` değiştiyse hem masaüstü hem mobil menü güncellendi mi ve **Rehberlerimiz** hâlâ düz link mi?

@@ -1,0 +1,42 @@
+{
+  "abdullah-demil": {
+    "slug": "abdullah-demil",
+    "name": "Abdullah Demil",
+    "roles": {
+      "tr": [
+        "RTÖB Disiplin ve Koordinasyon Sorumlusu",
+        "Bauman MSTU Üniversite Temsilcisi"
+      ],
+      "ru": [
+        "Ответственный за дисциплину и координацию RTÖB",
+        "Представитель МГТУ им. Н. Э. Баумана"
+      ]
+    },
+    "city": {
+      "tr": "Moskova",
+      "ru": "Москва"
+    },
+    "university": "Bauman Moskova Devlet Teknik Üniversitesi (MSTU)",
+    "universitySlug": "bauman-moskova-devlet-teknik-universitesi-mgtu",
+    "photo": null,
+    "bio": {
+      "tr": [
+        "Abdullah Demil, ortaöğretimini ASELSAN Mesleki ve Teknik Anadolu Lisesi Savunma Elektroniği bölümünde tamamlamıştır. Lise eğitimi boyunca ASELSAN bünyesinde iki adet yaz stajı yapmıştır. Aynı zamanda elektronik teknisyenidir.",
+        "2025 yılında Moskova'ya gelerek MSTU Stankin'de Rusça hazırlık eğitimini tamamlayan Demil, lisans eğitimini Bauman Moskova Devlet Teknik Üniversitesi (MSTU) Mühendislik İşletmesi ve Yönetimi Fakültesi'nde (ИБМ) sürdürmektedir. Akademik eğitiminin yanı sıra Moskova'da Coral Travel Group bünyesinde dijital pazarlama operasyonları alanında staj yapmıştır. Anadili Türkçenin yanında İngilizce ve Rusça bilmektedir.",
+        "Rusya Türk Öğrenci Birliği (RTÖB) bünyesinde Disiplin ve Koordinasyon Sorumlusu olarak görev almakta; RTÖB'deki göreviyle birlikte BMSTU RTÖB temsilciliği yapmaktadır."
+      ],
+      "ru": [
+        "Абдуллах Демиль окончил профессионально-технический лицей ASELSAN по направлению «Оборонная электроника». Во время обучения прошёл две летние стажировки в компании ASELSAN. Также является техником-электронщиком.",
+        "В 2025 году переехал в Москву и окончил подготовительный факультет в МГТУ «Станкин»; в настоящее время обучается в МГТУ им. Н. Э. Баумана на факультете «Инженерный бизнес и менеджмент» (ИБМ). Наряду с учёбой прошёл стажировку в московском офисе Coral Travel Group в сфере операций цифрового маркетинга. Владеет турецким (родной), английским и русским языками.",
+        "В Союзе турецких студентов в России (RTÖB) занимает должность ответственного за дисциплину и координацию, а также является представителем RTÖB в МГТУ им. Н. Э. Баумана."
+      ]
+    },
+    "contacts": {
+      "linkedin": "https://www.linkedin.com/in/abdullahdemil/",
+      "instagram": null,
+      "github": null,
+      "whatsapp": null,
+      "email": null
+    }
+  }
+}

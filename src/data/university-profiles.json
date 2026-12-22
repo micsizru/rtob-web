@@ -1,0 +1,188 @@
+{
+  "bauman-moskova-devlet-teknik-universitesi-mgtu": {
+    "slug": "bauman-moskova-devlet-teknik-universitesi-mgtu",
+    "officialUrl": "https://bmstu.ru",
+    "todayTitle": {
+      "tr": "Günümüzde Bauman Moskova Devlet Teknik Üniversitesi (MSTU)",
+      "ru": "Сегодня — МГТУ им. Н. Э. Баумана"
+    },
+    "founded": "1830",
+    "address": {
+      "tr": "2-ya Baumanskaya Cad., No: 5, 105005 Moskova",
+      "ru": "ул. 2-я Бауманская, д. 5, стр. 1, 105005 Москва"
+    },
+    "summary": {
+      "tr": "Bauman Moskova Devlet Teknik Üniversitesi (MSTU), Rusya'nın en köklü ve en saygın mühendislik üniversitelerinden biridir. Teorik fizik ve matematik altyapısını gerçek mühendislik projeleri, laboratuvar çalışmaları ve ileri teknoloji sanayiiyle doğrudan bağlayan disiplinli eğitim yaklaşımıyla öne çıkar.",
+      "ru": "Московский государственный технический университет им. Н. Э. Баумана — один из старейших и наиболее авторитетных инженерных вузов России. Он известен строгой фундаментальной подготовкой по математике и физике, тесно связанной с практической инженерией, лабораториями и высокотехнологичной промышленностью."
+    },
+    "history": {
+      "tr": [
+        "Üniversitenin temelleri 1830 yılında Moskova'da bir zanaat ve teknik eğitim okulu olarak atıldı. 19. yüzyılın ikinci yarısında İmparatorluk Moskova Teknik Okulu adıyla teorik eğitim ile atölye pratiğini birleştiren ve dünyada «Rus Eğitim Yöntemi» olarak anılan mühendislik ekolünü geliştirdi.",
+        "20. yüzyıl boyunca havacılık, roket-uzay teknolojisi, enerji, makine ve bilgisayar mühendisliği alanlarında Rusya'nın önde gelen araştırma ve tasarım merkezleriyle birlikte büyüdü. Bugün Bauman MSTU, yalnızca yoğun bir mühendislik temposunu değil, aynı zamanda analitik problem çözme ve üretim kültürünü temsil eder."
+      ],
+      "ru": [
+        "История университета началась в 1830 году с основания в Москве ремесленного учебного заведения. Во второй половине XIX века Императорское Московское техническое училище прославилось на весь мир «русской системой обучения», объединившей фундаментальную теорию с инженерной практикой.",
+        "В XX веке вуз стал одним из ключевых центров подготовки кадров для авиации, ракетно-космической отрасли, энергетики, машиностроения и информационных технологий. Сегодня диплом «Бауманки» ассоциируется с высокой академической планкой и культурой решения сложных прикладных задач."
+      ]
+    },
+    "todayParagraphs": {
+      "tr": [
+        "Günümüzde Bauman MSTU, uygulamalı mühendislik ekolünü koruyarak ders yükünü yalnızca teoriyle sınırlamaz; dönem projeleri, laboratuvar çalışmaları ve teknik tasarım ödevleriyle öğrencileri doğrudan üretim pratiğine hazırlar. Makine, enerji, uzay-havacılık ve bilişim sektörlerindeki büyük teknoloji kurumlarıyla yürütülen projeler ve staj olanakları okulun en güçlü yanları arasındadır.",
+        "Rusya genelinde ve uluslararası teknik projelerde aktif görev alan güçlü mezun ağıyla dikkat çeken üniversitenin tarihi ana kampüsü ise Moskova merkezinde, Yauza Nehri kıyısında ve Baumanskaya metro istasyonuna yürüme mesafesinde yer alır."
+      ],
+      "ru": [
+        "Сегодня МГТУ им. Н. Э. Баумана сохраняет прикладную инженерную школу: учебный процесс не ограничивается теорией, а строится вокруг курсовых проектов, лабораторных работ и реальных конструкторских задач. Сильное взаимодействие с ведущими предприятиями машиностроения, энергетики, космической и ИТ-отраслей открывает студентам широкие возможности для практики и стажировок.",
+        "Выпускники вуза работают в ключевых технологических и исследовательских проектах в России и за рубежом, а исторический главный кампус университета расположен в центре Москвы, рядом с набережной Яузы и станцией метро «Бауманская»."
+      ]
+    },
+    "faculties": [
+      {
+        "code": "ИУ",
+        "nameRu": "Информатика и системы управления",
+        "nameTr": "Bilişim ve Kontrol Sistemleri",
+        "desc": {
+          "tr": "Yazılım, bilgisayar mühendisliği, yapay zekâ, siber güvenlik, otomasyon ve kontrol sistemleriyle üniversitenin en yoğun ilgi gören fakültelerinden biridir.",
+          "ru": "Один из самых востребованных факультетов: программирование, ИТ, искусственный интеллект, информационная безопасность и автоматизированные системы управления."
+        }
+      },
+      {
+        "code": "СМ",
+        "nameRu": "Специальное машиностроение",
+        "nameTr": "Özel Makine Mühendisliği",
+        "desc": {
+          "tr": "Roket-uzay sistemleri, otonom araçlar, robotik ve hassas makine tasarımı gibi Bauman'ın tarihsel olarak en güçlü olduğu alanları kapsar.",
+          "ru": "Флагманские направления вуза: ракетно-космическая техника, робототехника, мехатроника и специальные машиностроительные комплексы."
+        }
+      },
+      {
+        "code": "МТ",
+        "nameRu": "Машиностроительные технологии",
+        "nameTr": "Makine Üretim Teknolojileri",
+        "desc": {
+          "tr": "İleri üretim yöntemleri, malzeme bilimi, lazer ve kaynak teknolojileri ile endüstriyel tasarım süreçlerine odaklanır.",
+          "ru": "Современные технологии производства, материаловедение, лазерные и сварочные технологии, а также автоматизация производственных линий."
+        }
+      },
+      {
+        "code": "ИБМ",
+        "nameRu": "Инженерный бизнес и менеджмент",
+        "nameTr": "Mühendislik İşletmesi ve Yönetimi",
+        "desc": {
+          "tr": "Mühendislik bakış açısını ekonomi, işletme, veri analitiği ve teknoloji yönetimiyle birleştirerek sanayi ve teknoloji şirketlerine yönetici yetiştirir.",
+          "ru": "Соединяет инженерную базу с экономикой, менеджментом, аналитикой и управлением технологическими проектами."
+        }
+      },
+      {
+        "code": "Э",
+        "nameRu": "Энергомашиностроение",
+        "nameTr": "Enerji Makine Mühendisliği",
+        "desc": {
+          "tr": "Termodinamik, enerji santralleri, türbinler, motor teknolojileri ve çevre mühendisliği alanlarında güçlü akademik kadrosuyla öne çıkar.",
+          "ru": "Теплофизика, энергоустановки, турбино- и двигателестроение, а также технологии промышленной энергетики и экологии."
+        }
+      }
+    ],
+    "dorms": {
+      "intro": {
+        "tr": "Bauman MSTU'nun yurtları ağırlıklı olarak ana kampüs çevresi (Baumanskaya / Yauza Nehri hattı) ve İzmaylovo öğrenci yerleşkesi olmak üzere iki bölgede toplanır. Yerleştirme fakülte ve döneme göre değişir; öne çıkan yurtlar şu şekildedir:",
+        "ru": "Общежития МГТУ им. Н. Э. Баумана сосредоточены преимущественно в двух районах: рядом с основным кампусом (район метро «Бауманская» / набережная Яузы) и в студенческом городке в Измайлово. Распределение зависит от факультета и курса; основные корпуса:"
+      },
+      "items": {
+        "tr": [
+          {
+            "title": "2. Yurt (Общежитие № 2)",
+            "text": "Gospitalnaya rıhtımı (Госпитальная наб., 4с1А) üzerinde, Baumanskaya ve Elektrozavodskaya metrolarına yakın konumdadır. Blok tipidir ve odalar genellikle 2–3 kişiliktir; ana kampüse yürüme mesafesinde yer alır."
+          },
+          {
+            "title": "5. Yurt (Общежитие № 5) ve İzmaylovo Yerleşkesi",
+            "text": "İzmaylovskiy prospekt (73/2) üzerindeki klasik İzmaylovo öğrenci yerleşkesinde (№ 4, 5, 6, 8) yer alır. Koridor/seksiyon tipindedir; İzmaylovskaya metrosuna yaklaşık 7–9 dakika yürüyüş mesafesindedir ve ana kampüsün bulunduğu Baumanskaya'ya mavi hat üzerinden aktarmasız metroyla ulaşılır."
+          },
+          {
+            "title": "11. Yurt (Общежитие № 11)",
+            "text": "Gospitalniy pereulok (4/6) adresindeki 16 katlı blok tipi yurttur. Her blokta 2 ve 3 kişilik iki oda, antre ve banyo-tuvalet bulunur; mutfak katta ortaktır. Baumanskaya metrosuna yaklaşık 8–10 dakika yürüme mesafesindedir."
+          },
+          {
+            "title": "14. ve 15. Yurtlar — «Spektr» ve «Strela»",
+            "text": "2024 yılında Gospitalnaya rıhtımında açılan modern yurt kompleksidir (7 katlı «Spektr» ve 29 katlı «Strela»). Blok tipi odaların yanı sıra çalışma alanları ve sosyal yaşam alanları barındırır; Yauza Nehri üzerindeki yaya-bisiklet köprüsüyle ana kampüse doğrudan yürüyüş bağlantısı sunar."
+          }
+        ],
+        "ru": [
+          {
+            "title": "Общежитие № 2",
+            "text": "Расположено на Госпитальной набережной (д. 4, стр. 1А), недалеко от станций метро «Бауманская» и «Электрозаводская». Блочного типа (комнаты на 2–3 человек), в пешей доступности от главного кампуса."
+          },
+          {
+            "title": "Общежитие № 5 и городок в Измайлово",
+            "text": "Входит в студенческий городок на Измайловском проспекте (д. 73/2, корпуса № 4, 5, 6, 8). Коридорного/секционного типа; до метро «Измайловская» около 7–9 минут пешком, до «Бауманской» можно добраться по синей ветке без пересадок."
+          },
+          {
+            "title": "Общежитие № 11",
+            "text": "16-этажное здание блочного типа в Госпитальном переулке (д. 4/6). В блоке две комнаты (на 2 и 3 человек), прихожая и санузел; кухня общая на этаж. До метро «Бауманская» около 8–10 минут пешком."
+          },
+          {
+            "title": "Общежития № 14 и № 15 — «Спектр» и «Стрела»",
+            "text": "Современный комплекс, открытый в 2024 году на Госпитальной набережной (7-этажный «Спектр» и 29-этажная «Стрела»). Сочетает блочную планировку с коворкингами и общественными пространствами; связан с главным кампусом велопешеходным мостом через Яузу."
+          }
+        ]
+      }
+    },
+    "prepFaculty": {
+      "tr": "Bauman MSTU'da yabancı öğrenciler için Rusça hazırlık fakültesi (подфак) eğitimi ana kampüs dışında, Mıtişi (Мытищи) ve Kaluga (Калуга) şubelerinde verilmektedir.",
+      "ru": "Довузовская подготовка (подготовительный факультет) для иностранных граждан в МГТУ им. Н. Э. Баумана проводится на базе Мытищинского и Калужского филиалов."
+    },
+    "campuses": [
+      {
+        "name": {
+          "tr": "Öğretim ve Laboratuvar Binası (УЛК)",
+          "ru": "Учебно-лабораторный корпус (УЛК)"
+        },
+        "address": {
+          "tr": "Rubtsovskaya rıhtımı, No: 2/18, Moskova",
+          "ru": "Рубцовская наб., д. 2/18, Москва"
+        },
+        "note": {
+          "tr": "Ana kampüse yakın ek derslik ve laboratuvar binası.",
+          "ru": "Дополнительный учебный и лабораторный корпус рядом с основным кампусом."
+        },
+        "yandexUrl": "https://yandex.ru/maps/?pt=37.691944,55.771389&z=16&l=map"
+      },
+      {
+        "name": {
+          "tr": "Mıtişi Şubesi (Мытищинский филиал)",
+          "ru": "Мытищинский филиал МГТУ им. Н. Э. Баумана"
+        },
+        "address": {
+          "tr": "1-ya İnstitutskaya Cad., No: 1, Mıtişi (Moskova Oblastı)",
+          "ru": "ул. 1-я Институтская, д. 1, г. Мытищи (Московская область)"
+        },
+        "note": {
+          "tr": "Hazırlık eğitimi ve bağlı fakülte birimlerinin yer aldığı şube yerleşkesi.",
+          "ru": "Филиал с программами подготовки иностранных граждан и профильными факультетами."
+        },
+        "yandexUrl": "https://yandex.ru/maps/?pt=37.793148,55.927825&z=16&l=map"
+      },
+      {
+        "name": {
+          "tr": "Kaluga Şubesi (Калужский филиал)",
+          "ru": "Калужский филиал МГТУ им. Н. Э. Баумана"
+        },
+        "address": {
+          "tr": "Universitetskiy Gorodok Cad., No: 1, Kaluga",
+          "ru": "ул. Университетский Городок, зд. 1, г. Калуга"
+        },
+        "note": {
+          "tr": "Yabancı öğrencilere yönelik hazırlık (подфак) ve lisans eğitimi verilen yeni kampüs yerleşkesi.",
+          "ru": "Новый кампус филиала, где также проводится довузовская подготовка иностранных граждан."
+        },
+        "yandexUrl": "https://yandex.ru/maps/?pt=36.275500,54.508500&z=15&l=map"
+      }
+    ],
+    "map": {
+      "lon": 37.68455,
+      "lat": 55.76596,
+      "zoom": 16,
+      "yandexUrl": "https://yandex.ru/maps/?pt=37.684550,55.765960&z=16&l=map"
+    },
+    "repSlug": "abdullah-demil"
+  }
+}

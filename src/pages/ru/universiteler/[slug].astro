@@ -1,0 +1,23 @@
+---
+import UniversityProfileView, { type UniversityProfileData } from '../../../components/UniversityProfileView.astro';
+import universitiesData from '../../../data/universities.json';
+import universityProfiles from '../../../data/university-profiles.json';
+
+export function getStaticPaths() {
+  const profiles = universityProfiles as Record<string, UniversityProfileData>;
+  return Object.values(profiles)
+    .map((profile) => {
+      const university = universitiesData.find((u) => u.slug === profile.slug);
+      if (!university) return null;
+      return {
+        params: { slug: profile.slug },
+        props: { university, profile },
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+}
+
+const { university, profile } = Astro.props;
+---
+
+<UniversityProfileView university={university} profile={profile} lang="ru" />

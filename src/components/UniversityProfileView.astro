@@ -1,0 +1,392 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import teamProfiles from '../data/team-profiles.json';
+import { trCity } from '../i18n/ru-data';
+
+interface UniversityBasic {
+  name: string;
+  shortCode: string;
+  slug: string;
+  city: string;
+  citySlug: string;
+  hasLogo: boolean;
+  logoPath: string | null;
+}
+
+export interface UniversityCampus {
+  name: { tr: string; ru: string };
+  address: { tr: string; ru: string };
+  note?: { tr: string; ru: string } | null;
+  yandexUrl?: string | null;
+}
+
+export interface UniversityProfileData {
+  slug: string;
+  officialUrl?: string | null;
+  todayTitle?: { tr: string; ru: string } | null;
+  founded?: string | null;
+  address?: { tr: string; ru: string } | null;
+  summary: { tr: string; ru: string };
+  history?: { tr: string[]; ru: string[] } | null;
+  todayParagraphs?: { tr: string[]; ru: string[] } | null;
+  prepFaculty?: { tr: string; ru: string } | null;
+  faculties?: {
+    code: string;
+    nameRu: string;
+    nameTr: string;
+    desc: { tr: string; ru: string };
+  }[];
+  dorms?: {
+    intro: { tr: string; ru: string };
+    items: {
+      tr: { title: string; text: string }[];
+      ru: { title: string; text: string }[];
+    };
+  } | null;
+  campuses?: UniversityCampus[] | null;
+  map?: {
+    lon: number;
+    lat: number;
+    zoom?: number;
+    yandexUrl?: string;
+  } | null;
+  repSlug?: string | null;
+}
+
+interface Props {
+  university: UniversityBasic;
+  profile: UniversityProfileData;
+  lang?: 'tr' | 'ru';
+}
+
+const { university, profile, lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
+const prefix = isRu ? '/ru' : '';
+
+const cityLabel = trCity(university.city, lang);
+const officialUrl = profile.officialUrl ?? null;
+const officialHost = officialUrl
+  ? officialUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '')
+  : null;
+const todayTitle = profile.todayTitle?.[lang] ?? (isRu ? `Сегодня — ${university.name}` : `Günümüzde ${university.name}`);
+const summary = profile.summary[lang];
+const history = profile.history?.[lang] ?? [];
+const todayParagraphs = profile.todayParagraphs?.[lang] ?? [];
+const prepFaculty = profile.prepFaculty?.[lang] ?? null;
+const faculties = profile.faculties ?? [];
+const address = profile.address?.[lang] ?? '';
+const dorms = profile.dorms ?? null;
+const campuses = profile.campuses ?? [];
+
+const rep = profile.repSlug
+  ? (teamProfiles as Record<string, any>)[profile.repSlug] ?? null
+  : null;
+
+const mapLang = isRu ? 'ru_RU' : 'tr_TR';
+const mapZoom = profile.map?.zoom ?? 16;
+const mapEmbedUrl = profile.map
+  ? `https://yandex.ru/map-widget/v1/?ll=${profile.map.lon}%2C${profile.map.lat}&z=${mapZoom}&pt=${profile.map.lon},${profile.map.lat},pm2rdm&lang=${mapLang}`
+  : null;
+const mapExternalUrl =
+  profile.map?.yandexUrl ??
+  (profile.map
+    ? `https://yandex.ru/maps/?pt=${profile.map.lon},${profile.map.lat}&z=${mapZoom}&l=map`
+    : null);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${university.name} — RTÖB`}
+  description={summary}
+>
+  <!-- Hero / Identity Header -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label={isRu ? 'Навигация' : 'Gezinti yolu'} class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--color-text-muted)]">
+        <a href={`${prefix}/veriler#universiteler`} class="transition-colors hover:text-[var(--color-navy)]">
+          {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--color-navy)]">{university.shortCode}</span>
+      </nav>
+
+      <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+        <div class="flex h-28 w-28 shrink-0 items-center justify-center rounded-[var(--radius-card-sm)] border border-[var(--color-border)] bg-white p-4 sm:h-32 sm:w-32">
+          {university.logoPath ? (
+            <img
+              src={university.logoPath}
+              alt={`${university.name} logosu`}
+              class="rtob-logo-mark max-h-full max-w-full object-contain"
+            />
+          ) : (
+            <span class="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--color-navy)]">
+              {university.shortCode}
+            </span>
+          )}
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <h1 class="text-2xl leading-tight sm:text-4xl">
+            {university.name}
+          </h1>
+          <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-[var(--color-text-muted)]">
+            <span>{cityLabel}</span>
+            {officialUrl && officialHost && (
+              <>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 font-[family-name:var(--font-display)] font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-4 transition-colors hover:text-[var(--color-crimson)] hover:decoration-[var(--color-crimson)]"
+                >
+                  <span>{officialHost}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </>
+            )}
+          </div>
+          <p class="mt-3 max-w-3xl text-base leading-relaxed text-[var(--color-text-muted)]">
+            {summary}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Plain Typography & Unordered Lists -->
+  <div class="rtob-container space-y-10 py-10 sm:space-y-12 sm:py-14">
+    <!-- Today / Characteristics (Optional) -->
+    {todayParagraphs.length > 0 && (
+      <section aria-labelledby="heading-today" class="max-w-4xl">
+        <h2 id="heading-today" class="text-2xl sm:text-3xl">
+          {todayTitle}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-[var(--color-text)]">
+          {todayParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Short History (Optional) -->
+    {history.length > 0 && (
+      <section aria-labelledby="heading-history" class="max-w-4xl border-t border-[var(--color-border)] pt-10">
+        <h2 id="heading-history" class="text-2xl sm:text-3xl">
+          {isRu ? 'Краткая история' : 'Kısa Tarihçe'}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-[var(--color-text)]">
+          {history.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Preparatory Faculty / Podfak (Optional) -->
+    {prepFaculty && (
+      <section aria-labelledby="heading-prep" class="max-w-4xl border-t border-[var(--color-border)] pt-10">
+        <h2 id="heading-prep" class="text-2xl sm:text-3xl">
+          {isRu ? 'Подготовительный факультет (подфак)' : 'Hazırlık Fakültesi (Подфак)'}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)]">
+          {prepFaculty}
+        </p>
+      </section>
+    )}
+
+    <!-- Popular Faculties (Optional) -->
+    {faculties.length > 0 && (
+      <section aria-labelledby="heading-faculties" class="max-w-4xl border-t border-[var(--color-border)] pt-10">
+        <h2 id="heading-faculties" class="text-2xl sm:text-3xl">
+          {isRu
+            ? 'Популярные среди турецких студентов факультеты'
+            : 'Türk Öğrenciler Arasında Popüler Olan Fakülteler'}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+
+        <ul class="mt-5 list-disc space-y-3.5 pl-5 text-base leading-relaxed text-[var(--color-text)] marker:text-[var(--color-crimson)]">
+          {faculties.map((fac) => (
+            <li>
+              <strong class="font-semibold text-[var(--color-navy)]">
+                {fac.code} — {isRu ? fac.nameRu : fac.nameTr}
+              </strong>{' '}
+              <span class="text-sm text-[var(--color-text-muted)]">
+                ({isRu ? fac.nameTr : fac.nameRu})
+              </span>
+              {': '}
+              {fac.desc[lang]}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Dormitories -->
+    {dorms && (
+      <section aria-labelledby="heading-dorms" class="max-w-4xl border-t border-[var(--color-border)] pt-10">
+        <h2 id="heading-dorms" class="text-2xl sm:text-3xl">
+          {isRu ? 'Об общежитиях' : 'Yurtlar Hakkında'}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-text)]">
+          {dorms.intro[lang]}
+        </p>
+
+        <ul class="mt-4 list-disc space-y-3 pl-5 text-base leading-relaxed text-[var(--color-text)] marker:text-[var(--color-crimson)]">
+          {dorms.items[lang].map((dorm) => (
+            <li>
+              <strong class="font-semibold text-[var(--color-navy)]">{dorm.title}:</strong>{' '}
+              {dorm.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Location & Yandex Map Embed (Zero API Key) -->
+    {mapEmbedUrl && (
+      <section
+        aria-labelledby="heading-map"
+        class="overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white"
+      >
+        <div class="flex flex-col gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="heading-map" class="text-xl sm:text-2xl">
+              {isRu ? 'Расположение кампуса' : 'Kampüs Konumu'}
+            </h2>
+            <p class="mt-1 text-sm text-[var(--color-text-muted)]">{address}</p>
+          </div>
+          {mapExternalUrl && (
+            <a
+              href={mapExternalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-button)] bg-[var(--color-navy)] px-4 py-2.5 font-[family-name:var(--font-display)] text-xs font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)]"
+            >
+              <span>{isRu ? 'Открыть в Яндекс Картах' : "Yandex Haritalar'da Aç"}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+
+        <div class="relative h-[340px] w-full bg-[var(--color-surface)] sm:h-[400px]">
+          <iframe
+            src={mapEmbedUrl}
+            title={isRu ? `Карта: ${university.name}` : `Harita: ${university.name}`}
+            loading="lazy"
+            class="h-full w-full border-0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    )}
+
+    <!-- Additional Campuses & Preparatory Buildings (Optional) -->
+    {campuses.length > 0 && (
+      <section aria-labelledby="heading-campuses" class="max-w-4xl border-t border-[var(--color-border)] pt-10">
+        <h2 id="heading-campuses" class="text-2xl sm:text-3xl">
+          {isRu ? 'Другие корпуса и филиалы' : 'Diğer Binalar, Şubeler ve Hazırlık Yerleşkeleri'}
+        </h2>
+        <div class="mt-2 h-0.5 w-16 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+
+        <ul class="mt-5 list-disc space-y-3.5 pl-5 text-base leading-relaxed text-[var(--color-text)] marker:text-[var(--color-crimson)]">
+          {campuses.map((campus) => (
+            <li>
+              <strong class="font-semibold text-[var(--color-navy)]">{campus.name[lang]}:</strong>{' '}
+              {campus.address[lang]}
+              {campus.note?.[lang] && (
+                <span class="text-[var(--color-text-muted)]"> — {campus.note[lang]}</span>
+              )}
+              {campus.yandexUrl && (
+                <>
+                  {' '}
+                  <a
+                    href={campus.yandexUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-0.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-crimson)] underline decoration-[var(--color-crimson)]/30 underline-offset-4 hover:text-[var(--color-navy)] hover:decoration-[var(--color-navy)]"
+                  >
+                    <span>{isRu ? 'Карта' : 'Haritada Aç'}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- University Representative Link Card -->
+    {rep && (
+      <section
+        aria-labelledby="heading-rep"
+        class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8"
+      >
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-4">
+            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E2E7F0]">
+              {rep.photo ? (
+                <img
+                  src={rep.photo}
+                  alt={rep.name}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <svg
+                  class="h-9 w-9 text-[#8A96A8]"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+                </svg>
+              )}
+            </div>
+            <div>
+              <p class="font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-crimson)]">
+                {isRu ? 'Представитель университета' : 'Üniversite Temsilcisi'}
+              </p>
+              <h2 id="heading-rep" class="mt-0.5 text-xl text-[var(--color-navy)]">
+                {rep.name}
+              </h2>
+            </div>
+          </div>
+
+          <a
+            href={`${prefix}/yonetim/${rep.slug}`}
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-crimson)] px-5 py-3 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[#a60d26]"
+          >
+            <span>{isRu ? 'Открыть профиль' : 'Profili Gör'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    )}
+
+    <!-- Navigation Links -->
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+      <a
+        href={`${prefix}/yonetim`}
+        class="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:text-[var(--color-crimson)]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{isRu ? 'Руководство' : 'Yönetim Ekibi'}</span>
+      </a>
+      <a
+        href={`${prefix}/veriler#universiteler`}
+        class="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:text-[var(--color-crimson)]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{isRu ? 'Наши университеты' : 'Üniversitelerimiz'}</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,292 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import universityProfiles from '../data/university-profiles.json';
+
+export interface TeamContacts {
+  linkedin?: string | null;
+  instagram?: string | null;
+  github?: string | null;
+  whatsapp?: string | null;
+  email?: string | null;
+}
+
+export interface TeamProfileData {
+  slug: string;
+  name: string;
+  roles: { tr: string[]; ru: string[] };
+  city?: { tr: string; ru: string } | null;
+  university?: string | null;
+  universitySlug?: string | null;
+  photo?: string | null;
+  bio: { tr: string[]; ru: string[] };
+  contacts?: TeamContacts | null;
+}
+
+interface Props {
+  profile: TeamProfileData;
+  lang?: 'tr' | 'ru';
+}
+
+const { profile, lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
+const prefix = isRu ? '/ru' : '';
+
+const roles = profile.roles[lang];
+const bio = profile.bio[lang];
+const city = profile.city?.[lang] ?? null;
+
+const hasUniProfile =
+  Boolean(profile.universitySlug) &&
+  Boolean((universityProfiles as Record<string, unknown>)[profile.universitySlug!]);
+
+const rawContacts = profile.contacts ?? {};
+
+const normalizeWhatsapp = (value: string) => {
+  if (value.startsWith('http://') || value.startsWith('https://')) return value;
+  const digits = value.replace(/\D/g, '');
+  return `https://wa.me/${digits}`;
+};
+
+const normalizeInstagram = (value: string) => {
+  if (value.startsWith('http://') || value.startsWith('https://')) return value;
+  return `https://www.instagram.com/${value.replace(/^@/, '')}/`;
+};
+
+const normalizeEmail = (value: string) =>
+  value.startsWith('mailto:') ? value : `mailto:${value}`;
+
+const contactLinks = [
+  rawContacts.linkedin
+    ? {
+        key: 'linkedin',
+        label: 'LinkedIn',
+        href: rawContacts.linkedin,
+        external: true,
+        accent: 'navy',
+      }
+    : null,
+  rawContacts.instagram
+    ? {
+        key: 'instagram',
+        label: 'Instagram',
+        href: normalizeInstagram(rawContacts.instagram),
+        external: true,
+        accent: 'crimson',
+      }
+    : null,
+  rawContacts.whatsapp
+    ? {
+        key: 'whatsapp',
+        label: 'WhatsApp',
+        href: normalizeWhatsapp(rawContacts.whatsapp),
+        external: true,
+        accent: 'navy',
+      }
+    : null,
+  rawContacts.github
+    ? {
+        key: 'github',
+        label: 'GitHub',
+        href: rawContacts.github,
+        external: true,
+        accent: 'navy',
+      }
+    : null,
+  rawContacts.email
+    ? {
+        key: 'email',
+        label: isRu ? 'Эл. почта' : 'E-posta',
+        href: normalizeEmail(rawContacts.email),
+        external: false,
+        accent: 'crimson',
+      }
+    : null,
+].filter(Boolean) as {
+  key: 'linkedin' | 'instagram' | 'whatsapp' | 'github' | 'email';
+  label: string;
+  href: string;
+  external: boolean;
+  accent: 'navy' | 'crimson';
+}[];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${profile.name} — RTÖB`}
+  description={bio[0] ?? `${profile.name} — RTÖB`}
+>
+  <!-- Hero: Photo & Name Side by Side -->
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
+    <div class="rtob-container">
+      <nav aria-label={isRu ? 'Навигация' : 'Gezinti yolu'} class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--color-text-muted)]">
+        <a href={`${prefix}/yonetim`} class="transition-colors hover:text-[var(--color-navy)]">
+          {isRu ? 'Руководство' : 'Yönetim'}
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[var(--color-navy)]">{profile.name}</span>
+      </nav>
+
+      <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:gap-8 sm:text-left">
+        <div class="flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-[#E2E7F0] shadow-sm sm:h-44 sm:w-44">
+          {profile.photo ? (
+            <img
+              src={profile.photo}
+              alt={profile.name}
+              width="176"
+              height="176"
+              class="h-full w-full object-cover"
+            />
+          ) : (
+            <svg
+              class="h-24 w-24 text-[#8A96A8]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+            </svg>
+          )}
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <h1 class="text-3xl sm:text-4xl">{profile.name}</h1>
+
+          <div class="mt-3 flex flex-col items-center gap-2 sm:items-start">
+            {roles.map((role, idx) => (
+              <span class:list={['rtob-pill', idx === 0 ? 'rtob-pill-navy' : 'rtob-pill-crimson']}>
+                {role}
+              </span>
+            ))}
+          </div>
+
+          {(city || profile.university) && (
+            <p class="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-[var(--color-text-muted)] sm:justify-start">
+              {profile.university && <span class="font-medium text-[var(--color-text)]">{profile.university}</span>}
+              {profile.university && city && <span aria-hidden="true">·</span>}
+              {city && <span>{city}</span>}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <div class="rtob-container space-y-8 py-10 sm:space-y-10 sm:py-14">
+    <!-- Bio -->
+    <section
+      aria-labelledby="heading-bio"
+      class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-8"
+    >
+      <h2 id="heading-bio" class="text-xl sm:text-2xl">
+        {isRu ? 'О себе' : 'Hakkında'}
+      </h2>
+      <div class="mt-2 h-0.5 w-14 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+      <div class="mt-4 space-y-4 text-base leading-relaxed text-[var(--color-text)]">
+        {bio.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </section>
+
+    <!-- Optional Contact Links -->
+    {contactLinks.length > 0 && (
+      <section
+        aria-labelledby="heading-contacts"
+        class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8"
+      >
+        <h2 id="heading-contacts" class="text-xl sm:text-2xl">
+          {isRu ? 'Контакты и ссылки' : 'İletişim & Bağlantılar'}
+        </h2>
+        <div class="mt-2 h-0.5 w-14 bg-[var(--color-crimson)]" aria-hidden="true"></div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          {contactLinks.map((item) => (
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              class:list={[
+                'inline-flex items-center gap-2 rounded-[var(--radius-button)] border px-5 py-3 font-[family-name:var(--font-display)] text-sm font-bold transition-colors',
+                item.accent === 'crimson'
+                  ? 'border-[var(--color-crimson)] bg-white text-[var(--color-crimson)] hover:bg-[var(--color-crimson)] hover:text-white'
+                  : 'border-[var(--color-navy)] bg-white text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white',
+              ]}
+            >
+              {item.key === 'linkedin' && (
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                </svg>
+              )}
+              {item.key === 'instagram' && (
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              )}
+              {item.key === 'whatsapp' && (
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              )}
+              {item.key === 'github' && (
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+              )}
+              {item.key === 'email' && (
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              )}
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Linked University Card -->
+    {hasUniProfile && profile.university && (
+      <section class="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
+              {isRu ? 'Представляемый университет' : 'Temsil Ettiği Üniversite'}
+            </p>
+            <p class="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-navy)]">
+              {profile.university}
+            </p>
+          </div>
+          <a
+            href={`${prefix}/universiteler/${profile.universitySlug}`}
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-[var(--radius-button)] bg-[var(--color-navy)] px-5 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold text-white transition-colors hover:bg-[var(--color-navy-deep)]"
+          >
+            <span>{isRu ? 'О вузе' : 'Üniversiteyi İncele'}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    )}
+
+    <!-- Navigation Links -->
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+      <a
+        href={`${prefix}/yonetim`}
+        class="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:text-[var(--color-crimson)]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{isRu ? 'Руководство' : 'Yönetim Ekibi'}</span>
+      </a>
+      <a
+        href={`${prefix}/veriler#universiteler`}
+        class="inline-flex items-center gap-2 font-[family-name:var(--font-display)] text-sm font-bold text-[var(--color-navy)] transition-colors hover:text-[var(--color-crimson)]"
+      >
+        <span aria-hidden="true">←</span>
+        <span>{isRu ? 'Наши университеты' : 'Üniversitelerimiz'}</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

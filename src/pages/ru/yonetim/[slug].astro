@@ -1,0 +1,16 @@
+---
+import TeamProfileView, { type TeamProfileData } from '../../../components/TeamProfileView.astro';
+import teamProfiles from '../../../data/team-profiles.json';
+
+export function getStaticPaths() {
+  const profiles = teamProfiles as Record<string, TeamProfileData>;
+  return Object.values(profiles).map((profile) => ({
+    params: { slug: profile.slug },
+    props: { profile },
+  }));
+}
+
+const { profile } = Astro.props;
+---
+
+<TeamProfileView profile={profile} lang="ru" />

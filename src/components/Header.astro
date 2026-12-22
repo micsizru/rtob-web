@@ -45,25 +45,75 @@ const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
 const isGuidesActive = isActive(`${prefix}/rehberler`);
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-sm">
-  <div class="rtob-container flex h-20 items-center justify-between gap-6">
-    <!-- Clean Logo Mark: clear space around mark, zero shadow/glow/border, NO text beside or underneath -->
+<!-- Desktop static logo: scrolls away naturally with the page instead of sticking over content -->
+<div
+  id="rtob-desktop-logo-layer"
+  class="pointer-events-none absolute inset-x-0 top-0 z-50 hidden lg:block"
+>
+  <div class="rtob-container flex h-20 items-center">
     <a
+      id="rtob-desktop-logo"
       href={homeHref}
       aria-label={`${dict.brand.name} — ${dict.nav.home}`}
-      class="inline-flex shrink-0 items-center justify-center p-2 transition-opacity hover:opacity-85 lg:relative lg:z-10 lg:translate-y-7 lg:rounded-full lg:bg-white lg:p-1.5 lg:shadow-sm"
+      class="pointer-events-auto inline-flex shrink-0 translate-y-7 items-center justify-center rounded-full bg-white p-1.5 shadow-sm transition-opacity hover:opacity-85"
     >
       <img
         src="/rtob-logo-seffaf.png"
         alt={dict.brand.shortName}
         width="120"
         height="120"
-        class="rtob-logo-mark h-[64px] w-[64px] lg:h-[120px] lg:w-[120px]"
+        class="rtob-logo-mark h-[120px] w-[120px]"
+      />
+    </a>
+  </div>
+</div>
+
+<header
+  id="rtob-header"
+  data-centered="false"
+  class="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/95 backdrop-blur-sm"
+>
+  <div class="rtob-container flex h-20 items-center justify-between gap-6 lg:gap-0">
+    <!-- Mobile Logo (< lg): stays inside sticky header unchanged -->
+    <a
+      href={homeHref}
+      aria-label={`${dict.brand.name} — ${dict.nav.home}`}
+      class="inline-flex shrink-0 items-center justify-center p-2 transition-opacity hover:opacity-85 lg:hidden"
+    >
+      <img
+        src="/rtob-logo-seffaf.png"
+        alt={dict.brand.shortName}
+        width="64"
+        height="64"
+        class="rtob-logo-mark h-[64px] w-[64px]"
+      />
+    </a>
+
+    <!-- Left Spacer (desktop): keeps menu pushed right beside the logo at scrollY = 0 -->
+    <div class="rtob-nav-spacer rtob-nav-spacer-left hidden lg:block" aria-hidden="true"></div>
+
+    <!-- Desktop Navigation + Right Controls Group -->
+    <div class="flex shrink-0 items-center gap-2.5 lg:gap-6">
+    <!-- Compact Sticky Logo (desktop): smoothly reveals once the large static logo scrolls away -->
+    <a
+      id="rtob-compact-logo"
+      href={homeHref}
+      aria-label={`${dict.brand.name} — ${dict.nav.home}`}
+      aria-hidden="true"
+      tabindex="-1"
+      class="rtob-compact-logo hidden shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-85 lg:inline-flex"
+    >
+      <img
+        src="/rtob-logo-seffaf.png"
+        alt=""
+        width="48"
+        height="48"
+        class="rtob-logo-mark h-[48px] w-[48px] shrink-0"
       />
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-1 lg:ml-auto lg:flex xl:gap-2">
+    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-1 lg:flex xl:gap-2">
       <a
         href={homeHref}
         aria-current={isActive(homeHref, true) ? 'page' : undefined}
@@ -247,6 +297,10 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         </svg>
       </button>
     </div>
+    </div>
+
+    <!-- Right Spacer (desktop): expands from 0 to 1 once logo scrolls out of view, centering the menu -->
+    <div class="rtob-nav-spacer rtob-nav-spacer-right hidden lg:block" aria-hidden="true"></div>
   </div>
 
   <!-- Mobile Responsive Drawer -->
@@ -413,5 +467,86 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
 
     setupDropdown('rtob-nav-dropdown', 'rtob-dropdown-trigger', 'rtob-dropdown-menu');
     setupDropdown('lang-nav-dropdown', 'lang-dropdown-trigger', 'lang-dropdown-menu');
+
+    // Center desktop menu and reveal compact sticky logo as the large static logo scrolls away
+    const header = document.getElementById('rtob-header');
+    const desktopLogo = document.getElementById('rtob-desktop-logo');
+    const compactLogo = document.getElementById('rtob-compact-logo');
+    if (header && desktopLogo) {
+      let lastCentered = null;
+      const updateHeaderCenter = () => {
+        if (window.innerWidth < 1024) {
+          if (lastCentered !== false) {
+            header.setAttribute('data-centered', 'false');
+            if (compactLogo) {
+              compactLogo.setAttribute('aria-hidden', 'true');
+              compactLogo.tabIndex = -1;
+            }
+            lastCentered = false;
+          }
+          return;
+        }
+        // 20px threshold ensures a continuous handoff so the bar never feels logo-less
+        const shouldCenter = desktopLogo.getBoundingClientRect().bottom <= 20;
+        if (shouldCenter !== lastCentered) {
+          header.setAttribute('data-centered', String(shouldCenter));
+          if (compactLogo) {
+            compactLogo.setAttribute('aria-hidden', String(!shouldCenter));
+            compactLogo.tabIndex = shouldCenter ? 0 : -1;
+          }
+          lastCentered = shouldCenter;
+        }
+      };
+
+      window.addEventListener('scroll', updateHeaderCenter, { passive: true });
+      window.addEventListener('resize', updateHeaderCenter, { passive: true });
+      updateHeaderCenter();
+    }
   })();
 </script>
+
+<style>
+  @media (min-width: 1024px) {
+    .rtob-nav-spacer-left {
+      flex-grow: 1;
+    }
+
+    .rtob-nav-spacer-right {
+      flex-grow: 0;
+      transition: flex-grow 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #rtob-header[data-centered='true'] .rtob-nav-spacer-right {
+      flex-grow: 1;
+    }
+
+    .rtob-compact-logo {
+      max-width: 0;
+      margin-right: -1.5rem; /* cancels parent lg:gap-6 while collapsed */
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: scale(0.84) translateX(-6px);
+      transition:
+        max-width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin-right 350ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 260ms ease-out,
+        transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #rtob-header[data-centered='true'] .rtob-compact-logo {
+      max-width: 56px;
+      margin-right: 0;
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rtob-nav-spacer-right,
+    .rtob-compact-logo {
+      transition: none;
+    }
+  }
+</style>

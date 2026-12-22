@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideMetaDates from '../../components/GuideMetaDates.astro';
 
 const tocItems = [
   { id: 'telex-kodu', label: '1. Telex kodunu bul ve vize tarihlerini öğren' },
@@ -35,6 +36,7 @@ const tocItems = [
         <h1 class="text-[var(--color-navy)]">
           Rusya öğrenci vizesi Türkiye’den nasıl alınır?
         </h1>
+        <GuideMetaDates slug="vize" lang="tr" />
         <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
         <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
           Rusya hükümet bursuyla eğitim alacaksan önce Telex kodunu bul, ardından konsolosluktan

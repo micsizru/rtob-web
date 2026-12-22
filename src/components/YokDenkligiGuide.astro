@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideMetaDates from './GuideMetaDates.astro';
 
 interface Props {
   lang?: 'tr' | 'ru';
@@ -75,6 +76,7 @@ const officialSources = [
         <h1 class="text-[var(--color-navy)]">
           YÖK Denklik Rehberi
         </h1>
+        <GuideMetaDates slug="yok-denkligi" lang="tr" />
         <div class="mt-4 h-1 w-20 rounded-full bg-[var(--color-crimson)]"></div>
         <p class="mt-5 text-base leading-relaxed text-[var(--color-text)] sm:text-lg">
           Yurt dışı yükseköğretim diplomaları için tanıma ve denklik şartlarını, ilk 400 ve ilk 1000
