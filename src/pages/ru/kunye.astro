@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ru from '../../i18n/ru.json';
+
+const contactEmail = ru.brand.contactEmail;
+---
+
+<BaseLayout
+  lang="ru"
+  title="Выходные данные, отказ от ответственности и удаление контента — RTÖB"
+  description="Статус сайта Союза Турецких Студентов в России (RTÖB), контакты, отказ от ответственности, правила внешних ссылок и порядок удаления контента."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-12">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Выходные данные, отказ от ответственности и удаление контента</h1>
+        <div class="mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+        <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+          Общие сведения о характере сайта, контактной информации, границах ответственности и
+          порядке подачи запросов на исправление или удаление публикаций.
+        </p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)]">
+          Последнее обновление: 22 декабря 2026 г.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <article class="mx-auto max-w-4xl rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-10 space-y-8 text-sm leading-relaxed text-[var(--color-text)] sm:text-[15px]">
+      <section class="space-y-2.5">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">1. Статус сообщества</h2>
+        <p>
+          Союз Турецких Студентов в России (RTÖB) — основанная в 2019 году добровольная
+          некоммерческая студенческая сеть взаимопомощи. Сообщество не является официальным
+          юридическим лицом, общественным объединением или фондом в рамках 7-ФЗ.
+        </p>
+        <p>
+          Сайт не ведёт коммерческую деятельность, не размещает рекламу и не осуществляет продажи.
+          Новости, анонсы и публикации о мероприятиях относятся исключительно к деятельности RTÖB;
+          сайт не является средством массовой информации или профессиональным новостным порталом.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">2. Контакты и выходные данные</h2>
+        <p>
+          <strong>Платформа:</strong> Союз Турецких Студентов в России (RTÖB)<br />
+          <strong>Связь и исправления:</strong>{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+          <br />
+          <strong>Каналы сообщества:</strong>{' '}
+          <a
+            href="https://www.instagram.com/rusya_ogrenciler/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            Instagram (@rusya_ogrenciler)
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://www.linkedin.com/company/rusya-turk-ogrenci-birligi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            LinkedIn
+          </a>
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">3. Отказ от ответственности</h2>
+        <p>
+          Все гиды, информационные материалы, объявления, статистические данные и публикации,
+          размещённые на сайте, подготовлены на основе студенческого опыта и открытых источников
+          исключительно в общих информационных целях и целях взаимопомощи. Материалы не являются
+          официальным предписанием государственных органов, юридическим заключением или
+          административной консультацией. Поскольку правила, сроки и требования могут меняться,
+          перед совершением любых действий следует уточнять актуальную информацию в официальных
+          источниках соответствующих ведомств и организаций.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">4. Внешние ссылки</h2>
+        <p>
+          Ссылки на государственные органы, дипломатические представительства, образовательные
+          учреждения и иные внешние ресурсы размещаются исключительно для удобства пользователей и
+          быстрого доступа к официальным источникам. RTÖB не является официальным представителем
+          указанных учреждений и не несёт ответственности за содержание и изменения на внешних
+          сайтах.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">5. Авторские права и фотографии</h2>
+        <p>
+          Большинство фотографий на сайте сделано командой RTÖB; материалы третьих лиц и
+          организаций публикуются с разрешения правообладателей. При публикации соблюдаются нормы
+          об охране изображения и личных прав (ст. 86 Закона Турции № 5846 и ст. 152.1 ГК РФ).
+          Крупные планы несовершеннолетних без согласия родителей или законных представителей не
+          публикуются.
+        </p>
+      </section>
+
+      <section
+        id="icerik-kaldirma"
+        class="scroll-mt-24 space-y-2.5 border-t border-[var(--color-border)] pt-6"
+      >
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">6. Порядок удаления и исправления материалов</h2>
+        <p>
+          Если вы хотите запросить исправление или удаление вашего имени, фотографии, защищённого
+          авторским правом изображения или неточной информации, направьте письмо на{' '}
+          <a
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent('RTÖB — Запрос на удаление / исправление')}`}
+            class="font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+          , указав ссылку на страницу, описание материала, причину запроса и контакт для обратной
+          связи. Обоснованные запросы рассматриваются и выполняются в кратчайшие сроки.
+        </p>
+      </section>
+
+      <nav
+        aria-label="Связанные правовые страницы"
+        class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)]"
+      >
+        <a href="/ru/kvkk" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          Уведомление KVKK
+        </a>
+        <a href="/ru/gizlilik" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          Конфиденциальность и cookie
+        </a>
+      </nav>
+    </article>
+  </section>
+</BaseLayout>

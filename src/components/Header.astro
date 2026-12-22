@@ -24,15 +24,26 @@ const rtobDropdownLinks = [
   { href: `${prefix}/iletisim`, label: dict.nav.join },
 ];
 
+const rtobLegalLinks = [
+  { href: `${prefix}/kunye`, label: dict.nav.imprint },
+  { href: `${prefix}/kvkk`, label: dict.nav.kvkk },
+  { href: `${prefix}/gizlilik`, label: dict.nav.privacy },
+];
+
 const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : '/';
-const trSwitchHref = normalizedPath.startsWith('/ru')
-  ? normalizedPath.replace(/^\/ru/, '') || '/'
-  : normalizedPath;
-const ruSwitchHref = normalizedPath.startsWith('/ru')
-  ? normalizedPath
-  : normalizedPath === '/'
-    ? '/ru'
-    : `/ru${normalizedPath}`;
+const isNotFoundPage = normalizedPath === '/404' || normalizedPath === '/404.html';
+const trSwitchHref = isNotFoundPage
+  ? '/'
+  : normalizedPath.startsWith('/ru')
+    ? normalizedPath.replace(/^\/ru/, '') || '/'
+    : normalizedPath;
+const ruSwitchHref = isNotFoundPage
+  ? '/ru'
+  : normalizedPath.startsWith('/ru')
+    ? normalizedPath
+    : normalizedPath === '/'
+      ? '/ru'
+      : `/ru${normalizedPath}`;
 
 const isActive = (href: string, exact = false) => {
   if (href === '/' || href === '/ru' || exact) {
@@ -41,7 +52,7 @@ const isActive = (href: string, exact = false) => {
   return currentPath.startsWith(href);
 };
 
-const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
+const isRtobActive = [...rtobDropdownLinks, ...rtobLegalLinks].some((link) => isActive(link.href));
 const isGuidesActive = isActive(`${prefix}/rehberler`);
 ---
 
@@ -160,24 +171,43 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         <div
           id="rtob-dropdown-menu"
           role="menu"
-          class="invisible absolute left-0 top-full z-50 w-56 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+          class="invisible absolute left-0 top-full z-50 w-64 pt-2 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
         >
-          <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg divide-y divide-[var(--color-border)]">
-            {rtobDropdownLinks.map((link) => (
-              <a
-                href={link.href}
-                role="menuitem"
-                aria-current={isActive(link.href) ? 'page' : undefined}
-                class:list={[
-                  'block px-4 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
-                  isActive(link.href)
-                    ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-crimson)] hover:text-white'
-                    : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
-                ]}
-              >
-                {link.label}
-              </a>
-            ))}
+          <div class="overflow-hidden rounded-[var(--radius-button)] border border-[var(--color-border)] bg-white shadow-lg">
+            <div class="divide-y divide-[var(--color-border)]">
+              {rtobDropdownLinks.map((link) => (
+                <a
+                  href={link.href}
+                  role="menuitem"
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  class:list={[
+                    'block px-4 py-3 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+                    isActive(link.href)
+                      ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-crimson)] hover:text-white'
+                      : 'text-[var(--color-text)] hover:bg-[var(--color-crimson)] hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <div class="divide-y divide-[var(--color-border)] border-t-2 border-[var(--color-border)] bg-[var(--color-surface)]/60">
+              {rtobLegalLinks.map((link) => (
+                <a
+                  href={link.href}
+                  role="menuitem"
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  class:list={[
+                    'block px-4 py-2.5 font-[family-name:var(--font-body)] text-[12.5px] font-medium transition-colors',
+                    isActive(link.href)
+                      ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white'
+                      : 'text-[var(--color-text-muted)] hover:bg-[var(--color-navy)] hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -354,6 +384,22 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
               {link.label}
             </a>
           ))}
+          <div class="mt-1.5 space-y-0.5 border-t border-[var(--color-border)] pt-1.5">
+            {rtobLegalLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={isActive(link.href) ? 'page' : undefined}
+                class:list={[
+                  'block rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-body)] text-[13px] font-medium transition-colors',
+                  isActive(link.href)
+                    ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                    : 'text-[var(--color-text-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+                ]}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
       </details>
 

@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tr from '../i18n/tr.json';
+
+const contactEmail = tr.brand.contactEmail;
+---
+
+<BaseLayout
+  title="Künye, Sorumluluk Reddi & İçerik Kaldırma — RTÖB"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) web sitesi künyesi, sorumluluk reddi, dış bağlantı ilkeleri ve uyar-kaldır başvuru prosedürü."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-12">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Künye, Sorumluluk Reddi &amp; İçerik Kaldırma</h1>
+        <div class="mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+        <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+          Web sitemizin yayın niteliği, iletişim bilgileri, sorumluluk sınırları ve düzeltme /
+          kaldırma başvurusu esasları aşağıda yer almaktadır.
+        </p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)]">
+          Son güncelleme: 22 Aralık 2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <article class="mx-auto max-w-4xl rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-10 space-y-8 text-sm leading-relaxed text-[var(--color-text)] sm:text-[15px]">
+      <section class="space-y-2.5">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">1. Topluluk Statüsü ve Yayın Niteliği</h2>
+        <p>
+          Rusya Türk Öğrenci Birliği (RTÖB), 2019 yılında kurulmuş, gönüllülük esasına dayalı ve
+          kâr amacı gütmeyen bir öğrenci dayanışma ağıdır. Rusya Federasyonu mevzuatı (7-FZ)
+          kapsamında tüzel kişiliğe sahip resmî bir dernek veya vakıf değildir.
+        </p>
+        <p>
+          Bu web sitesi ticari bir faaliyet yürütmez; reklam, sponsorluk veya satış içermez. 5651
+          sayılı Kanun kapsamında içerik sağlayıcı olarak faaliyet gösterir. Sitede yer alan haber,
+          duyuru ve etkinlik paylaşımları yalnızca RTÖB topluluğuyla ilgilidir; 5187 sayılı Basın
+          Kanunu kapsamında genel gündem haber sitesi faaliyeti yürütülmemektedir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">2. Künye ve İletişim Bilgileri</h2>
+        <p>
+          <strong>Platform:</strong> Rusya Türk Öğrenci Birliği (RTÖB)<br />
+          <strong>Yayın ve Düzeltme İletişimi:</strong>{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+          <br />
+          <strong>Topluluk Kanalları:</strong>{' '}
+          <a
+            href="https://www.instagram.com/rusya_ogrenciler/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            Instagram (@rusya_ogrenciler)
+          </a>{' '}
+          ·{' '}
+          <a
+            href="https://www.linkedin.com/company/rusya-turk-ogrenci-birligi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            LinkedIn
+          </a>
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">3. Sorumluluk Reddi</h2>
+        <p>
+          Bu sitede yayımlanan tüm rehberler, bilgi içerikleri, duyurular, istatistikler ve
+          topluluk paylaşımları; öğrenci deneyimleri ve açık kaynaklardan derlenerek yalnızca genel
+          bilgilendirme ve dayanışma amacıyla sunulmaktadır. Hiçbir içerik resmî kurum talimatı,
+          hukuki görüş veya idari/mali danışmanlık niteliği taşımaz. Mevzuat, ücret, tarih ve
+          uygulama koşulları zaman içinde değişebileceğinden, herhangi bir işlem öncesinde güncel
+          bilgilerin doğrudan ilgili resmî kurum veya kuruluşların kendi kaynaklarından teyit
+          edilmesi gerekir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">4. Dış Bağlantılar</h2>
+        <p>
+          Sitemizde resmî kurumlara, diplomatik temsilciliklere, eğitim kurumlarına ve diğer üçüncü
+          taraf kaynaklara verilen bağlantılar yalnızca kullanıcıların ilgili bilgiye kolayca
+          ulaşabilmesi amacıyla paylaşılır (5651 sayılı Kanun m. 4/2). RTÖB bu kurum ve
+          platformların resmî temsilcisi değildir; dış bağlantıların içeriğinden, doğruluğundan veya
+          değişikliklerinden sorumlu tutulamaz.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">5. Telif Hakkı ve Fotoğraf İlkeleri</h2>
+        <p>
+          Sitede yayımlanan görseller esas olarak RTÖB ekibi tarafından oluşturulmakta; üçüncü
+          kişilere veya kurumlara ait görseller ilgili hak sahibinin izniyle paylaşılmaktadır.
+          Görsel paylaşımlarında 5846 sayılı Fikir ve Sanat Eserleri Kanunu (özellikle m. 86) ve
+          Rusya Medeni Kanunu m. 152.1 ilkeleri gözetilir; reşit olmayan kişilere ait yakın plan
+          görüntüler veli izni olmaksızın yayımlanmaz.
+        </p>
+      </section>
+
+      <section
+        id="icerik-kaldirma"
+        class="scroll-mt-24 space-y-2.5 border-t border-[var(--color-border)] pt-6"
+      >
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">6. Uyar-Kaldır ve Düzeltme Prosedürü</h2>
+        <p>
+          Sitede yer alan herhangi bir isim, fotoğraf, kişisel bilgi, telifli görsel veya hatalı
+          bilgi hakkında düzeltme ya da kaldırma talebiniz varsa; ilgili sayfa bağlantısını,
+          içerik açıklamasını, gerekçenizi ve size ulaşılabilecek iletişim bilginizi belirterek{' '}
+          <a
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent('RTÖB Web Sitesi — İçerik / Düzeltme Talebi')}`}
+            class="font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>{' '}
+          adresine yazabilirsiniz. Haklı ve doğrulanabilir talepler mümkün olan en kısa sürede
+          değerlendirilerek uygulanır.
+        </p>
+      </section>
+
+      <nav
+        aria-label="İlgili yasal sayfalar"
+        class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)]"
+      >
+        <a href="/kvkk" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          KVKK Aydınlatma Metni
+        </a>
+        <a href="/gizlilik" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          Gizlilik &amp; Çerez Politikası
+        </a>
+      </nav>
+    </article>
+  </section>
+</BaseLayout>

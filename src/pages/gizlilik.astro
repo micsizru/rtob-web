@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tr from '../i18n/tr.json';
+
+const contactEmail = tr.brand.contactEmail;
+---
+
+<BaseLayout
+  title="Gizlilik & Çerez Politikası — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Türk Öğrenci Birliği (RTÖB) web sitesinde kullanılan çerezler, teknik erişim kayıtları ve dış platform bağlantıları hakkında gizlilik bilgilendirmesi."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-12">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Gizlilik &amp; Çerez Politikası</h1>
+        <div class="mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+        <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+          Web sitemizi ziyaret ettiğinizde oluşan teknik kayıtlar ve çerez kullanım yaklaşımımız
+          hakkında genel bilgilendirme metnidir.
+        </p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)]">
+          Son güncelleme: 22 Aralık 2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <article class="mx-auto max-w-4xl rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-10 space-y-8 text-sm leading-relaxed text-[var(--color-text)] sm:text-[15px]">
+      <section class="space-y-2.5">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">1. Çerez Kullanımı</h2>
+        <p>
+          RTÖB web sitesi statik bir bilgilendirme platformudur. Sitemizde üçüncü taraf analitik,
+          reklam veya kullanıcı profilleme amaçlı takip çerezleri kullanılmamaktadır. Yazı tipleri
+          ve temel arayüz kaynakları da harici ağlar yerine doğrudan site üzerinden sunulur.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">2. Sunucu ve Teknik Erişim Kayıtları</h2>
+        <p>
+          Sitenin barındırıldığı altyapı sağlayıcısı; güvenlik, kötüye kullanımın önlenmesi ve
+          hizmet sürekliliği amacıyla standart teknik erişim kayıtlarını (IP adresi, istek zamanı,
+          tarayıcı bilgisi) kendi gizlilik koşulları çerçevesinde işleyebilir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">3. Dış Platformlar ve Gömülü İçerikler</h2>
+        <p>
+          Sitemizde sosyal medya ağları, mesajlaşma uygulamaları, çevrimiçi formlar, harita
+          servisleri ve çeşitli kurum/kuruluşların internet sitelerine bağlantılar veya gömülü
+          bileşenler yer alabilir. Bu kaynaklara geçildiğinde ya da gömülü içerikler
+          görüntülendiğinde ilgili platformun kendi gizlilik ve çerez politikaları geçerlidir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">4. İlgili Politikalar ve İletişim</h2>
+        <p>
+          Kişisel verilerin işlenmesine ve haklarınıza dair ayrıntılar için{' '}
+          <a
+            href="/kvkk"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            KVKK Aydınlatma Metni
+          </a>{' '}
+          sayfasını; düzeltme ve içerik kaldırma başvuruları için{' '}
+          <a
+            href="/kunye"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            Künye &amp; İçerik Kaldırma
+          </a>{' '}
+          sayfasını inceleyebilirsiniz. Sorularınız için:{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+        </p>
+      </section>
+    </article>
+  </section>
+</BaseLayout>

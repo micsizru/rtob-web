@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideMetaDates from './GuideMetaDates.astro';
+import GuideDisclaimer from './GuideDisclaimer.astro';
 
 interface Props {
   lang?: 'tr' | 'ru';
@@ -396,6 +397,8 @@ const officialSources = [
         <div class="border-t border-[var(--color-border)] pt-5 text-sm text-[var(--color-text-muted)]">
           <strong class="font-semibold text-[var(--color-navy)]">Hazırlayanlar:</strong> Mustafa Türkmen
         </div>
+
+        <GuideDisclaimer lang={lang} />
       </div>
     </div>
   </section>

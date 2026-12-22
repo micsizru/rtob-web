@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ru from '../../i18n/ru.json';
+
+const contactEmail = ru.brand.contactEmail;
+---
+
+<BaseLayout
+  lang="ru"
+  title="Политика конфиденциальности и cookie — RTÖB"
+  description="Общая информация об использовании cookie, технических журналах и внешних сервисах на веб-сайте Союза Турецких Студентов в России (RTÖB)."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-12">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>Политика конфиденциальности и cookie</h1>
+        <div class="mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+        <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+          Общее описание технических журналов и подхода к использованию файлов cookie при
+          посещении веб-сайта.
+        </p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)]">
+          Последнее обновление: 22 декабря 2026 г.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <article class="mx-auto max-w-4xl rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-10 space-y-8 text-sm leading-relaxed text-[var(--color-text)] sm:text-[15px]">
+      <section class="space-y-2.5">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">1. Использование cookie</h2>
+        <p>
+          Веб-сайт RTÖB является статической информационной платформой. На сайте не используются
+          сторонние файлы cookie для аналитики, рекламы или профилирования пользователей. Шрифты и
+          базовые ресурсы интерфейса загружаются локально.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">2. Хостинг и технические журналы</h2>
+        <p>
+          Провайдер инфраструктуры, на которой размещён сайт, может обрабатывать стандартные
+          технические журналы (IP-адрес, время запроса, тип браузера) в целях безопасности,
+          предотвращения злоупотреблений и стабильной работы сервиса согласно собственной политике
+          конфиденциальности.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">3. Внешние платформы и встроенные элементы</h2>
+        <p>
+          На сайте могут размещаться ссылки и встроенные элементы социальных сетей, мессенджеров,
+          онлайн-форм, картографических сервисов и сайтов различных учреждений и организаций. При
+          переходе на такие ресурсы или просмотре встроенных материалов действуют их собственные
+          политики конфиденциальности и cookie.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">4. Связанные разделы и контакты</h2>
+        <p>
+          Подробная информация об обработке персональных данных размещена в разделе{' '}
+          <a
+            href="/ru/kvkk"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            Уведомление KVKK
+          </a>
+          , а порядок направления запросов об удалении или исправлении — в разделе{' '}
+          <a
+            href="/ru/kunye"
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            Выходные данные
+          </a>
+          . По всем вопросам:{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+        </p>
+      </section>
+    </article>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  lang?: 'tr' | 'ru';
+}
+
+const { lang = 'tr' } = Astro.props;
+const isRu = lang === 'ru';
+const imprintHref = isRu ? '/ru/kunye' : '/kunye';
+---
+
+<aside
+  aria-label={isRu ? 'Отказ от ответственности' : 'Bilgilendirme notu'}
+  class="mt-8 border-t border-[var(--color-border)] pt-4"
+>
+  <p class="text-xs leading-relaxed text-[var(--color-text-muted)]">
+    {isRu ? (
+      <>
+        <strong>Информационное примечание:</strong> Данный гид подготовлен на основе студенческого
+        опыта и открытых источников исключительно в информационных целях; он не является официальным
+        документом государственных органов или юридической консультацией. Перед подачей заявлений
+        обязательно уточняйте актуальные требования, сроки и сборы на официальных сайтах
+        ведомств и университетов.{' '}
+        <a
+          href={imprintHref}
+          class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 transition-colors hover:text-[var(--color-navy)]"
+        >
+          Подробнее и порядок исправлений
+        </a>
+      </>
+    ) : (
+      <>
+        <strong>Bilgilendirme notu:</strong> Bu rehber, öğrenci deneyimleri ve açık kaynaklar
+        ışığında yalnızca bilgilendirme amacıyla hazırlanmıştır; resmî kurum talimatı veya hukuki
+        danışmanlık niteliği taşımaz. Başvuru ve işlemleriniz öncesinde güncel şart, tarih ve
+        ücretleri ilgili resmî kurum ve üniversitelerin kendi duyurularından teyit ediniz.{' '}
+        <a
+          href={imprintHref}
+          class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 transition-colors hover:text-[var(--color-navy)]"
+        >
+          Sorumluluk reddi ve düzeltme bildirimi
+        </a>
+      </>
+    )}
+  </p>
+</aside>

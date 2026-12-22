@@ -1,6 +1,7 @@
 ﻿---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import GuideMetaDates from '../../../components/GuideMetaDates.astro';
+import GuideDisclaimer from '../../../components/GuideDisclaimer.astro';
 
 const tocItems = [
   { id: 'turkiyeden-ayrilmadan-once', label: 'Türkiye’den Ayrılmadan Önce' },
@@ -17,9 +18,9 @@ const tocItems = [
   <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-14">
     <div class="rtob-container">
       <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-        <a href="/" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
+        <a href="/ru" class="transition-colors hover:text-[var(--color-navy)]">Ana Sayfa</a>
         <span aria-hidden="true">/</span>
-        <a href="/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
+        <a href="/ru/rehberler" class="transition-colors hover:text-[var(--color-navy)]">Rehberlerimiz</a>
         <span aria-hidden="true">/</span>
         <span class="font-medium text-[var(--color-navy)]">Moskova Rehberi</span>
       </nav>
@@ -564,12 +565,14 @@ const tocItems = [
         <!-- Alt navigasyon -->
         <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-6">
           <a
-            href="/rehberler"
+            href="/ru/rehberler"
             class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-navy)] transition-colors hover:bg-[var(--color-surface)]"
           >
             ← Tüm Rehberlere Dön
           </a>
         </div>
+
+        <GuideDisclaimer lang="ru" />
       </div>
     </div>
   </section>

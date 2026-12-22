@@ -3,7 +3,8 @@
     "name": "Союз Турецких Студентов в России",
     "shortName": "RTÖB",
     "handle": "@rusya_ogrenciler",
-    "signature": "Rusya Türk Öğrenci Birliği  ·  @rusya_ogrenciler"
+    "signature": "Rusya Türk Öğrenci Birliği  ·  @rusya_ogrenciler",
+    "contactEmail": "abdullahdemil97@gmail.com"
   },
   "nav": {
     "home": "Главная",
@@ -11,6 +12,9 @@
     "whoWeAre": "О нас",
     "rules": "Правила",
     "team": "Руководство",
+    "imprint": "Выходные данные",
+    "kvkk": "Уведомление KVKK",
+    "privacy": "Конфиденциальность и cookie",
     "guides": "Гиды (TR)",
     "allGuides": "Все гиды",
     "guideMoskova": "Гид по Москве",
@@ -18,6 +22,7 @@
     "guideNijniyNovgorod": "Гид по Нижнему Новгороду",
     "guideVize": "Гид по студенческой визе",
     "guideBolumKodlari": "Коды специальностей (TR)",
+    "guideYokDenkligi": "Гид по нострификации YÖK (TR)",
     "stats": "RTÖB в цифрах",
     "join": "Вступить в союз",
     "menuOpen": "Открыть меню",
@@ -26,6 +31,7 @@
   "footer": {
     "description": "Добровольная студенческая сеть, объединяющая турецких студентов в России вокруг солидарности, культуры, карьерных встреч и общих мероприятий.",
     "quickLinksTitle": "Разделы",
+    "latestGuidesTitle": "Последние гиды",
     "contactTitle": "Контакты и каналы",
     "legalNote": "Добровольная некоммерческая студенческая сеть взаимопомощи."
   },

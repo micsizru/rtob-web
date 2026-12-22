@@ -116,7 +116,7 @@ export default defineConfig({
     │   └── slug.ts                  # Türkçe karakter uyumlu profil slug üreticisi (toProfileSlug)
     ├── components/
     │   ├── Header.astro             # Üst menü (statik büyük logo + scroll'da ortalanan menü & kompakt logo + mobil çekmece)
-    │   ├── Footer.astro             # Alt bilgi, kurumsal linkler, iletişim kanalları, sabit imza
+    │   ├── Footer.astro             # Alt bilgi, Son Rehberlerimiz (tarihe göre azalan, maks 6 satır), yasal linkler, iletişim kanalları, sabit imza
     │   ├── ScrollToTop.astro        # Sağ alt sabit kırmızı (#C8102E) animasyonlu yukarı çık butonu (TR/RU)
     │   ├── UniMarquee.astro         # Ana sayfa ok butonlu çift yönlü kayan üniversite şeridi
     │   ├── StatsStrip.astro         # Ana sayfa özet halka grafikleri
@@ -126,7 +126,9 @@ export default defineConfig({
     │   ├── TeamCard.astro           # Yönetim ve temsilci portre kartı (photo: null ise silüet, profil varsa buton)
     │   ├── TeamProfileView.astro    # /yonetim/<slug> detay görünümü (TR/RU ortak, 3. şahıs bio & opsiyonel iletişim)
     │   ├── GuideMetaDates.astro     # Rehber detay sayfalarında yayınlanma / son güncellenme tarihi bileşeni
-    │   └── BolumKodlariGuide.astro  # /rehberler/bolum-kodlari etkileşimli rehber bileşeni (TR/RU ortak)
+    │   ├── GuideDisclaimer.astro    # Rehber detay sayfalarının altında küçük puntolu bilgilendirme/sorumluluk reddi şerhi (TR/RU)
+    │   ├── BolumKodlariGuide.astro  # /rehberler/bolum-kodlari etkileşimli rehber bileşeni (TR/RU ortak)
+    │   └── YokDenkligiGuide.astro   # /rehberler/yok-denkligi rehber bileşeni (TR/RU ortak)
     ├── data/
     │   ├── department-map.json      # Ham bölüm adları -> 7 ana akademik grup eşlemesi
     │   ├── education-codes.ts       # 6 haneli ОКСО bölüm kodları ve eğitim dereceleri veri seti
@@ -144,6 +146,10 @@ export default defineConfig({
         ├── yonetim.astro            # /yonetim (SHOW_COUNCIL = false ile Konsey gizli)
         ├── veriler.astro            # /veriler
         ├── iletisim.astro           # /iletisim
+        ├── kunye.astro              # /kunye — Künye, Sorumluluk Reddi & İçerik Kaldırma
+        ├── kvkk.astro               # /kvkk — KVKK Aydınlatma Metni (2026/347 uyumlu, rızadan ayrı)
+        ├── gizlilik.astro           # /gizlilik — Gizlilik & Çerez Politikası
+        ├── 404.astro                # /404.html — TR/RU özel bulunamadı sayfası (noindex)
         ├── universiteler/
         │   └── [slug].astro         # /universiteler/<slug> (university-profiles.json'dan otomatik üretilir)
         ├── yonetim/
@@ -154,14 +160,18 @@ export default defineConfig({
         │   ├── st-petersburg.astro  # /rehberler/st-petersburg
         │   ├── nijniy-novgorod.astro # /rehberler/nijniy-novgorod
         │   ├── vize.astro           # /rehberler/vize
-        │   └── bolum-kodlari.astro  # /rehberler/bolum-kodlari
-        └── ru/                      # Rusça ayna sayfalar (toplam 30 statik sayfa)
+        │   ├── bolum-kodlari.astro  # /rehberler/bolum-kodlari
+        │   └── yok-denkligi.astro   # /rehberler/yok-denkligi
+        └── ru/                      # Rusça ayna sayfalar
             ├── index.astro          # /ru
             ├── hakkimizda.astro     # /ru/hakkimizda
             ├── kurallar.astro       # /ru/kurallar
             ├── yonetim.astro        # /ru/yonetim (SHOW_COUNCIL = false ile Совет gizli)
             ├── veriler.astro        # /ru/veriler
             ├── iletisim.astro       # /ru/iletisim
+            ├── kunye.astro          # /ru/kunye
+            ├── kvkk.astro           # /ru/kvkk
+            ├── gizlilik.astro       # /ru/gizlilik
             ├── universiteler/
             │   └── [slug].astro     # /ru/universiteler/<slug>
             ├── yonetim/
@@ -172,7 +182,8 @@ export default defineConfig({
                 ├── st-petersburg.astro
                 ├── nijniy-novgorod.astro
                 ├── vize.astro
-                └── bolum-kodlari.astro
+                ├── bolum-kodlari.astro
+                └── yok-denkligi.astro
 ```
 
 ---
@@ -185,20 +196,27 @@ interface Props {
   title?: string;
   description?: string;
   lang?: 'tr' | 'ru'; // varsayılan: 'tr'
+  image?: string;     // varsayılan: '/rtob-logo-seffaf.png'
+  noindex?: boolean;  // varsayılan: false (404.astro için true)
 }
 ```
 - `<slot name="head" />` ekstra `<head>` etiketleri için kullanılabilir.
 - Varsayılan `title` ve `description` değerlerini `src/i18n/tr.json` veya `ru.json` içindeki `meta` objesinden alır.
+- `canonical`, `hreflang` (`tr`, `ru`, `x-default`), `og:*` (`site_name`, `locale`, `url`, `image`, `image:alt`) ve `twitter:*` etiketlerini `BASE_URL` farkında olarak otomatik üretir (`noindex: true` iken `canonical` ve `hreflang` yerine `noindex, nofollow` yazar).
 - `<Header currentPath={Astro.url.pathname} lang={lang} />` ve `<Footer lang={lang} />` otomatik eklenir.
 
 ### `src/components/Header.astro` — Mevcut Menü Yapısı
 Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 1. **Ana Sayfa** (`/` veya `/ru`) — düz link
-2. **RTÖB** — dropdown (`rtobDropdownLinks`):
+2. **RTÖB** — dropdown (`rtobDropdownLinks` + ayırıcı altında küçük puntolu `rtobLegalLinks`):
    - `Hakkımızda` (`/hakkimizda`)
    - `Kurallar` (`/kurallar`)
    - `Yönetim` (`/yonetim`)
    - `Aramıza Katıl` (`/iletisim`) *(mobil dropdown'da ilk 3'ü listelenir, `Aramıza Katıl` altta kırmızı CTA olarak durur)*
+   - *(Ayırıcı altında yasal/şeffaflık bağlantıları — masaüstü ve mobilde ikisi de yer alır)*:
+     - `Künye & İçerik Kaldırma` (`/kunye`)
+     - `KVKK Aydınlatma Metni` (`/kvkk`)
+     - `Gizlilik & Çerez Politikası` (`/gizlilik`)
 3. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
 4. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
 5. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu
@@ -212,9 +230,9 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 
 ### `src/i18n/tr.json` & `src/i18n/ru.json` — Anahtar Şeması
 Her iki dosyada aynı anahtar yapısı bulunur:
-- `brand`: `name`, `shortName`, `handle`, `signature`
-- `nav`: `home`, `rtob`, `whoWeAre`, `rules`, `team`, `guides`, `allGuides`, `guideMoskova`, `guideStPetersburg`, `guideNijniyNovgorod`, `guideVize`, `guideBolumKodlari`, `stats`, `join`, `menuOpen`, `menuClose`
-- `footer`: `description`, `quickLinksTitle`, `contactTitle`, `legalNote`
+- `brand`: `name`, `shortName`, `handle`, `signature`, `contactEmail` *(geliştirme aşamasında geçici olarak `abdullahdemil97@gmail.com`; canlı domain alındığında tek buradan güncellenir)*
+- `nav`: `home`, `rtob`, `whoWeAre`, `rules`, `team`, `imprint`, `kvkk`, `privacy`, `guides`, `allGuides`, `guideMoskova`, `guideStPetersburg`, `guideNijniyNovgorod`, `guideVize`, `guideBolumKodlari`, `guideYokDenkligi`, `stats`, `join`, `menuOpen`, `menuClose`
+- `footer`: `description`, `quickLinksTitle`, `latestGuidesTitle`, `contactTitle`, `legalNote`
 - `meta`: `defaultTitle`, `defaultDescription`
 
 ---
@@ -271,6 +289,9 @@ Her iki dosyada aynı anahtar yapısı bulunur:
    - İsteğe bağlı `displayPrecision: 'day' | 'month' | 'year'` alanı ile gösterim ve karşılaştırma hassasiyeti belirlenebilir (verilmezse `publishedAt` formatından otomatik çıkarılır).
    - **Sadece detay sayfalarında** (`<GuideMetaDates slug="<slug>" lang="tr" />`) gösterilir; **`/rehberler` ve `/ru/rehberler` indeks kartlarında tarih gösterilmez.**
    - Gösterim hassasiyetine göre normalize edildiğinde `updatedAt` ile `publishedAt` aynıysa güncelleme tarihi otomatik olarak **gizlenir** (ör. `displayPrecision: 'month'` iken `10 Aralık` yayın ve `15 Aralık` güncelleme varsa yalnızca `Aralık 2026` yayınlanma tarihi görünür).
+7. **Rehber sorumluluk reddi (`GuideDisclaimer.astro`):** Her yeni rehber detay sayfasının (TR ve RU) en altına `<GuideDisclaimer lang="tr" />` / `<GuideDisclaimer lang="ru" />` ekle; küçük puntolarla bilgilendirme amaçlı olduğunu ve `/kunye` düzeltme bağlantısını gösterir.
+8. **Footer & `guideDates` eşlemesi:** `Footer.astro` içinde `"Tüm Rehberler"` yoktur; **`Son Rehberlerimiz`** / **`Последние гиды`** başlığı (tıklanınca `/rehberler`'e gider) altında `guideDates` tarihine göre **en yeni en üstte** olmak üzere **maksimum 6 satır** otomatik listelenir. Yeni rehber eklerken `src/data/guides.ts`, `tr.json`/`ru.json` (`guide<Slug>`) ve `Footer.astro` içindeki `guideLabels` (`Record<GuideSlug, string>`) birlikte güncellenir.
+9. **Rusça rehber iç linkleri:** Rehber gövdeleri geçici olarak Türkçe kalsa bile `src/pages/ru/rehberler/*.astro` içindeki breadcrumb ve geri dönüş gibi tüm iç `href` bağlantıları `/ru` ve `/ru/rehberler` altında kalmalıdır.
 
 ### B. Yönetim, Konsey veya Temsilci Değiştirmek
 1. `src/data/team.json` dosyasını aç. Gerçek grup anahtarları şunlardır:
@@ -350,12 +371,19 @@ Her iki dosyada aynı anahtar yapısı bulunur:
   3. `bio` **3. şahıs ağzından**, CV/teknik araç detayı içermeyen sade ve itibarlı bir anlatımla yazılır (lise, üniversite, stajlar, diller ve RTÖB görevi).
   4. `contacts` alanı `linkedin`, `instagram`, `github`, `whatsapp`, `email` anahtarlarını destekler (yalnızca dolu olanlar görünür). Kişisel telefon veya e-posta adresini açık onay olmadan depoya yazma.
 
+### G. Yasal / Şeffaflık Sayfaları, İletişim E-postası ve Yayın İlkeleri
+- Sitede TR ve RU olarak üç şeffaflık sayfası bulunur: `/kunye` (5651 içerik sağlayıcı künyesi, sorumluluk reddi, dış bağlantı ilkeleri, uyar-kaldır prosedürü), `/kvkk` (KVKK md. 10 aydınlatma metni — `2026/347` sayılı İlke Kararı gereği **açık rıza metninden ayrı**, yalnızca bilgilendirme amaçlıdır) ve `/gizlilik` (genel gizlilik & çerez bilgilendirmesi).
+- **Tasarım ve dil standardı:** Bu 3 yasal sayfa (TR ve RU) parçalı kartlar hâlinde değil, **tek bir beyaz konteyner** içinde tekdüze paragraflar ve ince çizgili başlık ayrımlarıyla sunulur. Metinler **zamansız ve kapsayıcı** tutulur: spesifik rehber/kurum/araç isimleri (ör. vize, YÖK denkliği, analitik markaları) veya **barındırma sağlayıcısı adı (GitHub / GitHub Pages vb.)** bu sayfalara **yazılmaz**.
+- **Tek kaynak iletişim e-postası:** `src/i18n/tr.json` ve `ru.json` içindeki `brand.contactEmail` alanında tutulur (geçici olarak `abdullahdemil97@gmail.com`). Canlı domain ve kurumsal e-postaya geçildiğinde yalnızca bu iki alan güncellenir.
+- **Formlar ve onay kayıtları:** `iletisim.astro` ve `ru/iletisim.astro` içindeki Google Form butonunun altında kısa aydınlatma notu + `/kvkk` bağlantısı korunur. Ekip/temsilci rıza formlarının yanıtları **asla** depoya eklenmez.
+- **Haber / etkinlik ve fotoğraf kuralı:** Haber/duyuru içerikleri yalnızca RTÖB etkinlik ve paylaşımlarıyla sınırlıdır. Kendi çekilen veya hak sahibinden izin alınan fotoğraflar kullanılır; 18 yaş altı yakın plan görseller veli izni olmadan yayımlanmaz.
+
 ---
 
 ## 8. Teslim Öncesi Kontrol Listesi
 
 Her değişiklikten sonra aşağıdakilerin tamamını kontrol etmeden görevi bitmiş sayma:
-1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **30 sayfa**.)
+1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **37 sayfa**.)
 2. Kod içinde elle yazılmış `/rtob-web/` önekli `href`/`src` var mı? (Varsa kaldır, kök-göreli `/` bırak.)
 3. `src/` veya `public/` içine dış CDN URL'si, ham CSV/Excel veya kişisel iletişim bilgisi (telefon/kişisel e-posta) eklendi mi? (Varsa temizle.)
 4. `Header.astro` değiştiyse hem masaüstü hem mobil menü güncellendi mi ve **Rehberlerimiz** hâlâ düz link mi?

@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import tr from '../i18n/tr.json';
+
+const contactEmail = tr.brand.contactEmail;
+---
+
+<BaseLayout
+  title="KVKK Aydınlatma Metni — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında Rusya Türk Öğrenci Birliği (RTÖB) web sitesi aydınlatma metni."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-10 sm:py-12">
+    <div class="rtob-container">
+      <div class="max-w-3xl">
+        <h1>KVKK Aydınlatma Metni</h1>
+        <div class="mt-3 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+        <p class="mt-4 text-sm leading-relaxed text-[var(--color-text-muted)] sm:text-base">
+          6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) madde 10 ve Aydınlatma
+          Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca
+          hazırlanmış bilgilendirme metnidir.
+        </p>
+        <p class="mt-2 text-xs text-[var(--color-text-muted)]">
+          Son güncelleme: 22 Aralık 2026
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <article class="mx-auto max-w-4xl rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white p-6 sm:p-10 space-y-8 text-sm leading-relaxed text-[var(--color-text)] sm:text-[15px]">
+      <p>
+        Bu metin yalnızca bilgilendirme amaçlı bir aydınlatma metnidir; onay veya açık rıza beyanı
+        yerine geçmez. Açık rıza gerektiren veri işleme faaliyetlerinde ilgili rıza beyanı bu
+        metinden ayrı araç ve formlar üzerinden alınır.
+      </p>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">1. Veri Sorumlusunun Kimliği ve İletişim</h2>
+        <p>
+          Rusya Türk Öğrenci Birliği (RTÖB), gönüllülük esasına dayalı, kâr amacı gütmeyen ve tüzel
+          kişiliği bulunmayan bir öğrenci dayanışma ağıdır. KVKK kapsamındaki bilgilendirme,
+          düzeltme, silme ve başvuru süreçleri gönüllü koordinasyon iletişim noktası üzerinden
+          yürütülmektedir.
+        </p>
+        <p>
+          <strong>Platform:</strong> Rusya Türk Öğrenci Birliği (RTÖB)<br />
+          <strong>İletişim E-postası:</strong>{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-medium text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">2. İşlenen Kişisel Veriler</h2>
+        <p>
+          Platform kapsamında yalnızca yürütülen topluluk faaliyetlerinin gerektirdiği asgari
+          kişisel veriler işlenir. Web sitesini ziyaret eden kullanıcılar için barındırma
+          altyapısının güvenlik ve erişim sürekliliği amacıyla oluşturduğu standart bağlantı
+          verileri (IP adresi, tarayıcı bilgisi, erişim zamanı) işlenebilir.
+        </p>
+        <p>
+          Topluluk yönetiminde, temsilciliklerde, içeriklerde veya etkinlik paylaşımlarında yer
+          alan kişilere ilişkin olarak yalnızca onayları doğrultusunda ad-soyad, görev, şehir,
+          üniversite, kısa biyografi, fotoğraf ve paylaşılmaya onay verilen sosyal medya
+          bağlantıları yayımlanır. Telefon numarası ve kişisel e-posta adresleri kural olarak
+          sitede yayımlanmaz; kimlik numarası, pasaport görüntüsü veya ev adresi gibi gereksiz
+          hassas veriler talep edilmez.
+        </p>
+        <p>
+          İletişim ve katılım kanalları üzerinden gönüllü olarak iletilen başvuru, soru, öneri,
+          düzeltme veya kaldırma talebi bilgileri de yalnızca ilgili sürecin sonuçlandırılması
+          amacıyla işlenir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">3. Kişisel Verilerin İşlenme Amaçları</h2>
+        <p>
+          Toplanan ve yayımlanan kişisel veriler; topluluk yapısının ve temsilciliklerin şeffaf
+          biçimde tanıtılması, öğrencilerin ilgili dayanışma ve iletişim ağlarına yönlendirilmesi,
+          topluluk etkinlikleri ile bilgilendirici içeriklerin paylaşılması, iletilen bilgi,
+          düzeltme, telif ve kaldırma taleplerinin yanıtlanması ve web sitesinin güvenli, hatasız
+          biçimde işletilmesi amaçlarıyla işlenir. Veriler ticari pazarlama, reklam hedeflemesi
+          veya profilleme amacıyla kullanılmaz ve üçüncü kişilere satılmaz.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">4. Toplama Yöntemi ve Hukuki Sebepler</h2>
+        <p>
+          Kişisel veriler; web sitesi, çevrimiçi formlar, e-posta ve mesajlaşma kanalları
+          aracılığıyla elektronik ortamda elde edilir. Bu veriler KVKK madde 5 kapsamında; ilgili
+          kişinin sitede yer alma, fotoğraf veya profil paylaşımına dair <strong>açık rızasına</strong>{' '}
+          (m. 5/1), temel hak ve özgürlüklere zarar vermemek kaydıyla site güvenliğinin ve iletişim
+          sürekliliğinin sağlanmasına yönelik <strong>meşru menfaate</strong> (m. 5/2-f) ve yetkili
+          mercilerden gelen yasal taleplerin karşılanmasına ilişkin <strong>hukuki yükümlülüklere</strong>{' '}
+          (m. 5/2-ç) dayanılarak işlenir. Açık rızaya dayanan işleme faaliyetlerinde verilen rıza
+          her zaman geri alınabilir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">5. Verilerin Aktarılması</h2>
+        <p>
+          Kişisel veriler üçüncü kişilere ticari amaçla aktarılmaz. Web sitesinin barındırılması,
+          iletişim kanallarının yürütülmesi ve çevrimiçi formların kullanılması sırasında hizmet
+          alınan teknik altyapı ve platform sağlayıcıları aracılığıyla KVKK madde 9 kapsamında yurt
+          içi veya yurt dışındaki sunucularda veri işleme gerçekleşebilir. Ayrıca yalnızca yasal
+          zorunluluk hâlinde kanunen yetkili kamu kurum ve kuruluşlarıyla paylaşım yapılabilir.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">6. Saklama Süresi, İmha ve Rızanın Geri Alınması</h2>
+        <p>
+          Kişisel veriler, işlenme amacının gerektirdiği süre ve ilgili kişinin görev veya rıza
+          süresi boyunca muhafaza edilir. Görevin sona ermesi, ihtiyacın ortadan kalkması veya
+          rızanın geri alınması hâlinde ilgili kayıt ve yayınlar mümkün olan en kısa sürede
+          siteden ve aktif kayıtlardan kaldırılır.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">7. KVKK Madde 11 Kapsamındaki Haklar ve Başvuru</h2>
+        <p>
+          İlgili kişiler KVKK madde 11 uyarınca; kişisel verilerinin işlenip işlenmediğini öğrenme
+          ve bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,
+          aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme,
+          KVKK madde 7 çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin
+          aktarıldığı üçüncü kişilere bildirilmesini talep etme, münhasıran otomatik sistemlerle
+          analiz sonucu aleyhe bir durum oluşmasına itiraz etme ve kanuna aykırı işleme nedeniyle
+          zarar doğması hâlinde giderilmesini talep etme haklarına sahiptir.
+        </p>
+        <p>
+          Başvurularınızı ilgili sayfa bağlantısını ve talebinizin konusunu belirterek{' '}
+          <a
+            href={`mailto:${contactEmail}`}
+            class="font-semibold text-[var(--color-navy)] underline decoration-[var(--color-navy)]/30 underline-offset-2 hover:text-[var(--color-crimson)]"
+          >
+            {contactEmail}
+          </a>{' '}
+          adresine iletebilirsiniz. Talepleriniz yürürlükteki yasal süreler içinde ücretsiz olarak
+          sonuçlandırılır.
+        </p>
+      </section>
+
+      <section class="space-y-2.5 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-lg font-bold text-[var(--color-navy)] sm:text-xl">8. Rusya Federasyonu Mevzuatı Notu</h2>
+        <p>
+          Topluluğumuz Rusya Federasyonu genelinde faaliyet gösterdiğinden, fotoğraf ve kişisel veri
+          paylaşımlarında Rusya Medeni Kanunu madde 152.1 (kişinin görüntüsünün korunması) ile
+          152-FZ sayılı Federal Kanun ilkeleri de gözetilir.
+        </p>
+      </section>
+
+      <nav
+        aria-label="İlgili yasal sayfalar"
+        class="flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-text-muted)]"
+      >
+        <a href="/kunye" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          Künye &amp; İçerik Kaldırma
+        </a>
+        <a href="/gizlilik" class="underline decoration-[var(--color-text-muted)]/40 underline-offset-2 hover:text-[var(--color-navy)]">
+          Gizlilik &amp; Çerez Politikası
+        </a>
+      </nav>
+    </article>
+  </section>
+</BaseLayout>

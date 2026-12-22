@@ -3,7 +3,8 @@
     "name": "Rusya Türk Öğrenci Birliği",
     "shortName": "RTÖB",
     "handle": "@rusya_ogrenciler",
-    "signature": "Rusya Türk Öğrenci Birliği  ·  @rusya_ogrenciler"
+    "signature": "Rusya Türk Öğrenci Birliği  ·  @rusya_ogrenciler",
+    "contactEmail": "abdullahdemil97@gmail.com"
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -11,6 +12,9 @@
     "whoWeAre": "Hakkımızda",
     "rules": "Kurallar",
     "team": "Yönetim",
+    "imprint": "Künye & İçerik Kaldırma",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "privacy": "Gizlilik & Çerez Politikası",
     "guides": "Rehberlerimiz",
     "allGuides": "Tüm Rehberler",
     "guideMoskova": "Moskova Rehberi",
@@ -18,6 +22,7 @@
     "guideNijniyNovgorod": "Nijniy Novgorod Rehberi",
     "guideVize": "Öğrenci Vizesi Rehberi",
     "guideBolumKodlari": "Bölüm Kodları & Dereceler",
+    "guideYokDenkligi": "YÖK Denklik Rehberi",
     "stats": "Sayılarla RTÖB",
     "join": "Aramıza Katıl",
     "menuOpen": "Menüyü aç",
@@ -26,6 +31,7 @@
   "footer": {
     "description": "Rusya'daki Türk öğrencileri dayanışma, kültür, kariyer buluşmaları ve ortak etkinlikler etrafında buluşturan gönüllü öğrenci ağı.",
     "quickLinksTitle": "Hakkımızda",
+    "latestGuidesTitle": "Son Rehberlerimiz",
     "contactTitle": "İletişim & Kanallar",
     "legalNote": "Gönüllü ve ticari olmayan öğrenci dayanışma ağıdır."
   },

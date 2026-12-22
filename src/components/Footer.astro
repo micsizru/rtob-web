@@ -1,6 +1,7 @@
 ---
 import tr from '../i18n/tr.json';
 import ru from '../i18n/ru.json';
+import { guideDates, type GuideSlug } from '../data/guides';
 
 interface Props {
   lang?: 'tr' | 'ru';
@@ -17,13 +18,36 @@ const navLinks = [
   { href: `${prefix}/veriler`, label: dict.nav.stats },
 ];
 
-const guideLinks = [
-  { href: `${prefix}/rehberler`, label: dict.nav.allGuides },
-  { href: `${prefix}/rehberler/moskova`, label: dict.nav.guideMoskova },
-  { href: `${prefix}/rehberler/st-petersburg`, label: dict.nav.guideStPetersburg },
-  { href: `${prefix}/rehberler/nijniy-novgorod`, label: dict.nav.guideNijniyNovgorod },
-  { href: `${prefix}/rehberler/vize`, label: dict.nav.guideVize },
-  { href: `${prefix}/rehberler/bolum-kodlari`, label: dict.nav.guideBolumKodlari },
+const guideLabels: Record<GuideSlug, string> = {
+  moskova: dict.nav.guideMoskova,
+  'st-petersburg': dict.nav.guideStPetersburg,
+  'nijniy-novgorod': dict.nav.guideNijniyNovgorod,
+  vize: dict.nav.guideVize,
+  'bolum-kodlari': dict.nav.guideBolumKodlari,
+  'yok-denkligi': dict.nav.guideYokDenkligi,
+};
+
+const toComparableDate = (isoDate: string): string => {
+  const [y = '0000', m = '00', d = '00'] = isoDate.trim().split('-');
+  return `${y.padStart(4, '0')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+};
+
+const orderedSlugs = Object.keys(guideDates) as GuideSlug[];
+const guideLinks = orderedSlugs
+  .map((slug, index) => ({
+    slug,
+    index,
+    sortDate: toComparableDate(guideDates[slug].publishedAt),
+    href: `${prefix}/rehberler/${slug}`,
+    label: guideLabels[slug],
+  }))
+  .sort((a, b) => b.sortDate.localeCompare(a.sortDate) || b.index - a.index)
+  .slice(0, 6);
+
+const legalLinks = [
+  { href: `${prefix}/kunye`, label: dict.nav.imprint },
+  { href: `${prefix}/kvkk`, label: dict.nav.kvkk },
+  { href: `${prefix}/gizlilik`, label: dict.nav.privacy },
 ];
 ---
 
@@ -65,10 +89,12 @@ const guideLinks = [
         </ul>
       </div>
 
-      <!-- Guides -->
+      <!-- Latest Guides (max 6, newest first) -->
       <div class="md:col-span-3">
         <h2 class="font-[family-name:var(--font-display)] text-sm font-bold uppercase tracking-wider text-[var(--color-navy)]">
-          {dict.nav.guides}
+          <a href={`${prefix}/rehberler`} class="transition-colors hover:underline">
+            {dict.footer.latestGuidesTitle}
+          </a>
         </h2>
         <ul class="mt-3 space-y-2 text-sm">
           {guideLinks.map((link) => (
@@ -112,6 +138,15 @@ const guideLinks = [
               {dict.brand.name}
             </a>
           </li>
+          <li>
+            {lang === 'ru' ? 'E-mail' : 'E-posta'}:{' '}
+            <a
+              href={`mailto:${dict.brand.contactEmail}`}
+              class="break-all font-medium text-[var(--color-navy)] hover:underline"
+            >
+              {dict.brand.contactEmail}
+            </a>
+          </li>
           <li class="pt-1">
             <a
               href={`${prefix}/iletisim`}
@@ -124,8 +159,23 @@ const guideLinks = [
       </div>
     </div>
 
+    <!-- Legal & Transparency Links -->
+    <nav
+      aria-label={lang === 'ru' ? 'Правовая информация' : 'Bilgilendirme ve yasal sayfalar'}
+      class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-5 text-xs text-[var(--color-text-muted)]"
+    >
+      {legalLinks.map((link) => (
+        <a
+          href={link.href}
+          class="transition-colors hover:text-[var(--color-navy)] hover:underline"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
     <!-- Fixed Footer Signature (Exact Order Required by KKK Section 2.2) -->
-    <div class="mt-10 flex flex-col gap-2 border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between">
+    <div class="mt-4 flex flex-col gap-2 border-t border-[var(--color-border)]/70 pt-5 text-sm text-[var(--color-text-muted)] sm:flex-row sm:items-center sm:justify-between">
       <p class="font-[family-name:var(--font-display)] font-semibold text-[var(--color-navy)]">
         {dict.brand.signature}
       </p>

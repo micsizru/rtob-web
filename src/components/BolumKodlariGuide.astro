@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideMetaDates from './GuideMetaDates.astro';
+import GuideDisclaimer from './GuideDisclaimer.astro';
 import { guideDates } from '../data/guides';
 import { educationAreas, enlargedGroups } from '../data/education-codes';
 
@@ -1136,6 +1137,8 @@ const jsonLd = {
           </div>
         </div>
       </div>
+
+      <GuideDisclaimer lang={lang} />
     </div>
   </section>
 
