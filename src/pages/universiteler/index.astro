@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UniversityCatalog from '../../components/UniversityCatalog.astro';
+import universities from '../../data/universities.json';
+---
+
+<BaseLayout
+  title="Üniversitelerimiz — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Federasyonu genelinde Türk öğrencilerin eğitim gördüğü +50 üniversiteyi şehir filtresi ve anlık arama ile keşfedin."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-12">
+    <div class="rtob-container text-center">
+      <h1>Üniversitelerimiz</h1>
+      <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
+        Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversiteyi şehre göre
+        filtreleyebilir veya ad ve kısaltmaya göre arayabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <UniversityCatalog universities={universities} showHeader={false} />
+</BaseLayout>

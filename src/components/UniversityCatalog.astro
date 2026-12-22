@@ -16,9 +16,10 @@ export interface University {
 interface Props {
   universities: University[];
   lang?: 'tr' | 'ru';
+  showHeader?: boolean;
 }
 
-const { universities, lang = 'tr' } = Astro.props;
+const { universities, lang = 'tr', showHeader = true } = Astro.props;
 const isRu = lang === 'ru';
 const prefix = isRu ? '/ru' : '';
 const profilesMap = universityProfiles as Record<string, unknown>;
@@ -42,19 +43,21 @@ const otherCount = universities.filter((u) => !primarySlugs.has(u.citySlug)).len
 const totalCount = universities.length;
 ---
 
-<section id="universiteler" class="scroll-mt-24 py-12 md:py-16" data-university-catalog>
+<section id="universiteler" class:list={['scroll-mt-24', showHeader ? 'py-12 md:py-16' : 'py-10 md:py-12']} data-university-catalog>
   <div class="rtob-container">
-    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div>
-        <h2 class="font-display text-2xl font-extrabold text-[var(--color-navy)] md:text-3xl">
-          {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
-        </h2>
-        <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
-          {isRu
-            ? '+50 университетов по всей Российской Федерации, в которых обучаются наши студенты.'
-            : 'Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.'}
-        </p>
-      </div>
+    <div class:list={['flex flex-col gap-4 md:flex-row md:items-end', showHeader ? 'md:justify-between' : 'md:justify-end']}>
+      {showHeader && (
+        <div>
+          <h2 class="font-display text-2xl font-extrabold text-[var(--color-navy)] md:text-3xl">
+            {isRu ? 'Наши университеты' : 'Üniversitelerimiz'}
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-[var(--color-text-muted)]">
+            {isRu
+              ? '+50 университетов по всей Российской Федерации, в которых обучаются наши студенты.'
+              : 'Rusya Federasyonu genelinde öğrencilerimizin eğitim gördüğü +50 üniversite.'}
+          </p>
+        </div>
+      )}
 
       <div
         class="inline-flex shrink-0 items-center gap-2 self-start rounded-[10px] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-navy)] md:self-auto"

@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const institutions = [
+  {
+    name: 'Посольство Турецкой Республики в Москве',
+    summary: 'Основное дипломатическое представительство по паспортным, нотариальным и консульским вопросам.',
+    url: 'https://moskova-be.mfa.gov.tr/',
+    host: 'moskova-be.mfa.gov.tr',
+  },
+  {
+    name: 'Советник по образованию ТР в Москве',
+    summary: 'Официальный консультационный орган по студенческим справкам, нострификации и учебным вопросам.',
+    url: 'https://yyegm.meb.gov.tr/',
+    host: 'yyegm.meb.gov.tr',
+  },
+  {
+    name: 'Генеральное консульство ТР в Санкт-Петербурге',
+    summary: 'Консульский орган по Санкт-Петербургу и Северо-Западному региону России.',
+    url: 'https://stpetersburg-bk.mfa.gov.tr/',
+    host: 'stpetersburg-bk.mfa.gov.tr',
+  },
+  {
+    name: 'Генеральное консульство ТР в Казани',
+    summary: 'Консульский орган по Республике Татарстан и Поволжью.',
+    url: 'https://kazan-bk.mfa.gov.tr/',
+    host: 'kazan-bk.mfa.gov.tr',
+  },
+  {
+    name: 'Генеральное консульство ТР в Краснодаре',
+    summary: 'Консульский орган по Югу России и Северному Кавказу.',
+    url: 'https://krasnodar-bk.mfa.gov.tr/',
+    host: 'krasnodar-bk.mfa.gov.tr',
+  },
+];
+---
+
+<BaseLayout
+  lang="ru"
+  title="Официальные учреждения — Союз Турецких Студентов в России (RTÖB)"
+  description="Прямые ссылки на официальные сайты дипломатических представительств Турецкой Республики и Советника по образованию в Российской Федерации."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-12">
+    <div class="rtob-container text-center">
+      <h1>Официальные учреждения</h1>
+      <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
+        Актуальные адреса, телефоны, запись на приём и официальные объявления доступны напрямую на
+        сайтах соответствующих ведомств.
+      </p>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {institutions.map((item) => (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-[var(--radius-card-sm)] border border-[var(--color-border)] bg-white p-6 transition-all hover:border-[var(--color-navy)] hover:shadow-sm"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="font-[family-name:var(--font-display)] text-base font-bold leading-snug text-[var(--color-navy)] transition-colors group-hover:text-[var(--color-crimson)]">
+                {item.name}
+              </h2>
+              <span
+                class="shrink-0 text-sm text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-crimson)]"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              {item.summary}
+            </p>
+          </div>
+
+          <p class="mt-5 border-t border-[var(--color-border)] pt-3.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-navy)] transition-colors group-hover:text-[var(--color-crimson)]">
+            {item.host} →
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <aside class="mt-10 rounded-[var(--radius-card-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-xs leading-relaxed text-[var(--color-text-muted)] sm:text-sm">
+      Данная страница содержит исключительно ссылки для перехода на официальные сайты; RTÖB не
+      является официальным представителем указанных учреждений. По вопросам записи и контактов
+      обращайтесь напрямую по ссылкам выше.
+    </aside>
+  </section>
+</BaseLayout>

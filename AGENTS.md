@@ -144,13 +144,15 @@ export default defineConfig({
         ├── hakkimizda.astro         # /hakkimizda
         ├── kurallar.astro           # /kurallar
         ├── yonetim.astro            # /yonetim (SHOW_COUNCIL = false ile Konsey gizli)
-        ├── veriler.astro            # /veriler
+        ├── veriler.astro            # /veriler — İstatistikler & grafikler
+        ├── resmi-kurumlar.astro     # /resmi-kurumlar — Sadece resmî dış yönlendirmeler
         ├── iletisim.astro           # /iletisim
         ├── kunye.astro              # /kunye — Künye, Sorumluluk Reddi & İçerik Kaldırma
         ├── kvkk.astro               # /kvkk — KVKK Aydınlatma Metni (2026/347 uyumlu, rızadan ayrı)
         ├── gizlilik.astro           # /gizlilik — Gizlilik & Çerez Politikası
         ├── 404.astro                # /404.html — TR/RU özel bulunamadı sayfası (noindex)
         ├── universiteler/
+        │   ├── index.astro          # /universiteler — Aranabilir + şehir filtreli katalog
         │   └── [slug].astro         # /universiteler/<slug> (university-profiles.json'dan otomatik üretilir)
         ├── yonetim/
         │   └── [slug].astro         # /yonetim/<slug> (team-profiles.json'dan otomatik üretilir)
@@ -168,11 +170,13 @@ export default defineConfig({
             ├── kurallar.astro       # /ru/kurallar
             ├── yonetim.astro        # /ru/yonetim (SHOW_COUNCIL = false ile Совет gizli)
             ├── veriler.astro        # /ru/veriler
+            ├── resmi-kurumlar.astro # /ru/resmi-kurumlar
             ├── iletisim.astro       # /ru/iletisim
             ├── kunye.astro          # /ru/kunye
             ├── kvkk.astro           # /ru/kvkk
             ├── gizlilik.astro       # /ru/gizlilik
             ├── universiteler/
+            │   ├── index.astro      # /ru/universiteler
             │   └── [slug].astro     # /ru/universiteler/<slug>
             ├── yonetim/
             │   └── [slug].astro     # /ru/yonetim/<slug>
@@ -210,13 +214,15 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 1. **Ana Sayfa** (`/` veya `/ru`) — düz link
 2. **RTÖB** — dropdown (`rtobDropdownLinks`):
    - `Hakkımızda` (`/hakkimizda`)
-   - `Kurallar` (`/kurallar`)
    - `Yönetim` (`/yonetim`)
+   - `Kurallar` (`/kurallar`)
+   - `Resmi Kurumlar` (`/resmi-kurumlar`)
    *(Yasal/şeffaflık bağlantıları olan `Künye & İçerik Kaldırma`, `KVKK Aydınlatma Metni` ve `Gizlilik & Çerez Politikası` yalnızca `Footer.astro` içinde yer alır; `Aramıza Katıl` ise sağdaki kırmızı CTA butonudur.)*
-3. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
-4. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
-5. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu
-6. **TR / RU** — dil seçici dropdown (masaüstü) / yan yana iki buton (mobil)
+3. **Üniversitelerimiz** (`/universiteler` veya `/ru/universiteler`) — düz link
+4. **Rehberlerimiz** (`/rehberler` veya `/ru/rehberler`) — **DÜZ LİNK (dropdown DEĞİLDİR; dropdown'a çevirme!)**
+5. **Sayılarla RTÖB** (`/veriler` veya `/ru/veriler`) — düz link
+6. **Aramıza Katıl** (`/iletisim` veya `/ru/iletisim`) — kırmızı birincil CTA butonu
+7. **TR / RU** — dil seçici dropdown (masaüstü) / yan yana iki buton (mobil)
 
 > `Header.astro` içinde `setupDropdown` şu ID'ler için çalışır: `rtob-nav-dropdown` ve `lang-nav-dropdown`.
 >
@@ -227,7 +233,7 @@ Masaüstü `<nav>` ve mobil `#rtob-mobile-drawer` sırası birebir şöyledir:
 ### `src/i18n/tr.json` & `src/i18n/ru.json` — Anahtar Şeması
 Her iki dosyada aynı anahtar yapısı bulunur:
 - `brand`: `name`, `shortName`, `handle`, `signature`, `contactEmail` *(geliştirme aşamasında geçici olarak `abdullahdemil97@gmail.com`; canlı domain alındığında tek buradan güncellenir)*
-- `nav`: `home`, `rtob`, `whoWeAre`, `rules`, `team`, `imprint`, `kvkk`, `privacy`, `guides`, `allGuides`, `guideMoskova`, `guideStPetersburg`, `guideNijniyNovgorod`, `guideVize`, `guideBolumKodlari`, `guideYokDenkligi`, `stats`, `join`, `menuOpen`, `menuClose`
+- `nav`: `home`, `rtob`, `whoWeAre`, `rules`, `team`, `officialInstitutions`, `universities`, `imprint`, `kvkk`, `privacy`, `guides`, `allGuides`, `guideMoskova`, `guideStPetersburg`, `guideNijniyNovgorod`, `guideVize`, `guideBolumKodlari`, `guideYokDenkligi`, `stats`, `join`, `menuOpen`, `menuClose`
 - `footer`: `description`, `quickLinksTitle`, `latestGuidesTitle`, `contactTitle`, `legalNote`
 - `meta`: `defaultTitle`, `defaultDescription`
 
@@ -379,7 +385,7 @@ Her iki dosyada aynı anahtar yapısı bulunur:
 ## 8. Teslim Öncesi Kontrol Listesi
 
 Her değişiklikten sonra aşağıdakilerin tamamını kontrol etmeden görevi bitmiş sayma:
-1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **37 sayfa**.)
+1. `npm run build` çalıştırıldı ve hatasız bitti mi? (Çıktıda `Prefixed root-relative href/src attributes with "/rtob-web" in dist/*.html` ve tüm sayfaların derlendiği görünmeli; şu an **41 sayfa**.)
 2. Kod içinde elle yazılmış `/rtob-web/` önekli `href`/`src` var mı? (Varsa kaldır, kök-göreli `/` bırak.)
 3. `src/` veya `public/` içine dış CDN URL'si, ham CSV/Excel veya kişisel iletişim bilgisi (telefon/kişisel e-posta) eklendi mi? (Varsa temizle.)
 4. `Header.astro` değiştiyse hem masaüstü hem mobil menü güncellendi mi ve **Rehberlerimiz** hâlâ düz link mi?

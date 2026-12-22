@@ -19,8 +19,9 @@ const homeHref = lang === 'ru' ? '/ru' : '/';
 
 const rtobDropdownLinks = [
   { href: `${prefix}/hakkimizda`, label: dict.nav.whoWeAre },
-  { href: `${prefix}/kurallar`, label: dict.nav.rules },
   { href: `${prefix}/yonetim`, label: dict.nav.team },
+  { href: `${prefix}/kurallar`, label: dict.nav.rules },
+  { href: `${prefix}/resmi-kurumlar`, label: dict.nav.officialInstitutions },
 ];
 
 const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : '/';
@@ -46,6 +47,7 @@ const isActive = (href: string, exact = false) => {
 };
 
 const isRtobActive = rtobDropdownLinks.some((link) => isActive(link.href));
+const isUniversitiesActive = isActive(`${prefix}/universiteler`);
 const isGuidesActive = isActive(`${prefix}/rehberler`);
 ---
 
@@ -97,7 +99,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
     <div class="rtob-nav-spacer rtob-nav-spacer-left hidden lg:block" aria-hidden="true"></div>
 
     <!-- Desktop Navigation + Right Controls Group -->
-    <div class="flex shrink-0 items-center gap-2.5 lg:gap-6">
+    <div class="flex shrink-0 items-center gap-2.5 lg:gap-3.5 xl:gap-5">
     <!-- Compact Sticky Logo (desktop): smoothly reveals once the large static logo scrolls away -->
     <a
       id="rtob-compact-logo"
@@ -117,12 +119,12 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-1 lg:flex xl:gap-2">
+    <nav aria-label={lang === 'ru' ? 'Главное меню' : 'Ana menü'} class="hidden items-center gap-0.5 lg:flex xl:gap-1">
       <a
         href={homeHref}
         aria-current={isActive(homeHref, true) ? 'page' : undefined}
         class:list={[
-          'whitespace-nowrap rounded-[var(--radius-button)] px-3 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors xl:px-4',
+          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
           isActive(homeHref, true)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
@@ -140,7 +142,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
           aria-haspopup="true"
           aria-controls="rtob-dropdown-menu"
           class:list={[
-            'inline-flex items-center gap-1.5 rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+            'inline-flex whitespace-nowrap items-center gap-1 rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:gap-1.5 xl:px-3 xl:text-[14px]',
             isRtobActive
               ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
               : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
@@ -189,10 +191,23 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
       </div>
 
       <a
+        href={`${prefix}/universiteler`}
+        aria-current={isUniversitiesActive ? 'page' : undefined}
+        class:list={[
+          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
+          isUniversitiesActive
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {dict.nav.universities}
+      </a>
+
+      <a
         href={`${prefix}/rehberler`}
         aria-current={isGuidesActive ? 'page' : undefined}
         class:list={[
-          'whitespace-nowrap rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
           isGuidesActive
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
@@ -205,7 +220,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         href={`${prefix}/veriler`}
         aria-current={isActive(`${prefix}/veriler`) ? 'page' : undefined}
         class:list={[
-          'rounded-[var(--radius-button)] px-4 py-2 font-[family-name:var(--font-display)] text-[14px] font-semibold transition-colors',
+          'whitespace-nowrap rounded-[var(--radius-button)] px-2 py-2 font-[family-name:var(--font-display)] text-[13px] font-semibold transition-colors xl:px-3 xl:text-[14px]',
           isActive(`${prefix}/veriler`)
             ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
             : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
@@ -216,10 +231,10 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
     </nav>
 
     <!-- Desktop Primary Red CTA + Language Switcher + Mobile Hamburger -->
-    <div class="flex shrink-0 items-center gap-2.5 xl:gap-3">
+    <div class="flex shrink-0 items-center gap-2 xl:gap-2.5">
       <a
         href={`${prefix}/iletisim`}
-        class="hidden whitespace-nowrap rounded-xl bg-[var(--color-crimson)] px-4 py-2.5 font-[family-name:var(--font-display)] text-[14px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center xl:px-5"
+        class="hidden whitespace-nowrap rounded-xl bg-[var(--color-crimson)] px-3.5 py-2.5 font-[family-name:var(--font-display)] text-[13px] font-bold text-white transition-colors hover:bg-[#a60d26] sm:inline-flex sm:items-center xl:px-4 xl:text-[14px]"
       >
         {dict.nav.join}
       </a>
@@ -362,6 +377,19 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
           ))}
         </div>
       </details>
+
+      <a
+        href={`${prefix}/universiteler`}
+        aria-current={isUniversitiesActive ? 'page' : undefined}
+        class:list={[
+          'rounded-[var(--radius-button)] px-4 py-3 font-[family-name:var(--font-display)] text-[15px] font-semibold transition-colors',
+          isUniversitiesActive
+            ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+            : 'text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-navy)]',
+        ]}
+      >
+        {dict.nav.universities}
+      </a>
 
       <a
         href={`${prefix}/rehberler`}
@@ -528,7 +556,7 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
 
     .rtob-compact-logo {
       max-width: 0;
-      margin-right: -1.5rem; /* cancels parent lg:gap-6 while collapsed */
+      margin-right: -0.875rem; /* cancels parent lg:gap-3.5 while collapsed */
       opacity: 0;
       overflow: hidden;
       pointer-events: none;
@@ -538,6 +566,12 @@ const isGuidesActive = isActive(`${prefix}/rehberler`);
         margin-right 350ms cubic-bezier(0.22, 1, 0.36, 1),
         opacity 260ms ease-out,
         transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 1280px) {
+      .rtob-compact-logo {
+        margin-right: -1.25rem; /* cancels parent xl:gap-5 while collapsed */
+      }
     }
 
     #rtob-header[data-centered='true'] .rtob-compact-logo {

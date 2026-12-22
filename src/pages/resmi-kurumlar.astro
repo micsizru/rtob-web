@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const institutions = [
+  {
+    name: 'T.C. Moskova Büyükelçiliği',
+    summary: 'Pasaport, noter ve konsolosluk işlemleri için ana diplomatik temsilcilik.',
+    url: 'https://moskova-be.mfa.gov.tr/',
+    host: 'moskova-be.mfa.gov.tr',
+  },
+  {
+    name: 'T.C. Moskova Eğitim Müşavirliği',
+    summary: 'Öğrenci belgesi, denklik ve akademik süreçlerle ilgili resmî danışma mercii.',
+    url: 'https://yyegm.meb.gov.tr/',
+    host: 'yyegm.meb.gov.tr',
+  },
+  {
+    name: 'T.C. St. Petersburg Başkonsolosluğu',
+    summary: 'St. Petersburg ve Kuzeybatı Rusya bölgesi konsolosluk işlemleri mercii.',
+    url: 'https://stpetersburg-bk.mfa.gov.tr/',
+    host: 'stpetersburg-bk.mfa.gov.tr',
+  },
+  {
+    name: 'T.C. Kazan Başkonsolosluğu',
+    summary: 'Tataristan ve İdil-Ural bölgesi konsolosluk işlemleri mercii.',
+    url: 'https://kazan-bk.mfa.gov.tr/',
+    host: 'kazan-bk.mfa.gov.tr',
+  },
+  {
+    name: 'T.C. Krasnodar Başkonsolosluğu',
+    summary: 'Güney Rusya ve Kuzey Kafkasya bölgesi konsolosluk işlemleri mercii.',
+    url: 'https://krasnodar-bk.mfa.gov.tr/',
+    host: 'krasnodar-bk.mfa.gov.tr',
+  },
+];
+---
+
+<BaseLayout
+  title="Resmi Kurumlar — Rusya Türk Öğrenci Birliği (RTÖB)"
+  description="Rusya Federasyonu'ndaki T.C. diplomatik temsilciliklerinin ve Eğitim Müşavirliğinin resmî web sitelerine doğrudan bağlantılar."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-12">
+    <div class="rtob-container text-center">
+      <h1>Resmi Kurumlar</h1>
+      <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
+        Güncel adres, telefon, randevu ve duyuru bilgilerine doğrudan ilgili kurumların kendi resmî
+        web siteleri üzerinden ulaşabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <section class="rtob-container py-10 sm:py-12">
+    <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {institutions.map((item) => (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex flex-col justify-between rounded-[var(--radius-card-sm)] border border-[var(--color-border)] bg-white p-6 transition-all hover:border-[var(--color-navy)] hover:shadow-sm"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <h2 class="font-[family-name:var(--font-display)] text-base font-bold leading-snug text-[var(--color-navy)] transition-colors group-hover:text-[var(--color-crimson)]">
+                {item.name}
+              </h2>
+              <span
+                class="shrink-0 text-sm text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--color-crimson)]"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </div>
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              {item.summary}
+            </p>
+          </div>
+
+          <p class="mt-5 border-t border-[var(--color-border)] pt-3.5 font-[family-name:var(--font-display)] text-xs font-bold text-[var(--color-navy)] transition-colors group-hover:text-[var(--color-crimson)]">
+            {item.host} →
+          </p>
+        </a>
+      ))}
+    </div>
+
+    <aside class="mt-10 rounded-[var(--radius-card-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 text-xs leading-relaxed text-[var(--color-text-muted)] sm:text-sm">
+      Bu sayfa yalnızca resmî web sitelerine yönlendirme amacıyla hazırlanmıştır; RTÖB ilgili
+      kurumların resmî temsilcisi değildir. İşlem, randevu ve iletişim bilgileri için lütfen
+      yukarıdaki resmî bağlantıları kullanınız.
+    </aside>
+  </section>
+</BaseLayout>

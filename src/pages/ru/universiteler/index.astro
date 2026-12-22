@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import UniversityCatalog from '../../../components/UniversityCatalog.astro';
+import universities from '../../../data/universities.json';
+---
+
+<BaseLayout
+  lang="ru"
+  title="Наши университеты — Союз Турецких Студентов в России (RTÖB)"
+  description="Каталог +50 университетов Российской Федерации, в которых обучаются турецкие студенты, с поиском и фильтром по городам."
+>
+  <section class="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-8 sm:py-12">
+    <div class="rtob-container text-center">
+      <h1>Наши университеты</h1>
+      <div class="mx-auto mt-2 h-0.5 w-16 bg-[#C8102E]" aria-hidden="true" />
+      <p class="mx-auto mt-3 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
+        +50 университетов Российской Федерации, в которых обучаются наши студенты — с мгновенным
+        поиском по названию, аббревиатуре и фильтром по городам.
+      </p>
+    </div>
+  </section>
+
+  <UniversityCatalog universities={universities} lang="ru" showHeader={false} />
+</BaseLayout>
