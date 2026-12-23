@@ -363,7 +363,7 @@ function main() {
   moveUniToIndex('moskova-enerji-enstitusu-mpei', 35);
 
   const stats = {
-    studentCountDisplay: '700+',
+    studentCountDisplay: '800+',
     universityCount: universities.length,
     cityCount: cities.length,
     totalRecords,
